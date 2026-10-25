@@ -7,7 +7,7 @@ Single-page layout in `landing/index.html`. Sections appear top-to-bottom in DOM
 | # | ID / anchor | Purpose | Key elements |
 |---|-------------|---------|--------------|
 | 1 | `hero` | Hook + primary conversion | Logo, benefit H1, lead, primary CTA, secondary text link to `#contact` |
-| 2 | `modules` | Product proof — what you get | H2, 3 module cards (Bonus Buy, Prize Spin, Chat Roll) with benefit copy from `landing-copy.md` |
+| 2 | `widgets` | Product proof — what you get | H2, 6 widget cards with `landing/widgets/*.svg` illustrations (from `ModuleIllustration` art), title, copy synced to app i18n |
 | 3 | `platform` | Differentiators beyond games | H2, 2–3 feature tiles: OBS overlays, Team roles, Kick-native sign-in |
 | 4 | `pricing` | Subscription types — conversion without checkout | H2, lead, 3 plan cards (Free, Pro, Studio) per `subscription-plans.md` |
 | 5 | `how-it-works` | Reduce friction — show simplicity | H2, 3 numbered steps with short labels |
@@ -20,7 +20,7 @@ No sticky nav required in MVP. Optional in-page anchor links (`#modules`, `#how-
 
 - **Max content width:** `min(100%, 72rem)` for wide sections; hero column `min(100%, 42rem)` centered.
 - **Vertical rhythm:** `4–6rem` section padding on desktop; `2.5–3rem` on mobile.
-- **Module grid:** 3 columns ≥768px; 1 column &lt;768px.
+- **Widget catalog grid (`#widgets`):** 3 columns ≥901px; 2 columns 520–900px; 1 column &lt;520px. Pricing `card-grid` unchanged (3-col ≥768px).
 - **Pricing grid:** 3 columns ≥768px; 1 column &lt;768px; Pro card may carry accent border or optional "Popular" chip.
 - **Platform tiles:** 3 columns ≥520px; stack on narrow mobile.
 - **How-it-works:** horizontal 3-step row ≥640px; stacked with step numbers on mobile.
@@ -56,4 +56,5 @@ Per `landing-copy.md` — title, description, `og:title`, `og:description`, `og:
 | &lt;520px | Single-column modules and platform |
 | ≥520px | Platform 3-col |
 | ≥640px | How-it-works horizontal |
-| ≥768px | Modules 3-col |
+| ≥901px | Widgets 3-col (2 rows) |
+| 520–900px | Widgets 2-col |

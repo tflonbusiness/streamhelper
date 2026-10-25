@@ -33,7 +33,7 @@
       navContact: 'Contact',
       modulesTitle: 'Widgets for chat engagement',
       modulesLead:
-        'Each widget ships with its own OBS overlay. Configure once in the dashboard, paste the browser-source URL, and go live.',
+        'Six widgets, each with its own OBS overlay. Configure once in the dashboard, paste the browser-source URL, and go live.',
       moduleBonusBuyTitle: 'Bonus Buy',
       moduleBonusBuyBody:
         'Track purchased slots, analyze multipliers, and pick the best slot by audience vote. Customize an OBS widget to show progress on stream and involve chat in the choice.',
@@ -43,6 +43,15 @@
       moduleChatRollTitle: 'Chat Roll',
       moduleChatRollBody:
         'Draw a winner in Kick chat with a keyword viewers type — transparent and live on stream. Flexible settings fit your format without extra work for your team.',
+      moduleMediaInteractiveTitle: 'Media Interactive',
+      moduleMediaInteractiveBody:
+        'Viewers queue any YouTube video with channel points — backup playback, OBS overlay, and full operator control.',
+      moduleFirstReactionTitle: 'First Reaction',
+      moduleFirstReactionBody:
+        'A word flashes on overlay — the first matching chat command wins.',
+      moduleGrowingJackpotTitle: 'Growing Jackpot',
+      moduleGrowingJackpotBody:
+        'Pool and prize grow until the timer ends; one random winner.',
       platformTitle: 'Built for stream production',
       platformObsTitle: 'OBS-ready widgets',
       platformObsBody:
@@ -157,7 +166,7 @@
       navContact: 'Контакты',
       modulesTitle: 'Виджеты для вовлечения чата',
       modulesLead:
-        'У каждого виджета — свой оверлей для OBS. Настройте в панели, вставьте ссылку browser source и выходите в эфир.',
+        'Шесть виджетов — у каждого свой оверлей для OBS. Настройте в панели, вставьте ссылку browser source и выходите в эфир.',
       moduleBonusBuyTitle: 'Bonus Buy',
       moduleBonusBuyBody:
         'Видите статистику купленных слотов, следите за коэффициентами и выводите прогресс в виджет OBS.',
@@ -166,7 +175,16 @@
         'Добавляйте призовые сектора, управляйте коэффициентами и выводите результат розыгрыша в виджет OBS.',
       moduleChatRollTitle: 'Chat Roll',
       moduleChatRollBody:
-        'Выбирайте победителя из чата Kick по заданному кодовому слову.',
+        'Выбирайте победителя из чата Kick по заданному кодовому слову — прозрачно и в прямом эфире.',
+      moduleMediaInteractiveTitle: 'Media Interactive',
+      moduleMediaInteractiveBody:
+        'Зрители заказывают любое видео с YouTube за баллы канала — бэкап, оверлей OBS и управление эфиром.',
+      moduleFirstReactionTitle: 'First Reaction',
+      moduleFirstReactionBody:
+        'Слово на оверлее — побеждает первый с верной командой в чате.',
+      moduleGrowingJackpotTitle: 'Растущий джекпот',
+      moduleGrowingJackpotBody:
+        'Пул и приз растут до конца таймера — один случайный победитель.',
       platformTitle: 'Создано для продакшена стрима',
       platformObsTitle: 'Виджеты для OBS',
       platformObsBody:

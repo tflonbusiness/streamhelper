@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Stream Helper | Kick Stream Overlays — Bonus Buy, Prize Wheel &amp; Chat Roll</title>
+    <title>Stream Helper | Kick Stream Overlays — Bonus Buy, Prize Wheel, Chat Roll &amp; More</title>
     <meta
       name="description"
-      content="Stream Helper helps Kick streamers run Bonus Buy, Prize Wheel, and Chat Roll with OBS browser-source overlays, team access, and one dashboard."
+      content="Stream Helper helps Kick streamers run Bonus Buy, Prize Wheel, Chat Roll, Media Interactive, First Reaction, and Growing Jackpot with OBS browser-source overlays, team access, and one dashboard."
     />
     <meta
       name="robots"
@@ -14,7 +14,7 @@
     />
     <meta
       name="keywords"
-      content="Kick stream overlay, Kick stream tools, OBS browser source, Bonus Buy, Prize Wheel, Chat Roll, stream engagement"
+      content="Kick stream overlay, Kick stream tools, OBS browser source, Bonus Buy, Prize Wheel, Chat Roll, Growing Jackpot, First Reaction, stream engagement"
     />
     <link rel="canonical" href="https://streamhelper.best/" />
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
@@ -25,11 +25,11 @@
     <meta property="og:url" content="https://streamhelper.best/" />
     <meta
       property="og:title"
-      content="Stream Helper | Kick Stream Overlays — Bonus Buy, Prize Wheel &amp; Chat Roll"
+      content="Stream Helper | Kick Stream Overlays — Six OBS Widgets for Kick"
     />
     <meta
       property="og:description"
-      content="Interactive stream widgets and OBS-ready overlays for Kick streamers: Bonus Buy, Prize Wheel, and Chat Roll. Sign in with Kick to start free."
+      content="Six OBS-ready stream widgets for Kick: Bonus Buy, Prize Wheel, Chat Roll, Media Interactive, First Reaction, and Growing Jackpot. Sign in with Kick to start free."
     />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://streamhelper.best/og-image.png" />
@@ -39,11 +39,11 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Stream Helper | Kick Stream Overlays — Bonus Buy, Prize Wheel &amp; Chat Roll"
+      content="Stream Helper | Kick Stream Overlays — Six OBS Widgets for Kick"
     />
     <meta
       name="twitter:description"
-      content="Bonus Buy, Prize Wheel, and Chat Roll on Kick with OBS overlays. Trial and Pro/Max plans."
+      content="Six engagement widgets on Kick with OBS overlays — from bonus buys to growing jackpots. Trial and Pro/Max plans."
     />
     <meta name="twitter:image" content="https://streamhelper.best/og-image.png" />
     <script type="application/ld+json">
@@ -55,7 +55,7 @@
             "@id": "https://streamhelper.best/#website",
             "url": "https://streamhelper.best/",
             "name": "Stream Helper",
-            "description": "Kick stream engagement tools with OBS overlays for Bonus Buy, Prize Wheel, and Chat Roll.",
+            "description": "Kick stream engagement tools with OBS overlays for Bonus Buy, Prize Wheel, Chat Roll, Media Interactive, First Reaction, and Growing Jackpot.",
             "inLanguage": "en"
           },
           {
@@ -65,7 +65,7 @@
             "applicationCategory": "MultimediaApplication",
             "operatingSystem": "Web",
             "url": "https://streamhelper.best/",
-            "description": "Dashboard and OBS widgets for Kick streamers: Bonus Buy, Prize Wheel, and Chat Roll.",
+            "description": "Dashboard and OBS widgets for Kick streamers: six modules with dedicated OBS browser-source overlays.",
             "offers": {
               "@type": "Offer",
               "price": "0",
@@ -76,6 +76,9 @@
               "Bonus Buy sessions with live overlay",
               "Prize Wheel",
               "Chat Roll with keyword entry",
+              "Media Interactive YouTube queue",
+              "First Reaction speed challenge",
+              "Growing Jackpot timed pool",
               "OBS browser-source widgets",
               "Team owner and moderator access"
             ]
@@ -583,6 +586,73 @@
         background: rgba(16, 185, 129, 0.15);
       }
 
+      .card-icon.red {
+        background: rgba(239, 68, 68, 0.15);
+      }
+
+      .card-icon.teal {
+        background: rgba(20, 184, 166, 0.15);
+      }
+
+      #widgets .card-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      #widgets .card {
+        padding: 0;
+        overflow: hidden;
+      }
+
+      #widgets .card h3 {
+        margin: 0;
+        padding: 0.65rem 1.1rem 0;
+        font-size: 1.02rem;
+        font-weight: 600;
+        line-height: 1.3;
+      }
+
+      .widget-card-figure {
+        margin: 0;
+        width: 100%;
+        height: 96px;
+        box-sizing: border-box;
+        padding: 0.25rem 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .widget-card-figure--amber {
+        background: rgba(251, 191, 36, 0.04);
+      }
+
+      .widget-card-figure--purple {
+        background: rgba(167, 139, 250, 0.04);
+      }
+
+      .widget-card-figure--blue {
+        background: rgba(86, 180, 248, 0.04);
+      }
+
+      .widget-card-figure--red {
+        background: rgba(248, 113, 113, 0.04);
+      }
+
+      .widget-card-figure--green {
+        background: rgba(62, 207, 142, 0.04);
+      }
+
+      .widget-card-figure img {
+        width: 100%;
+        height: 100%;
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+      }
+
       .card-body {
         margin: 0;
         font-size: 1rem;
@@ -592,6 +662,9 @@
       }
 
       #widgets .card .card-body {
+        padding: 0.4rem 1.1rem 1rem;
+        font-size: 0.9375rem;
+        line-height: 1.5;
         color: #6b7280;
       }
 
@@ -871,6 +944,16 @@
         .steps {
           grid-template-columns: 1fr;
         }
+
+        #widgets .card-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (min-width: 520px) and (max-width: 900px) {
+        #widgets .card-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
       }
 
       @media (max-width: 520px) {
@@ -998,32 +1081,112 @@
           <div class="section-header">
             <h2 data-i18n="modulesTitle">Widgets for chat engagement</h2>
             <p class="lead" data-i18n="modulesLead">
-              Each widget ships with its own OBS overlay. Configure once in the
+              Six widgets, each with its own OBS overlay. Configure once in the
               dashboard, paste the browser-source URL, and go live.
             </p>
           </div>
-          <div class="card-grid">
+          <div class="card-grid widget-catalog">
             <article class="card">
+              <figure class="widget-card-figure widget-card-figure--amber">
+                <img
+                  src="widgets/bonus-buy.jpg"
+                  width="640"
+                  height="360"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
               <h3 data-i18n="moduleBonusBuyTitle">Bonus Buy</h3>
               <p class="card-body" data-i18n="moduleBonusBuyBody">
-                Structured on-stream sessions with a live budget and round
-                tracker. The overlay stays in sync so chat always sees where the
-                run stands.
+                Track purchased slots, analyze multipliers, and pick the best
+                slot by audience vote. Customize an OBS widget to show progress
+                on stream and involve chat in the choice.
               </p>
             </article>
             <article class="card">
+              <figure class="widget-card-figure widget-card-figure--purple">
+                <img
+                  src="widgets/prize-spin.jpg"
+                  width="640"
+                  height="360"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
               <h3 data-i18n="modulePrizeSpinTitle">Prize Wheel</h3>
               <p class="card-body" data-i18n="modulePrizeSpinBody">
-                Pick a chat nick and spin sectors you define — weights, colors,
-                and prizes included. The result appears on your overlay in one
-                reveal.
+                Interactive prize wheels with your own prize set — customize
+                sectors and coefficients for your stream. Push the wheel via OBS
+                in real time so viewers see every spin and result on overlay.
               </p>
             </article>
             <article class="card">
+              <figure class="widget-card-figure widget-card-figure--blue">
+                <img
+                  src="widgets/chat-roll.jpg"
+                  width="640"
+                  height="360"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
               <h3 data-i18n="moduleChatRollTitle">Chat Roll</h3>
               <p class="card-body" data-i18n="moduleChatRollBody">
-                Giveaways driven by a chat keyword, with custom weights for roles
-                and perks. One fair roll picks a winner and shows it on stream.
+                Draw a winner in Kick chat with a keyword viewers type —
+                transparent and live on stream. Flexible settings fit your format
+                without extra work for your team.
+              </p>
+            </article>
+            <article class="card">
+              <figure class="widget-card-figure widget-card-figure--red">
+                <img
+                  src="widgets/media-interactive.jpg"
+                  width="640"
+                  height="360"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <h3 data-i18n="moduleMediaInteractiveTitle">Media Interactive</h3>
+              <p class="card-body" data-i18n="moduleMediaInteractiveBody">
+                Viewers queue any YouTube video with channel points — backup
+                playback, OBS overlay, and full operator control.
+              </p>
+            </article>
+            <article class="card">
+              <figure class="widget-card-figure widget-card-figure--amber">
+                <img
+                  src="widgets/first-reaction.jpg"
+                  width="640"
+                  height="360"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <h3 data-i18n="moduleFirstReactionTitle">First Reaction</h3>
+              <p class="card-body" data-i18n="moduleFirstReactionBody">
+                A word flashes on overlay — the first matching chat command wins.
+              </p>
+            </article>
+            <article class="card">
+              <figure class="widget-card-figure widget-card-figure--green">
+                <img
+                  src="widgets/growing-jackpot.jpg"
+                  width="640"
+                  height="360"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <h3 data-i18n="moduleGrowingJackpotTitle">Growing Jackpot</h3>
+              <p class="card-body" data-i18n="moduleGrowingJackpotBody">
+                Pool and prize grow until the timer ends; one random winner.
               </p>
             </article>
           </div>
