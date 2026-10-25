@@ -9,7 +9,7 @@ import {
 } from '@nestjs/common';
 
 const KICK_PUBLIC_KEY_URL = 'https://api.kick.com/public/v1/public-key';
-const DEFAULT_PUBLIC_KEY_REFRESH_MS = 3 * 60 * 60 * 1000;
+const DEFAULT_PUBLIC_KEY_REFRESH_MS = 30 * 60 * 1000;
 
 /** Fallback if api.kick.com is unreachable at startup (keep in sync with public-key endpoint). */
 const KICK_PUBLIC_KEY_FALLBACK_PEM = `-----BEGIN PUBLIC KEY-----
