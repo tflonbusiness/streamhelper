@@ -14,6 +14,20 @@ describe('youtube-url', () => {
     );
   });
 
+  it('parses music.youtube.com watch URLs', () => {
+    expect(
+      extractYoutubeVideoId(
+        'https://music.youtube.com/watch?v=dQw4w9WgXcQ',
+      ),
+    ).toBe('dQw4w9WgXcQ');
+  });
+
+  it('rejects music.youtube.com browse URLs', () => {
+    expect(
+      extractYoutubeVideoId('https://music.youtube.com/browse/MPREb_abc'),
+    ).toBeNull();
+  });
+
   it('normalizes watch url', () => {
     expect(normalizeYoutubeWatchUrl('dQw4w9WgXcQ')).toBe(
       'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
