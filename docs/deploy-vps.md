@@ -141,7 +141,7 @@ docker compose --env-file .env.production -f docker-compose.prod.yml up -d --bui
 - **`/privacy`, `/terms`** — политика и условия (файлы `landing/privacy.html`, `landing/terms.html`, стили `legal.css`).
 - **`/login`, `/dashboard`, `/modules/...`, API** — `noindex` (meta в SPA + `X-Robots-Tag` в nginx для SPA и статики лендинга вроде `locale.js`).
 - **`/robots.txt`** — `Allow: /$`, `/privacy`, `/terms`; остальное `Disallow: /`.
-- Маршруты заданы в `deploy/nginx/snippets/landing-static.conf` (копируется в образ nginx вместе с каталогом `landing/` → `/usr/share/nginx/html/public/`).
+- Маршруты заданы в `deploy/nginx/snippets/landing-static.conf` (копируется в образ nginx вместе с каталогом `landing/` → `/usr/share/nginx/html/public/`), в том числе `/widgets/*.jpg` для карточек на главной.
 
 После деплоя: пошагово — **[google-indexing.md](google-indexing.md)** (Search Console, sitemap, верификация).
 
