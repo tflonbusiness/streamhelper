@@ -6,5 +6,6 @@ export function useCurrentUser() {
   return useQuery({
     queryKey: authKeys.currentUser(),
     queryFn: fetchCurrentUser,
+    retry: false,
   })
 }

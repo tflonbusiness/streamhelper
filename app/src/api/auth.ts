@@ -60,9 +60,12 @@ export function kickLoginUrl(surface: LoginSurface = 'streamer'): string {
   return '/auth/oauth/kick'
 }
 
+const SESSION_PROBE_TIMEOUT_MS = 8_000
+
 export async function fetchCurrentUser(): Promise<AuthSessionSnapshot | null> {
   const response = await fetch('/auth/me', {
     credentials: 'include',
+    signal: AbortSignal.timeout(SESSION_PROBE_TIMEOUT_MS),
   })
 
   if (response.status === 401) {
