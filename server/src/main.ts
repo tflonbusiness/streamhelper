@@ -1,4 +1,7 @@
 import './load-env.js';
+import {
+  applyInboundHttpLimit,
+} from './outbound-http-limit.js';
 import { NestFactory } from '@nestjs/core';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import cookieParser from 'cookie-parser';
@@ -34,5 +37,6 @@ async function bootstrap() {
   });
 
   await app.listen(process.env.PORT ?? 3000);
+  applyInboundHttpLimit(app.getHttpServer());
 }
 await bootstrap();
