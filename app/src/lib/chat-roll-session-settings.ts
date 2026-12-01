@@ -24,6 +24,7 @@ export type ChatRollSessionSettingsDraft = {
   replyInChat: boolean
   winnerResponseEnabled: boolean
   winnerResponseSeconds: number | ''
+  hidePeopleCounts: boolean
   showWinnerResponseInReveal: boolean
   roleSettings: ChatRollRoleSettingsDraft
 }
@@ -64,6 +65,7 @@ export function chatRollSettingsDraftFromRecord(
     replyInChat: record.replyInChat,
     winnerResponseEnabled: record.winnerResponseEnabled,
     winnerResponseSeconds: record.winnerResponseSeconds,
+    hidePeopleCounts: record.hidePeopleCounts ?? false,
     showWinnerResponseInReveal: record.showWinnerResponseInReveal,
     roleSettings: cloneRoleSettingsFromRecord(record.roleSettings),
   }
@@ -80,6 +82,7 @@ export function areChatRollSettingsDraftsEqual(
   if (a.replyInChat !== b.replyInChat) return false
   if (a.winnerResponseEnabled !== b.winnerResponseEnabled) return false
   if (a.winnerResponseSeconds !== b.winnerResponseSeconds) return false
+  if (a.hidePeopleCounts !== b.hidePeopleCounts) return false
   if (a.showWinnerResponseInReveal !== b.showWinnerResponseInReveal) return false
 
   for (const roleId of Object.keys(a.roleSettings) as ChatRollRoleId[]) {
@@ -223,6 +226,10 @@ export function buildChatRollSettingsPatch(
 ): PatchChatRollInput {
   const body: PatchChatRollInput = {}
   const trimmedKeyword = draft.keyword.trim()
+
+  if (draft.hidePeopleCounts !== (record.hidePeopleCounts ?? false)) {
+    body.hide_people_counts = draft.hidePeopleCounts
+  }
 
   if (trimmedKeyword !== record.keyword) {
     body.keyword = trimmedKeyword

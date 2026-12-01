@@ -197,6 +197,7 @@ export type DbChatRoll = {
   replyInChat: boolean;
   winnerResponseEnabled: boolean;
   winnerResponseSeconds: number;
+  hidePeopleCounts: boolean;
   showWinnerResponseInReveal: boolean;
   roleSettings: ChatRollRoleSettings;
   createdAt: Date;
@@ -253,6 +254,7 @@ export type PatchChatRollInput = {
   replyInChat?: boolean;
   winnerResponseEnabled?: boolean;
   winnerResponseSeconds?: number;
+  hidePeopleCounts?: boolean;
   showWinnerResponseInReveal?: boolean;
   roleSettings?: ChatRollRoleSettings;
 };
@@ -4185,6 +4187,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
           cr.winner_response_enabled,
           cr.winner_response_seconds,
           cr.show_winner_response_in_reveal,
+          cr.hide_people_counts,
           cr.role_settings,
           cr.created_at,
           cr.created_by_user_id,
@@ -4306,6 +4309,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
     reply_in_chat: boolean;
     winner_response_enabled?: boolean;
     winner_response_seconds?: string | number;
+    hide_people_counts?: boolean;
     show_winner_response_in_reveal?: boolean;
     role_settings: unknown;
     created_at: Date;
@@ -4329,6 +4333,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
       replyInChat: row.reply_in_chat,
       winnerResponseEnabled: row.winner_response_enabled ?? true,
       winnerResponseSeconds: toInt(row.winner_response_seconds ?? 25),
+      hidePeopleCounts: row.hide_people_counts ?? false,
       showWinnerResponseInReveal:
         row.show_winner_response_in_reveal ?? true,
       roleSettings,
@@ -4454,6 +4459,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
           cr.winner_response_enabled,
           cr.winner_response_seconds,
           cr.show_winner_response_in_reveal,
+          cr.hide_people_counts,
           cr.role_settings,
           cr.created_at,
           cr.created_by_user_id,
@@ -4521,6 +4527,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
           cr.winner_response_enabled,
           cr.winner_response_seconds,
           cr.show_winner_response_in_reveal,
+          cr.hide_people_counts,
           cr.role_settings,
           cr.created_at,
           cr.created_by_user_id,
@@ -4628,6 +4635,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
             winner_response_enabled,
             winner_response_seconds,
             show_winner_response_in_reveal,
+            hide_people_counts,
             role_settings,
             created_at,
             created_by_user_id,
@@ -4747,6 +4755,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
             cr.winner_response_enabled,
             cr.winner_response_seconds,
             cr.show_winner_response_in_reveal,
+            cr.hide_people_counts,
             cr.role_settings,
             cr.created_at,
             cr.created_by_user_id,
@@ -4796,6 +4805,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
           cr.winner_response_enabled,
           cr.winner_response_seconds,
           cr.show_winner_response_in_reveal,
+          cr.hide_people_counts,
           cr.role_settings,
           cr.created_at,
           cr.created_by_user_id,
@@ -4884,7 +4894,8 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
           winner_response_enabled = $10,
           winner_response_seconds = $11,
           show_winner_response_in_reveal = $12,
-          role_settings = $13
+          role_settings = $13,
+          hide_people_counts = COALESCE($14, cr.hide_people_counts)
         FROM users u
         WHERE cr.created_by_user_id = u.id
           AND cr.account_id = $1
@@ -4904,6 +4915,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
           cr.winner_response_enabled,
           cr.winner_response_seconds,
           cr.show_winner_response_in_reveal,
+          cr.hide_people_counts,
           cr.role_settings,
           cr.created_at,
           cr.created_by_user_id,
@@ -4923,6 +4935,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
         nextWinnerResponseSeconds,
         input.showWinnerResponseInReveal ?? existing.showWinnerResponseInReveal,
         JSON.stringify(nextRoleSettings),
+        input.hidePeopleCounts ?? null,
       ],
     );
 
