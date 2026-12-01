@@ -42,6 +42,7 @@ type ChatRollSessionSettingsLeftPanelProps = {
   settingsDisabled: boolean
   onKeywordChange: (value: string) => void
   onCombineModeChange: (mode: WeightCombineMode) => void
+  onHidePeopleCountsChange: (checked: boolean) => void
   onExcludeWinnerChange: (checked: boolean) => void
   onShowWinnerResponseInRevealChange: (checked: boolean) => void
   onWinnerResponseEnabledChange: (checked: boolean) => void
@@ -216,6 +217,16 @@ export function ChatRollSessionSettingsLeftPanel(
         </Box>
 
         <Stack spacing={1} sx={{ mt: 2 }}>
+          <SettingsToggleCard>
+            <Switch
+              size="small"
+              checked={props.draft.hidePeopleCounts}
+              disabled={props.settingsDisabled}
+              slotProps={{ input: { 'aria-label': t('chatRoll.hidePeopleCounts') } }}
+              onChange={(event) => props.onHidePeopleCountsChange(event.target.checked)}
+            />
+            <Typography variant="body2">{t('chatRoll.hidePeopleCounts')}</Typography>
+          </SettingsToggleCard>
           <SettingsToggleCard>
             <Switch
               size="small"

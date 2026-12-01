@@ -1858,6 +1858,7 @@ export class AuthService {
       replyInChat: row.replyInChat,
       winnerResponseEnabled: row.winnerResponseEnabled,
       winnerResponseSeconds: row.winnerResponseSeconds,
+      hidePeopleCounts: row.hidePeopleCounts,
       showWinnerResponseInReveal: row.showWinnerResponseInReveal,
       roleSettings: row.roleSettings,
       createdAt: row.createdAt.toISOString(),
@@ -2082,6 +2083,7 @@ export class AuthService {
       reply_in_chat?: boolean;
       winner_response_enabled?: boolean;
       winner_response_seconds?: number;
+      hide_people_counts?: boolean;
       show_winner_response_in_reveal?: boolean;
       role_settings?: unknown;
     },
@@ -2118,6 +2120,9 @@ export class AuthService {
     }
     if (body.winner_response_seconds !== undefined) {
       input.winnerResponseSeconds = body.winner_response_seconds;
+    }
+    if (typeof body.hide_people_counts === 'boolean') {
+      input.hidePeopleCounts = body.hide_people_counts;
     }
     if (body.show_winner_response_in_reveal !== undefined) {
       input.showWinnerResponseInReveal = body.show_winner_response_in_reveal;

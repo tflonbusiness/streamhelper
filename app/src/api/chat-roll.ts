@@ -30,6 +30,7 @@ export type ChatRollRecord = {
   replyInChat: boolean
   winnerResponseEnabled: boolean
   winnerResponseSeconds: number
+  hidePeopleCounts: boolean
   showWinnerResponseInReveal: boolean
   roleSettings: ChatRollRoleSettings
   createdAt: string
@@ -97,6 +98,7 @@ export type PatchChatRollInput = {
   reply_in_chat?: boolean
   winner_response_enabled?: boolean
   winner_response_seconds?: number
+  hide_people_counts?: boolean
   show_winner_response_in_reveal?: boolean
   role_settings?: ChatRollRoleSettings
 }

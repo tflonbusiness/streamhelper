@@ -487,17 +487,17 @@ function ChatRollSessionWorkspace(props: ChatRollSessionWorkspaceProps) {
 
   const winnerSectionLabels = useMemo(
     () => ({
-      confirmed: t('chatRoll.winnersSectionConfirmed', {
+      confirmed: t(record.hidePeopleCounts ? 'chatRoll.winnersSectionConfirmed' : 'chatRoll.winnersSectionConfirmedWithCount', {
         count: winnerSectionCounts.confirmed,
       }),
-      pending: t('chatRoll.winnersSectionAwaiting', {
+      pending: t(record.hidePeopleCounts ? 'chatRoll.winnersSectionAwaiting' : 'chatRoll.winnersSectionAwaitingWithCount', {
         count: winnerSectionCounts.pending,
       }),
-      no_response: t('chatRoll.winnersSectionNoResponse', {
+      no_response: t(record.hidePeopleCounts ? 'chatRoll.winnersSectionNoResponse' : 'chatRoll.winnersSectionNoResponseWithCount', {
         count: winnerSectionCounts.no_response,
       }),
     }),
-    [t, winnerSectionCounts],
+    [t, winnerSectionCounts, record.hidePeopleCounts],
   )
 
   const canMutate = canMutateWithEntitlements(envelope)
@@ -856,6 +856,9 @@ function ChatRollSessionWorkspace(props: ChatRollSessionWorkspaceProps) {
                       onCombineModeChange={(mode) =>
                         updateDraft((current) => ({ ...current, combineMode: mode }))
                       }
+                      onHidePeopleCountsChange={(checked) =>
+                        updateDraft((current) => ({ ...current, hidePeopleCounts: checked }))
+                      }
                       onExcludeWinnerChange={(checked) =>
                         updateDraft((current) => ({
                           ...current,
@@ -932,7 +935,7 @@ function ChatRollSessionWorkspace(props: ChatRollSessionWorkspaceProps) {
           sx={workspaceMainColumnSx(settingsExpanded, kickChatExpanded, theme)}
         >
           <NameListCard
-            title={t('chatRoll.participantsTitle', {
+            title={t(record.hidePeopleCounts ? 'chatRoll.participantsTitle' : 'chatRoll.participantsTitleWithCount', {
               count: participantsForDisplay.length,
             })}
             icon={GroupIcon}
@@ -940,10 +943,10 @@ function ChatRollSessionWorkspace(props: ChatRollSessionWorkspaceProps) {
             removeAriaLabel={t('chatRoll.removeParticipant')}
             rows={participantsForDisplay}
             isRowInactive={(row) => isParticipantInactive(row.id)}
-            activeSectionLabel={t('chatRoll.participantsActiveLabel', {
+            activeSectionLabel={t(record.hidePeopleCounts ? 'chatRoll.participantsActiveLabel' : 'chatRoll.participantsActiveLabelWithCount', {
               count: participantActiveCount,
             })}
-            inactiveSectionLabel={t('chatRoll.participantsInactiveLabel', {
+            inactiveSectionLabel={t(record.hidePeopleCounts ? 'chatRoll.participantsInactiveLabel' : 'chatRoll.participantsInactiveLabelWithCount', {
               count: participantInactiveCount,
             })}
             renderRowExtra={(row) =>
@@ -971,7 +974,7 @@ function ChatRollSessionWorkspace(props: ChatRollSessionWorkspaceProps) {
           sx={workspaceMainColumnSx(settingsExpanded, kickChatExpanded, theme)}
         >
           <NameListCard
-            title={t('chatRoll.winnersTitle', { count: wins.length })}
+            title={t(record.hidePeopleCounts ? 'chatRoll.winnersTitle' : 'chatRoll.winnersTitleWithCount', { count: wins.length })}
             icon={EmojiEventsIcon}
             iconVariant="primary"
             emptyLabel={t('chatRoll.noWinners')}
