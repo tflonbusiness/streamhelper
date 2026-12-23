@@ -43,11 +43,11 @@ export function ContinueWorkspacePage() {
       <Box sx={{ position: 'relative', zIndex: 1, py: { xs: 4, md: 6 } }}>
         <PageShell wide>
           <Stack spacing={3} sx={{ maxWidth: 720, mx: 'auto' }}>
-            <Stack spacing={1} textAlign="center">
+            <Stack spacing={1} sx={{ textAlign: 'center' }}>
               <Typography variant="h4" component="h1" sx={{ fontWeight: 700 }}>
                 {t('continueWorkspace.title')}
               </Typography>
-              <Typography variant="body1" color="text.secondary">
+              <Typography variant="body1" color="textSecondary">
                 {t('continueWorkspace.description')}
               </Typography>
             </Stack>
@@ -65,7 +65,7 @@ export function ContinueWorkspacePage() {
                       <Typography variant="h6" component="h2">
                         {t('continueWorkspace.streamerTitle')}
                       </Typography>
-                      <Typography variant="body2" color="text.secondary">
+                      <Typography variant="body2" color="textSecondary">
                         {t('continueWorkspace.streamerDescription')}
                       </Typography>
                     </Stack>
@@ -85,7 +85,7 @@ export function ContinueWorkspacePage() {
                       <Typography variant="h6" component="h2">
                         {t('continueWorkspace.serviceTitle')}
                       </Typography>
-                      <Typography variant="body2" color="text.secondary">
+                      <Typography variant="body2" color="textSecondary">
                         {t('continueWorkspace.serviceDescription')}
                       </Typography>
                     </Stack>

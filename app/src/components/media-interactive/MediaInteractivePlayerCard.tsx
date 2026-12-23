@@ -37,11 +37,17 @@ const OVERLAY_THUMB = 52
 const StyledWorkspaceCard = styled(Stack, {
   shouldForwardProp: (prop) => prop !== 'empty',
 })<{ empty?: boolean }>(({ theme, empty }) => ({
-  flexDirection: 'row',
+  display: 'grid',
+  gridTemplateColumns: 'auto minmax(0, 1fr) auto',
   alignItems: 'center',
   gap: theme.spacing(2),
   padding: theme.spacing(2),
-  ...(moduleLiveHeroCardSx('danger', theme, empty) as object),
+  '@container player (max-width: 432px)': {
+    gridTemplateColumns: 'auto minmax(0, 1fr)',
+    gap: theme.spacing(1.5),
+    padding: theme.spacing(1.5),
+  },
+  ...(moduleLiveHeroCardSx(theme, empty) as object),
   '& > *': {
     position: 'relative',
     zIndex: 1,
@@ -74,6 +80,9 @@ const StyledThumb = styled(Box, {
 })<{ size: number; overlay?: boolean }>(({ theme, size, overlay }) => ({
   width: size,
   height: size,
+  ...(!overlay && {
+    '@container player (max-width: 432px)': { width: 44, height: 44 },
+  }),
   flexShrink: 0,
   borderRadius: overlay ? theme.spacing(1) : theme.spacing(1.25),
   overflow: 'hidden',
@@ -103,13 +112,18 @@ const StyledMeta = styled(Stack)({
 const StyledTitle = styled(Typography, {
   shouldForwardProp: (prop) => prop !== 'overlay',
 })<{ overlay?: boolean }>(({ overlay }) => ({
-  fontWeight: 700,
+  fontWeight: overlay ? 700 : 600,
   fontSize: overlay ? '0.9375rem' : '1rem',
   lineHeight: 1.35,
   color: overlay ? '#fff' : undefined,
-  overflow: overlay ? 'visible' : 'hidden',
-  textOverflow: overlay ? 'clip' : 'ellipsis',
-  whiteSpace: overlay ? 'normal' : 'nowrap',
+  whiteSpace: 'normal',
+  overflowWrap: 'anywhere',
+  ...(!overlay && {
+    display: '-webkit-box',
+    WebkitBoxOrient: 'vertical',
+    WebkitLineClamp: 2,
+    overflow: 'hidden',
+  }),
 }))
 
 const StyledSubtitle = styled(Typography, {
@@ -120,7 +134,8 @@ const StyledSubtitle = styled(Typography, {
   color: overlay ? alpha(theme.palette.common.white, 0.72) : theme.palette.text.secondary,
   overflow: 'hidden',
   textOverflow: 'ellipsis',
-  whiteSpace: 'nowrap',
+  whiteSpace: overlay ? 'nowrap' : 'normal',
+  overflowWrap: 'anywhere',
 }))
 
 const StyledTransport = styled(Stack)(({ theme }) => ({
@@ -128,19 +143,25 @@ const StyledTransport = styled(Stack)(({ theme }) => ({
   alignItems: 'center',
   gap: theme.spacing(0.5),
   flexShrink: 0,
+  '@container player (max-width: 432px)': {
+    gridColumn: '1 / -1',
+    justifyContent: 'center',
+    gap: theme.spacing(2),
+    '& .MuiIconButton-root': { width: 44, height: 44 },
+  },
 }))
 
 const StyledPlayButton = styled(IconButton)(({ theme }) => ({
   width: 44,
   height: 44,
-  backgroundColor: theme.palette.error.main,
-  color: theme.palette.error.contrastText,
+  backgroundColor: theme.palette.primary.main,
+  color: theme.palette.primary.contrastText,
   '&:hover': {
-    backgroundColor: theme.palette.error.dark,
+    backgroundColor: theme.palette.primary.light,
   },
   '&.Mui-disabled': {
-    backgroundColor: alpha(theme.palette.error.main, 0.35),
-    color: alpha(theme.palette.error.contrastText, 0.7),
+    backgroundColor: theme.palette.action.disabledBackground,
+    color: theme.palette.action.disabled,
   },
 }))
 
@@ -226,7 +247,7 @@ export function MediaInteractivePlayerCard({
         ) : (
           <>
             {overlay ? (
-              <StyledTitle overlay={overlay} variant="body2" component="div">
+              <StyledTitle overlay={overlay} variant="body2" as="div">
                 <MediaInteractiveMarqueeText text={track.title} />
               </StyledTitle>
             ) : (

@@ -1,6 +1,6 @@
-import { alpha, type Theme } from '@mui/material/styles'
+import { type Theme } from '@mui/material/styles'
 import type { ModuleIconVariant } from '@/lib/modules'
-import { MODULE_CATALOG } from '@/lib/modules'
+import { getModuleDefinition } from '@/lib/modules'
 import { colors } from '@/theme/colors'
 
 export function moduleAccentColor(
@@ -22,21 +22,14 @@ export function moduleAccentColor(
       return colors.purple[500]
     case 'muted':
       return theme.palette.text.secondary
+    default:
+      return colors.widget[variant]
   }
-}
-
-export function moduleAccentGradient(
-  variant: ModuleIconVariant,
-  theme: Theme,
-  opacity = 0.14,
-): string {
-  const accent = moduleAccentColor(variant, theme)
-  return `linear-gradient(145deg, ${alpha(accent, opacity)} 0%, transparent 55%)`
 }
 
 export function moduleAccentForModuleId(moduleId: string, theme: Theme): string {
   const variant =
-    MODULE_CATALOG.find((module) => module.id === moduleId)?.iconVariant ??
+    getModuleDefinition(moduleId)?.iconVariant ??
     'primary'
   return moduleAccentColor(variant, theme)
 }

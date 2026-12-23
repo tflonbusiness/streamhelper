@@ -15,7 +15,7 @@ export function buildBonusBuyMoneyInputSlotProps(currencyCode?: string | null) {
         <InputAdornment position="start">
           <Typography
             variant="body2"
-            color="text.secondary"
+            color="textSecondary"
             aria-hidden
             sx={{ fontWeight: 600 }}
           >

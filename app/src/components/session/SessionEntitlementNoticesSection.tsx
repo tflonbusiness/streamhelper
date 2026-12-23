@@ -20,7 +20,7 @@ export function SessionEntitlementNoticesSection({
   }
 
   return (
-    <StyledSessionCard elevation={0} component="section">
+    <StyledSessionCard elevation={0} role="region">
       <StyledSessionCardContent sx={{ py: 0, '&:last-child': { pb: 0 } }}>
         <EntitlementNoticesSection
           envelope={envelope}

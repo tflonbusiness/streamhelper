@@ -1,4 +1,4 @@
-import { Grid } from '@mui/material'
+import { Button, Dialog, DialogTitle, DialogContent, DialogActions, Grid, Stack, TextField, Typography } from '@mui/material'
 import PlaylistPlayOutlinedIcon from '@mui/icons-material/PlaylistPlayOutlined'
 import SensorsIcon from '@mui/icons-material/Sensors'
 import LibraryMusicOutlinedIcon from '@mui/icons-material/LibraryMusicOutlined'
@@ -21,6 +21,9 @@ import {
 import { useMediaInteractiveMutations } from '@/queries/use-media-interactive'
 
 type MediaInteractiveWorkspaceSectionProps = {
+  youtubeFallback: boolean
+  onOpenSettings: () => void
+  provider: MediaInteractiveItem['provider']
   accountId: number
   queueItems: MediaInteractiveItem[]
   backupItems: MediaInteractiveItem[]
@@ -29,6 +32,9 @@ type MediaInteractiveWorkspaceSectionProps = {
 }
 
 export function MediaInteractiveWorkspaceSection({
+  youtubeFallback,
+  onOpenSettings,
+  provider,
   accountId,
   queueItems,
   backupItems,
@@ -36,8 +42,19 @@ export function MediaInteractiveWorkspaceSection({
   paused,
 }: MediaInteractiveWorkspaceSectionProps) {
   const { t } = useTranslation()
-  const { showSuccess } = useNotification()
+  const { showSuccess, showError, showNotification } = useNotification()
   const mutations = useMediaInteractiveMutations(accountId)
+
+  const [pending, setPending] = useState<MediaInteractiveItem | null>(null)
+  const [link, setLink] = useState('')
+  const openPending = (item: MediaInteractiveItem) => {
+    setPending(item)
+    setLink(item.trackId === 'pending' || item.rejectReason === 'player_unavailable' ? '' : item.trackUrl)
+  }
+  const onError = (error: Error) => {
+    const key = /^[a-z_]+$/.test(error.message) ? error.message : 'unknown'
+    showError(t('mediaInteractive.rejectedReason.' + key, { defaultValue: t('mediaInteractive.addError') }))
+  }
 
   const [staffUrl, setStaffUrl] = useState('')
   const [staffTarget, setStaffTarget] = useState<'queue' | 'backup'>('queue')
@@ -55,26 +72,31 @@ export function MediaInteractiveWorkspaceSection({
   const handleStaffAdd = () => {
     const url = staffUrl.trim()
     if (!url) return
-    void mutations.staffEnqueue
-      .mutateAsync({ url, listKind: staffTarget })
-      .then(() => {
+    mutations.staffEnqueue.mutate({ url, listKind: staffTarget }, {
+      onSuccess: ({ items }) => {
         setStaffUrl('')
-        showSuccess(t('mediaInteractive.added'))
-      })
+        if (items[0]?.status === 'pending') {
+          showNotification(t('mediaInteractive.pending'), 'warning')
+          openPending(items[0])
+        } else {
+          showSuccess(t('mediaInteractive.added'))
+        }
+      },
+      onError,
+    })
   }
 
   return (
     <StyledCard>
       <StyledCardContent>
+        <SectionHeader
+          title={t('mediaInteractive.workspaceSectionTitle')}
+          description={t('mediaInteractive.workspaceSectionDescription')}
+          icon={SensorsIcon}
+          iconVariant="primary"
+          showDivider={false}
+        />
         <StyledContentStack>
-          <SectionHeader
-            title={t('mediaInteractive.workspaceSectionTitle')}
-            description={t('mediaInteractive.workspaceSectionDescription')}
-            icon={SensorsIcon}
-            iconVariant="danger"
-            showDivider={false}
-          />
-
           <MediaInteractiveNowPlayingHero
             nowPlaying={nowPlaying}
             paused={paused}
@@ -83,6 +105,8 @@ export function MediaInteractiveWorkspaceSection({
           />
 
           <MediaInteractiveStaffAddForm
+            onOpenSettings={onOpenSettings}
+            provider={provider}
             url={staffUrl}
             target={staffTarget}
             disabled={mutations.staffEnqueue.isPending}
@@ -91,9 +115,9 @@ export function MediaInteractiveWorkspaceSection({
             onSubmit={handleStaffAdd}
           />
 
-          <SectionDivider />
+          <SectionDivider sx={{ my: 0, mx: { xs: -2, sm: -3 } }} />
 
-          <Grid container spacing={3} alignItems="flex-start">
+          <Grid container spacing={3} sx={{ alignItems: 'flex-start' }}>
             <Grid size={{ xs: 12, lg: 6 }}>
               <StyledSubsectionStack>
                 <StyledSubsectionLabel>
@@ -109,6 +133,7 @@ export function MediaInteractiveWorkspaceSection({
                   queueItems.map((item, index) => (
                     <MediaInteractiveQueueItemRow
                       key={item.id}
+                      onConfirm={() => openPending(item)}
                       item={item}
                       disableUp={index === 0}
                       disableDown={index === queueItems.length - 1}
@@ -139,6 +164,7 @@ export function MediaInteractiveWorkspaceSection({
                   backupItems.map((item, index) => (
                     <MediaInteractiveQueueItemRow
                       key={item.id}
+                      onConfirm={() => openPending(item)}
                       item={item}
                       disableUp={index === 0}
                       disableDown={index === backupItems.length - 1}
@@ -157,6 +183,38 @@ export function MediaInteractiveWorkspaceSection({
           </Grid>
         </StyledContentStack>
       </StyledCardContent>
+      <Dialog open={!!pending} onClose={() => setPending(null)} fullWidth maxWidth="xs">
+        <DialogTitle>{t('mediaInteractive.pending')}</DialogTitle>
+        <DialogContent>
+          <Stack spacing={2}>
+            <Typography sx={{ overflowWrap: 'anywhere' }}>{pending?.title}</Typography>
+            <Typography color="text.secondary" variant="body2">
+              {t(pending?.rejectReason === 'player_unavailable'
+                ? 'mediaInteractive.playerUnavailable' : 'mediaInteractive.pendingHelp')}
+            </Typography>
+            {pending?.provider === 'yandex' && youtubeFallback && (
+              <Typography variant="body2">{t('mediaInteractive.allowReplacement')}</Typography>
+            )}
+            <Button component="a" href={pending?.trackUrl} target="_blank" rel="noopener noreferrer" variant="outlined">
+              {t('mediaInteractive.openService', {
+                service: pending?.provider === 'yandex' ? t('mediaInteractive.yandex') : 'YouTube',
+              })}
+            </Button>
+            <TextField size="small" label={t('mediaInteractive.trackLink')}
+              value={link} onChange={(event) => setLink(event.target.value)} />
+          </Stack>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setPending(null)}>{t('common.cancel')}</Button>
+          <Button variant="contained" disabled={!link.trim() || mutations.confirm.isPending}
+            onClick={() => pending && mutations.confirm.mutate({ itemId: pending.id, url: link }, {
+              onSuccess: () => { setPending(null); showSuccess(t('mediaInteractive.added')) },
+              onError,
+            })}>
+            {t('mediaInteractive.confirmTrack')}
+          </Button>
+        </DialogActions>
+      </Dialog>
     </StyledCard>
   )
 }

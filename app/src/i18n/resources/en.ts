@@ -35,7 +35,7 @@ export const en = {
     session: "Session",
     sessionsTitle: "Sessions",
     sessionsSectionDescription:
-      "All account sessions: active, on air, and archived.",
+      "Active, live and archived sessions",
     otherSessionsTitle: "Other sessions",
     openSession: "Open session",
     backToSessions: "Back to sessions",
@@ -112,7 +112,7 @@ export const en = {
     shape: "Shape",
     typography: "Typography",
     streamWidgetDescription:
-      "Widget settings, OBS browser source link, and overlay preview."
+      "Appearance, OBS link and overlay preview"
   },
   table: {
     title: "Title",
@@ -181,6 +181,7 @@ export const en = {
     moderator: "Moderator"
   },
   dashboard: {
+    liveSessions: "Live sessions",
     title: "Home",
     description: "Team overview and activity",
     descriptionExpired:
@@ -201,7 +202,7 @@ export const en = {
     kickStatsDescription: "Live stats from your connected Kick channel",
     role: "Role",
     offAir: "off air",
-    giftedSubs: "gifted subs",
+    giftedSubs: "Gifted subscriptions",
     streamStatus: "Stream status",
     viewers: "Viewers",
     subscribers: "Subscribers",
@@ -258,79 +259,90 @@ export const en = {
       removeAria: "Remove {{name}} from favorites",
       saveError: "Could not save favorites.",
     },
-    availableSectionTitle: "Available now",
+    availableSectionTitle: "Available widgets",
     comingSoonSectionTitle: "Coming soon",
     comingSoonBadge: "Preview",
     comingSoonGameCount: "{{count}} widgets",
     comingSoonLineupTitle: "In the lineup",
     comingSoonSectionDescription:
-      "Planned stream widgets for Kick. We roll them out in phases; when a widget is ready, it moves to Available now.",
+      "These widgets will be added to the catalog as they become available.",
     catalog: {
       'bonus-buy': {
         name: "Bonus Buy",
         description:
-          "Track purchased slots, analyze multipliers, and pick the best slot by audience vote. Customize an OBS widget to show progress on stream and involve chat in the choice."
+          "Track purchased slots and multipliers in OBS and let viewers vote for their favorite"
       },
       'prize-spin': {
         name: "Prize Wheel",
         description:
-          "Interactive prize wheels with your own prize set — customize sectors and coefficients for your stream. Push the wheel via OBS in real time so viewers see every spin and result on overlay."
+          "Set prizes and sector weights, then show each spin and result in OBS"
       },
       'chat-roll': {
         name: "Chat Roll",
         description:
-          "Draw a winner in Kick chat with a keyword viewers type — transparent and live on stream. Flexible settings fit your format without extra work for your team."
+          "Draw a winner from viewers who entered the keyword in Kick chat"
       },
       'media-interactive': {
         name: "Media Interactive",
         description:
-          "Viewers queue any YouTube video with channel points — backup playback, OBS overlay, and full operator control."
+          "Take Yandex Music or YouTube requests for channel points"
       },
       'first-reaction': {
         name: "First Reaction",
         description:
-          "A word flashes on overlay — the first matching chat command wins."
+          "Show a word on the overlay. The first correct chat command wins."
       },
       'growing-jackpot': {
         name: "Growing Jackpot",
         description:
-          "Pool and prize grow until the timer ends; one random winner."
+          "The prize grows until time runs out. One player wins at random."
       },
       'red-vs-black': {
         name: "Red vs Black",
         description:
-          "Blind side vote — counts reveal at the end; winner from the winning pool."
+          "Blind side vote — counts reveal at the end; winner from the winning pool"
       },
       'tower': {
         name: "Tower",
         description:
-          "Random eliminations each floor until one survivor remains."
+          "Random eliminations each floor until one survivor remains"
       },
       'safe-crack': {
         name: "Safe Crack",
         description:
-          "One guess per viewer — exact code match wins before time runs out."
+          "One guess per viewer — exact code match wins before time runs out"
       },
       'limit-50': {
         name: "Limit 50",
         description:
-          "First N joiners fill the pool; timer and prize, then one winner."
+          "First N joiners fill the pool; timer and prize, then one winner"
       },
       'marathon': {
         name: "Marathon",
         description:
-          "Catch flash windows to build a streak and qualify for the finale draw."
+          "Catch flash windows to build a streak and qualify for the finale draw"
       }
     }
   },
   mediaInteractive: {
+    controlTab: "Player",
+    statsTab: "Stats",
+    tabAria: "Music sections",
+    queueProblem: "Unable to load the queue. Check your connection and try again.",
+    retryQueue: "Retry",
+    waitingObs: "Waiting for OBS",
+    onlineObs: "OBS connected",
+    previewObs: "Preview open · Waiting for OBS",
+    missingStatus: "OBS status unknown",
+    recentFailure: "A recent track failed to play. Check the queue and source availability.",
+    obsInfo: "This status reflects overlay requests in the past 15 seconds. Check audio in the OBS mixer.",
     title: "Media Interactive",
-    description: "Points-based YouTube queue and backup player for your stream",
+    description: "Channel point music requests and backup playback",
     controlTitle: "Queue & playback",
     controlDescription: "Playback controls, quick staff enqueue, and queue lists side by side.",
     workspaceSectionTitle: "Live control",
     workspaceSectionDescription:
-      "Playback, staff enqueue, and both playlists in one workspace — like other module pages.",
+      "Manage playback, viewer requests and backup tracks",
     transport: "Playback",
     nowPlaying: "Now playing",
     requestedBy: "Ordered by {{nick}}",
@@ -350,7 +362,25 @@ export const en = {
       "Add tracks here in advance — they play when the order queue is empty.",
     staffAdd: "Add video (staff)",
     staffTarget: "Destination",
-    youtubeUrl: "YouTube link or playlist",
+    service: "Music service",
+    changeService: "Change service",
+    youtubeFallback: "If Yandex Music is unavailable, look for this song on YouTube",
+    replace: "Playback failed · Replace",
+    playerUnavailable: "Yandex Music could not start in the overlay. Supply a working link to keep this request and its points.",
+    allowReplacement: "You can also paste a YouTube link to the same song.",
+    yandex: "Yandex Music",
+    serviceHint: "Applies to new viewer and staff requests. Tracks already in the queue keep their original source.",
+    yandexPlayback: "Adjust Yandex Music volume in OBS. Full playback depends on the region and subscription in the player.",
+    trackInput: "Title or link",
+    trackExample: "Artist — Song title",
+    youtubeHint: "YouTube · Title, video link or playlist",
+    yandexHint: "Yandex Music · Title or a link to a single track",
+    pending: "Confirm track",
+    pendingHelp: "Automatic verification failed. Open the service, check the title and duration, then confirm the direct link. The original request and points will be preserved.",
+    openService: "Open {{service}}",
+    trackLink: "Track link",
+    confirmTrack: "Queue track",
+    addError: "Could not add the track. Please try again.",
     toQueue: "Add to queue",
     toBackup: "Add to backup",
     addTrack: "Add",
@@ -376,6 +406,13 @@ export const en = {
     rejectedReasonUnknown: "Reason not specified",
     rejectedReason: {
       invalid_youtube_url: "Invalid YouTube link",
+      invalid_media_input: "Enter a title or a track link from the selected service",
+      invalid_media_link: "Enter a direct track link from the requested service",
+      yandex_only: "Only Yandex Music requests are currently enabled",
+      youtube_only: "Only YouTube requests are currently enabled",
+      track_not_found: "Track unavailable or not found. Try the artist and title.",
+      playback_failed: "The player could not play this track",
+      order_unavailable: "This request was already processed or removed",
       duration_exceeds_limit: "Exceeds duration limit",
       playlists_disabled: "Playlists are disabled in settings",
     },
@@ -391,7 +428,7 @@ export const en = {
     viewerOrdersDescription:
       "Kick rewards, viewer limits, and queue behavior. Overlay options live in the stream widget block.",
     viewerOrdersStep1:
-      "On Kick, enable required viewer text on the reward (YouTube link).",
+      "Require a viewer message on Kick with a title or track link.",
     viewerOrdersStep2: "Turn on the rewards below that should accept orders.",
     viewerOrdersStep3:
       "When a viewer redeems on Kick, the track is added to your queue.",
@@ -403,7 +440,7 @@ export const en = {
     viewerOrdersDurationPreview: "≈ {{formatted}}",
     kickRewardNoInputShort: "Unavailable",
     kickRewardUnavailableReason:
-      "This reward does not require viewer text on Kick. Enable “requires viewer input” to accept YouTube links.",
+      "Enable “requires viewer input” on Kick to accept track titles or links.",
     viewerOrdersLimitTitle: "Track length limit",
     viewerOrdersLimitHint: "Tracks longer than this are rejected.",
     viewerOrdersPlaylistsTitle: "Viewer playlists",
@@ -439,7 +476,7 @@ export const en = {
     cutoverFinish: "Finish backup track, then play queue",
     maxDuration: "Max viewer video length (seconds)",
     kickRewardsSelectHint:
-      "Choose which channel point rewards add tracks to the queue (reward must ask viewers for text — e.g. a YouTube link).",
+      "Choose channel point rewards. Viewers enter the artist and title or a link from the selected service.",
     kickRewardsLoading: "Loading rewards from Kick…",
     kickRewardsLoadError: "Could not load channel rewards from Kick.",
     kickRewardsReauthHint:
@@ -683,11 +720,11 @@ export const en = {
     historyLiveNowTitle: "On air now",
     historyStartBalanceLabel: "Start balance",
     historyLiveHint:
-      "OBS overlay is active for this session while it is on air.",
+      "OBS overlay is active for this session while it is on air",
     historyNoLiveSession: "No session on air",
     historyNoLiveHint:
       "Go live from a session below or create a new one to show the bonus buy widget on stream.",
-    historyNoOtherSessions: "No other sessions in this view.",
+    historyNoOtherSessions: "No other sessions in this view",
     goLive: "Go live",
     couldNotGoLive: "Could not go live.",
     createSession: "Create session",
@@ -765,11 +802,11 @@ export const en = {
     historyListItemAria:
       "{{index}}. {{title}}, {{status}}. Open session.",
     historyLiveNowTitle: "On air now",
-    historyLiveHint: "OBS overlay is active for this session while it is on air.",
+    historyLiveHint: "OBS overlay is active for this session while it is on air",
     historyNoLiveSession: "No session on air",
     historyNoLiveHint:
       "Open a session and choose Go live to use it on stream.",
-    historyNoOtherSessions: "No other sessions in this view.",
+    historyNoOtherSessions: "No other sessions in this view",
     goLive: "Go live",
     couldNotGoLive: "Could not go live.",
     createSession: "Create session",
@@ -979,10 +1016,10 @@ export const en = {
     openOverlay: "Open overlay",
     obsLink: "OBS browser source URL",
     historyLiveNowTitle: "On air now",
-    historyLiveHint: "Go to the session workspace to run a giveaway.",
+    historyLiveHint: "Go to the session workspace to run a giveaway",
     historyNoLiveSession: "No session on air",
     historyNoLiveHint: "Open a session and go live to enable the overlay.",
-    historyNoOtherSessions: "No other sessions in this list.",
+    historyNoOtherSessions: "No other sessions in this list",
     historyCardMeta: "{{author}} · {{created}}",
     historyCardIndex: "#{{index}}",
     noArchivedSessions: "No archived sessions",
@@ -1006,7 +1043,7 @@ export const en = {
     historyDescription: "Growing Jackpot sessions for this account",
     noSessions: "No sessions yet",
     noArchivedSessions: "No archived sessions",
-    historyNoOtherSessions: "No other sessions in this list.",
+    historyNoOtherSessions: "No other sessions in this list",
     historyCardMeta: "{{author}} · {{created}}",
     historyCardIndex: "#{{index}}",
     couldNotLoadHistory: "Could not load session history",
@@ -1079,7 +1116,7 @@ export const en = {
     widgetSettingsLoadFailed: "Could not load overlay size",
     historyLiveNowTitle: "On air now",
     historyLiveKeyword: "Join command: {{keyword}}",
-    historyLiveHint: "Kick chat intake is active for this live session.",
+    historyLiveHint: "Kick chat intake is active for this live session",
     historyNoLiveSession: "No session on air",
     historyNoLiveHint: "Open a session and choose Go live to accept joins.",
     historyOpenSession: "Open session",
@@ -1119,6 +1156,23 @@ export const en = {
     couldNotArchiveRounds: "Could not archive round history"
   },
   chatRoll: {
+    needTwo: "At least two eligible participants are needed",
+    clearParticipants: "Clear all participants?",
+    clearWins: "Clear all winners?",
+    clearWarning: "This action cannot be undone.",
+    findParticipant: "Find a participant",
+    noMatches: "No matches. Check the name.",
+    chatShort: "Chat",
+    workspace: "Giveaway sections",
+    compact: "Compact list",
+    chatLive: "Receiving messages",
+    lastMessage: "Last at {{time}}",
+    chatSilent: "Waiting for messages",
+    chatDemo: "Test channel",
+    chatCheck: "Send a message in the linked channel. If it does not appear, check the Kick event subscription and webhook URL.",
+    chatUnavailableShort: "Connection interrupted",
+    winnerMessage: "Winner",
+    diagnostics: "Chat diagnostics",
     title: "Chat Roll",
     description: "Weighted chat giveaway for your stream",
     sessionDescription: "Weighted chat giveaway for your stream",
@@ -1136,16 +1190,16 @@ export const en = {
     historyLiveNowTitle: "On air now",
     historyLiveKeyword: "Keyword: {{keyword}}",
     historyLiveKeywordLabel: "Keyword",
-    historyLiveHint: "Kick chat intake is active for this session.",
+    historyLiveHint: "Kick chat intake is active for this session",
     historyNoLiveSession: "No session on air",
     historyNoLiveHint:
       "Open a session and choose Go live to start Kick chat intake.",
     historyOpenSession: "Open session",
     historyOtherSessionsTitle: "Other sessions",
-    historyNoOtherSessions: "No other sessions in this view.",
+    historyNoOtherSessions: "No other sessions in this view",
     createDialogTitle: "New Session",
     createDialogDescription:
-      "Create a chat roll session with a title for your stream.",
+      "Enter a title. Saved settings from your last Chat Roll session carry over. Participants and winners start with empty lists.",
     archiveSessionTitle: "Archive session?",
     noSessionToArchive: "No session to archive.",
     archiveListIntro: "{{title}} will be removed from the active list.",
@@ -1161,6 +1215,35 @@ export const en = {
     couldNotUpdateSession: "Could not update session",
     couldNotSaveSettings: "Could not save settings",
     settingsSaved: "Settings saved.",
+    conflict: "Settings changed on another device. Load the latest values.",
+    drawCount:"Winners",
+    drawMany:"Draw winners",
+    manySelected:"Winners selected",
+    drawLimit:"Not enough entrants. Reduce the number of winners.",
+    againCount:"Draw {{count}} more",
+    finishSettings: "Done",
+    retryLoading: "Refresh",
+    savedWord: "Saved",
+    resetDraw: "Reset",
+    resetTitle: "Reset settings?",
+    resetBody: "Restore the defaults, including !roll and open entries. Participants, chat and winners will be kept.",
+    discardChanges: "Load saved settings",
+    sound: "Win and reply sounds",
+    animate: "Winner animation",
+    roleFilter: "Filter participants",
+    everyone: "All",
+    skipReveal: "Skip",
+    another: "Draw again",
+    checkPresence: "Check response",
+    showMessages: "Messages",
+    noMessages: "No messages yet",
+    messagesFailed: "Could not load messages",
+    rollingGroup: "Drawing winners",
+    rollingNow: "Drawing a winner",
+    loadingSettings: "Saving…",
+    autoSaved: "Changes are saved automatically",
+    missedReply: "Time’s up",
+    selected: "Winner selected",
     settingsUnsaved: "Unsaved changes",
     settingsUnsavedBanner: "Changes are not saved yet. Click Save when you are done.",
     leaveUnsavedTitle: "Leave without saving?",
@@ -1257,7 +1340,7 @@ export const en = {
     showWinnerResponseInRevealHelp:
       "The winner modal shows the Kick chat message the winner sent to confirm the win.",
     replyInKickChat: "Reply in Kick chat",
-    replyInKickChatHelp: "Coming soon.",
+    replyInKickChatHelp: "The bot confirms each new entry in Kick chat.",
     requireWinnerChatResponse: "Require winner chat response",
     requireWinnerChatResponseHelp:
       "Winners must send any chat message within the time window to be marked confirmed.",
@@ -1273,7 +1356,12 @@ export const en = {
     kickChatTitle: "Kick chat",
     collapseKickChatPanel: "Hide Kick chat panel",
     expandKickChatPanel: "Show Kick chat panel",
-    kickChatFrameTitle: "Kick chat for {{slug}}",
+    chatWaiting: "New viewer messages will appear here.",
+    chatMock: "Test channel. Sign in with a real Kick account to receive messages.",
+    chatUnavailable: "Could not load chat.",
+    chatRetry: "Retry",
+    chatLatest: "Jump to latest",
+    chatViewer: "Viewer",
     kickChatNotConnectedBody:
       "Connect your Kick channel on the dashboard to preview chat here.",
     streamWidgetTitle: "Stream Widget",

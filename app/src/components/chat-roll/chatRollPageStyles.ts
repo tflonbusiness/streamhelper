@@ -1,5 +1,4 @@
 import {
-  Alert,
   Box,
   Button,
   Card,
@@ -7,7 +6,6 @@ import {
   Chip,
   FormControlLabel,
   FormLabel,
-  IconButton,
   RadioGroup,
   Stack,
   TextField,
@@ -28,17 +26,28 @@ export const RollActionBar = styled(Box)(({ theme }) => ({
   gap: theme.spacing(1),
   width: '100%',
   padding: theme.spacing(1.5),
-  borderRadius: theme.spacing(1),
+  borderRadius: 20,
   border: '1px solid',
   borderColor: alpha(theme.palette.primary.main, 0.28),
   backgroundColor: alpha(theme.palette.primary.main, 0.06),
 }))
 
+export const RollKeyword = styled('mark')(({ theme }) => ({
+  display: 'inline-block',
+  maxWidth: '100%',
+  color: theme.palette.primary.light,
+  backgroundColor: alpha(theme.palette.primary.main, 0.13),
+  borderRadius: 6,
+  padding: theme.spacing(0.25, 0.75),
+  fontWeight: 600,
+  overflowWrap: 'anywhere',
+}))
+
 export const RollButton = styled(Button)(({ theme }) => ({
   flex: '0 0 auto',
   minWidth: 200,
-  minHeight: 44,
-  fontWeight: 700,
+  '&.MuiButton-sizeMedium': { minHeight: 44 },
+  fontWeight: 600,
   fontSize: theme.typography.pxToRem(15),
   letterSpacing: '0.02em',
   boxShadow: theme.shadows[2],
@@ -54,7 +63,7 @@ export const ListCard = styled(Card)(({ theme }) => ({
   backgroundColor: theme.palette.background.paper,
   border: '1px solid',
   borderColor: theme.palette.divider,
-  borderRadius: theme.spacing(1),
+  borderRadius: 20,
   boxShadow: 'none',
   flex: 1,
   width: '100%',
@@ -102,7 +111,7 @@ export const WorkspaceSectionHeader = styled(Box)(({ theme }) => ({
   paddingLeft: theme.spacing(2),
   paddingRight: theme.spacing(2),
   paddingBottom: theme.spacing(1.5),
-  marginBottom: theme.spacing(3),
+  marginBottom: theme.spacing(2),
   backgroundColor: theme.palette.background.paper,
   borderBottom: `1px solid ${theme.palette.divider}`,
   '& > div:first-of-type': {
@@ -135,18 +144,21 @@ export const EmptyListText = styled(Typography)(({ theme }) => ({
 }))
 
 export const ListRowsStack = styled(Stack)(({ theme }) => ({
+  containerType: 'inline-size',
   gap: theme.spacing(1),
   flex: 1,
   minHeight: 0,
   overflowX: 'hidden',
   overflowY: 'auto',
   ...appScrollbarStyles(theme),
-  [theme.breakpoints.down('lg')]: {
-    maxHeight: 360,
-  },
+
 }))
 
 export const ListRowStack = styled(Stack)(({ theme }) => ({
+  '@keyframes roll-arrival': {
+    from: { backgroundColor: alpha(theme.palette.success.main, 0.18) },
+  },
+  flexWrap: 'wrap',
   flexDirection: 'row',
   alignItems: 'center',
   gap: theme.spacing(1),
@@ -155,12 +167,13 @@ export const ListRowStack = styled(Stack)(({ theme }) => ({
   paddingTop: theme.spacing(1),
   paddingBottom: theme.spacing(1),
   borderRadius: theme.shape.borderRadius,
+  backgroundColor: alpha(theme.palette.text.primary, 0.04),
   border: '1px solid',
   borderColor: theme.palette.divider,
 }))
 
 export const ListRowPrimaryStack = styled(Stack)({
-  flex: 1,
+  flex: '1 1 104px',
   minWidth: 0,
 })
 
@@ -172,10 +185,8 @@ export const ListRowNameTooltipWrap = styled('span')({
 })
 
 export const ListRowName = styled(Typography)({
-  fontFamily: 'monospace',
-  overflow: 'hidden',
-  textOverflow: 'ellipsis',
-  whiteSpace: 'nowrap',
+  overflowWrap: 'anywhere',
+  fontWeight: 500,
 })
 
 export const ListRowMeta = styled(Typography)({
@@ -194,6 +205,15 @@ export const ListRowMetaTooltipWrap = styled('span')({
 })
 
 export const ParticipantExtraStack = styled(Stack)(({ theme }) => ({
+  flexWrap: 'wrap',
+  maxWidth: '100%',
+  order: 1,
+  flexBasis: '100%',
+  '@container (min-width: 340px)': {
+    order: 0,
+    flexBasis: 'auto',
+    maxWidth: '54%',
+  },
   flexDirection: 'row',
   alignItems: 'center',
   gap: theme.spacing(0.5),
@@ -220,50 +240,16 @@ export const CoefficientChip = styled(Chip)(({ theme }) => ({
   borderColor: alpha(theme.palette.info.light, 0.24),
 }))
 
-export const SettingsCard = styled(Card)(({ theme }) => ({
-  backgroundColor: theme.palette.background.paper,
-  border: '1px solid',
-  borderColor: theme.palette.divider,
-  borderRadius: theme.spacing(1),
-  boxShadow: 'none',
-  flex: 1,
-  width: '100%',
-  minWidth: 0,
-  minHeight: 0,
-  height: '100%',
-  display: 'flex',
-  flexDirection: 'column',
-}))
-
-export const SettingsCardContent = styled(CardContent)(({ theme }) => ({
-  padding: theme.spacing(2),
-  flex: 1,
-  minHeight: 0,
-  display: 'flex',
-  flexDirection: 'column',
-  overflow: 'hidden',
-  '&:last-child': {
-    paddingBottom: theme.spacing(2),
-  },
-}))
-
-export const SettingsTitle = styled(Typography)(({ theme }) => ({
-  fontWeight: 600,
-  marginBottom: theme.spacing(1.5),
-}))
-
-export const SettingsStack = styled(Stack)(({ theme }) => ({
-  gap: theme.spacing(1.5),
-}))
-
 export const SettingsLeftPanel = styled(Stack)(({ theme }) => ({
   gap: theme.spacing(2),
   height: '100%',
 }))
 
 export const SettingsGroupPanel = styled(Box)(({ theme }) => ({
-  padding: theme.spacing(2),
-  borderRadius: theme.spacing(1.25),
+  padding: theme.spacing(1.5),
+  borderRadius: 16,
+  overflowWrap: 'anywhere',
+  '& .MuiSwitch-root': { margin: 0 },
   border: '1px solid',
   borderColor: theme.palette.divider,
   backgroundColor: alpha(theme.palette.background.default, 0.55),
@@ -275,9 +261,7 @@ export const SettingsGroupTitle = styled(Typography)(({ theme }) => ({
   gap: theme.spacing(0.75),
   color: theme.palette.text.secondary,
   fontWeight: 600,
-  letterSpacing: '0.04em',
-  textTransform: 'uppercase',
-  fontSize: '0.6875rem',
+  fontSize: '0.9375rem',
   marginBottom: theme.spacing(1.25),
   '& .MuiSvgIcon-root': {
     fontSize: '1rem',
@@ -294,7 +278,8 @@ export const SettingsGroupTitleButton = styled('button', {
   gap: theme.spacing(1),
   width: '100%',
   margin: 0,
-  marginBottom: expanded ? theme.spacing(1.25) : 0,
+  marginBottom: expanded ? theme.spacing(2) : 0,
+  minHeight: 24,
   padding: 0,
   border: 'none',
   background: 'transparent',
@@ -328,13 +313,11 @@ export const SettingsGroupExpandIcon = styled(ExpandMoreIcon, {
 
 export const SettingsToggleCard = styled(Box)(({ theme }) => ({
   display: 'flex',
-  alignItems: 'flex-start',
+  alignItems: 'center',
+  justifyContent: 'space-between',
   gap: theme.spacing(1),
-  padding: theme.spacing(1.25, 1.5),
-  borderRadius: theme.shape.borderRadius,
-  border: '1px solid',
-  borderColor: theme.palette.divider,
-  backgroundColor: theme.palette.background.paper,
+  padding: theme.spacing(0.5, 0),
+  '& > .MuiSwitch-root': { order: 1 },
 }))
 
 export const SettingsToggleCardColumn = styled(SettingsToggleCard)({
@@ -344,7 +327,8 @@ export const SettingsToggleCardColumn = styled(SettingsToggleCard)({
 
 export const SettingsToggleCardRow = styled(Box)(({ theme }) => ({
   display: 'flex',
-  alignItems: 'flex-start',
+  flexDirection: 'row-reverse',
+  alignItems: 'center',
   gap: theme.spacing(1),
 }))
 
@@ -366,18 +350,14 @@ export const SettingsSectionLabel = styled(Typography)(({ theme }) => ({
   display: 'block',
   color: theme.palette.text.secondary,
   fontWeight: 600,
-  letterSpacing: '0.04em',
-  textTransform: 'uppercase',
   marginBottom: theme.spacing(0.75),
-  fontSize: '0.6875rem',
+  fontSize: '0.8125rem',
 }))
 
 export const CombineFormLabel = styled(FormLabel)(({ theme }) => ({
   color: theme.palette.text.secondary,
-  fontSize: '0.6875rem',
+  fontSize: '0.8125rem',
   fontWeight: 600,
-  letterSpacing: '0.04em',
-  textTransform: 'uppercase',
   marginBottom: theme.spacing(0.5),
 }))
 
@@ -415,10 +395,13 @@ export const RoleRowStack = styled(Stack, {
   borderRadius: theme.shape.borderRadius,
   border: '1px solid',
   borderColor: theme.palette.divider,
-  opacity: enabled ? 1 : 0.55,
+  backgroundColor: theme.palette.background.paper,
+  opacity: enabled ? 1 : 0.65,
+  flexWrap: 'wrap',
 }))
 
 export const RoleLabel = styled(Typography)({
+  overflowWrap: 'anywhere',
   flex: 1,
   minWidth: 0,
   fontWeight: 500,
@@ -437,74 +420,11 @@ export const KeywordField = styled(TextField)(({ theme }) => ({
 }))
 
 export const RoleWeightField = styled(TextField)(({ theme }) => ({
-  width: 72,
+  width: 92,
   flexShrink: 0,
+  '@container (max-width: 216px)': { width: '100%' },
   '& .MuiOutlinedInput-root': {
     backgroundColor: theme.palette.background.default,
     fontSize: '0.8125rem',
-  },
-}))
-
-export const SettingsUnsavedAlert = styled(Alert)(({ theme }) => ({
-  marginTop: theme.spacing(1),
-  marginBottom: theme.spacing(1.5),
-  paddingTop: theme.spacing(0.5),
-  paddingBottom: theme.spacing(0.5),
-  alignItems: 'center',
-  fontSize: theme.typography.pxToRem(13),
-  lineHeight: 1.45,
-  backgroundColor: alpha(theme.palette.warning.main, 0.08),
-  borderColor: alpha(theme.palette.warning.main, 0.35),
-  '& .MuiAlert-icon': {
-    paddingTop: 0,
-    paddingBottom: 0,
-    marginRight: theme.spacing(1),
-    opacity: 0.9,
-  },
-  '& .MuiAlert-message': {
-    paddingTop: theme.spacing(0.25),
-    paddingBottom: theme.spacing(0.25),
-  },
-}))
-
-export const SettingsHeaderActions = styled(Stack)(({ theme }) => ({
-  flexDirection: 'row',
-  alignItems: 'center',
-  gap: theme.spacing(0.5),
-  flexShrink: 0,
-}))
-
-export const SETTINGS_PANEL_COLLAPSED_WIDTH = 52
-
-export const SettingsCollapsedCard = styled(SettingsCard)({
-  width: SETTINGS_PANEL_COLLAPSED_WIDTH,
-  maxWidth: SETTINGS_PANEL_COLLAPSED_WIDTH,
-  flex: '1 1 auto',
-  alignSelf: 'stretch',
-})
-
-export const SettingsCollapsedRail = styled(Stack)(({ theme }) => ({
-  alignItems: 'center',
-  gap: theme.spacing(1.5),
-  paddingTop: theme.spacing(0.5),
-  paddingBottom: theme.spacing(0.5),
-  height: '100%',
-}))
-
-export const SettingsExpandButton = styled(IconButton)(({ theme }) => ({
-  width: 32,
-  height: 32,
-  color: theme.palette.text.secondary,
-}))
-
-export const SettingsSaveButton = styled(Button)(({ theme }) => ({
-  flexShrink: 0,
-  minWidth: 0,
-  paddingLeft: theme.spacing(1.5),
-  paddingRight: theme.spacing(1.75),
-  whiteSpace: 'nowrap',
-  boxShadow: 'none',
-  '&:hover': {
-    boxShadow: 'none',
   },
 }))

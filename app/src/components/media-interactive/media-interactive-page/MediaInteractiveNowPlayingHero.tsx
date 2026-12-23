@@ -1,8 +1,9 @@
-import { Stack, Typography } from '@mui/material'
+import { Stack } from '@mui/material'
 import { styled } from '@mui/material/styles'
 import { useTranslation } from 'react-i18next'
 import type { MediaInteractiveItem } from '@/api/media-interactive'
 import { MediaInteractivePlayerCard } from '@/components/media-interactive/MediaInteractivePlayerCard'
+import { StyledSubsectionLabel } from './media-interactive-page-styles'
 
 type MediaInteractiveNowPlayingHeroProps = {
   nowPlaying: MediaInteractiveItem | null | undefined
@@ -13,15 +14,8 @@ type MediaInteractiveNowPlayingHeroProps = {
 }
 
 const StyledHeroSection = styled(Stack)(({ theme }) => ({
+  container: 'player / inline-size',
   gap: theme.spacing(1.5),
-}))
-
-const StyledSectionLabel = styled(Typography)(({ theme }) => ({
-  fontSize: '0.6875rem',
-  fontWeight: 600,
-  letterSpacing: '0.06em',
-  textTransform: 'uppercase',
-  color: theme.palette.text.secondary,
 }))
 
 export function MediaInteractiveNowPlayingHero({
@@ -35,9 +29,9 @@ export function MediaInteractiveNowPlayingHero({
 
   return (
     <StyledHeroSection>
-      <StyledSectionLabel component="p">
+      <StyledSubsectionLabel>
         {t('mediaInteractive.transport')}
-      </StyledSectionLabel>
+      </StyledSubsectionLabel>
       <MediaInteractivePlayerCard
         variant="workspace"
         track={nowPlaying}

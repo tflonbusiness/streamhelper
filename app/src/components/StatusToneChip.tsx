@@ -23,7 +23,7 @@ export function statusToneChipSx(
       ? {
           color,
           ml: 1,
-          mr: -0.25,
+          mr: 0.25,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',

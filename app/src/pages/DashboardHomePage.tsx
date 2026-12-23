@@ -1,7 +1,7 @@
+import { DashboardLiveSessions } from '@/components/DashboardLiveSessions'
 import Box from '@mui/material/Box'
 import Stack from '@mui/material/Stack'
 import { useTranslation } from 'react-i18next'
-import DashboardIcon from '@mui/icons-material/Dashboard'
 import { DashboardModuleQuickAccess } from '@/components/DashboardModuleQuickAccess'
 import { DashboardSubscriptionBanner } from '@/components/DashboardSubscriptionBanner'
 import { DashboardWelcomeBanner } from '@/components/DashboardWelcomeBanner'
@@ -27,32 +27,28 @@ export function DashboardHomePage() {
             ? t('dashboard.descriptionExpired')
             : t('dashboard.description')
         }
-        icon={DashboardIcon}
-        iconVariant={subscriptionInactive ? 'warning' : 'primary'}
       />
 
       {hasAccount ? <DashboardSubscriptionBanner user={user} /> : null}
 
+      {hasSubscriptionAccess && user?.accountId ? (
+        <DashboardLiveSessions accountId={user.accountId} />
+      ) : null}
+      {hasSubscriptionAccess ? <DashboardModuleQuickAccess /> : null}
       {hasAccount && user?.accountId ? (
         <Box
           sx={{
             display: 'grid',
             gridTemplateColumns: {
               xs: '1fr',
-              lg: 'minmax(0, 1fr) minmax(300px, 400px)',
+              md: 'minmax(0, 1.5fr) minmax(300px, 1fr)',
             },
-            gap: 3,
+            gap: 2,
             alignItems: 'stretch',
           }}
         >
-          <Stack spacing={3} sx={{ minWidth: 0 }}>
-            <DashboardWelcomeBanner user={user} />
-            {hasSubscriptionAccess ? <DashboardModuleQuickAccess /> : null}
-          </Stack>
-
-          <Box sx={{ minWidth: 0, display: 'flex', flexDirection: 'column' }}>
-            <KickChannelStatsSection accountId={user.accountId} layout="sidebar" />
-          </Box>
+          <DashboardWelcomeBanner user={user} />
+          <KickChannelStatsSection accountId={user.accountId} />
         </Box>
       ) : null}
     </Stack>

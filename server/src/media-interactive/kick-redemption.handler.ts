@@ -33,7 +33,7 @@ export class KickRedemptionHandler {
     }
 
     this.logger.log(
-      `youtube media redemption account=${result.accountId} item=${result.item.id} status=${result.item.status}`,
+      `media redemption account=${result.accountId} item=${result.item.id} status=${result.item.status}`,
     );
     logKickDev('action media_interactive.redemption enqueued', {
       accountId: result.accountId,

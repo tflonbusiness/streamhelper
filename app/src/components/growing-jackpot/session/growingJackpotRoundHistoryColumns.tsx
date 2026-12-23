@@ -65,7 +65,6 @@ function sortableHeader(
 type BuildGrowingJackpotRoundHistoryColumnsInput = {
   t: TFunction
   theme: Theme
-  locale: string
   sort: GrowingJackpotRoundSortState
   onSortField: (field: GrowingJackpotRoundSortField) => void
   readOnly: boolean
@@ -75,7 +74,7 @@ type BuildGrowingJackpotRoundHistoryColumnsInput = {
 export function buildGrowingJackpotRoundHistoryColumns(
   input: BuildGrowingJackpotRoundHistoryColumnsInput,
 ): AppTableColumn<GrowingJackpotRound>[] {
-  const { t, theme, locale, sort, onSortField, readOnly, onArchiveRound } =
+  const { t, theme, sort, onSortField, readOnly, onArchiveRound } =
     input
 
   return [
@@ -139,21 +138,21 @@ export function buildGrowingJackpotRoundHistoryColumns(
           {round.winnerDisplayName ? (
             <Typography
               variant="body2"
-              fontWeight={500}
+              sx={{ fontWeight: 500 }}
               noWrap
               title={round.winnerDisplayName}
             >
               {round.winnerDisplayName}
             </Typography>
           ) : (
-            <Typography variant="body2" color="text.secondary">
+            <Typography variant="body2" color="textSecondary">
               {t('growingJackpot.roundHistoryNoWinner')}
             </Typography>
           )}
           {round.proofToken ? (
             <Typography
               variant="caption"
-              color="text.secondary"
+              color="textSecondary"
               noWrap
               title={round.proofToken}
             >
@@ -180,11 +179,11 @@ export function buildGrowingJackpotRoundHistoryColumns(
       render: (round) => (
         <Typography
           variant="body2"
-          color="text.secondary"
+          color="textSecondary"
           sx={{ fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}
         >
           <time dateTime={growingJackpotRoundEndedAt(round)}>
-            {formatDateTime(growingJackpotRoundEndedAt(round), locale)}
+            {formatDateTime(growingJackpotRoundEndedAt(round))}
           </time>
         </Typography>
       ),

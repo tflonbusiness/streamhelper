@@ -102,7 +102,7 @@ export function MediaInteractiveBurnedChart({
     <StyledChartRoot>
       <Typography
         variant="caption"
-        color="text.secondary"
+        color="textSecondary"
         component="p"
         sx={{ mb: 1, m: 0 }}
       >
@@ -135,7 +135,7 @@ export function MediaInteractiveBurnedChart({
       </StyledPlot>
       <StyledAxis aria-hidden>
         {axisLabels.map((point) => (
-          <Typography key={point.date} variant="caption" color="text.secondary">
+          <Typography key={point.date} variant="caption" color="textSecondary">
             {dayjs(point.date).locale(dateLocale).format('D MMM')}
           </Typography>
         ))}

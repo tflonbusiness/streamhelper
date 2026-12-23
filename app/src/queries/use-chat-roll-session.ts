@@ -45,20 +45,14 @@ async function fetchChatRollSession(
   return { record, participants, wins, envelope }
 }
 
-export function useChatRollSession(
-  accountId: number | undefined,
-  chatRollId: number,
-) {
+export function useChatRollSession(accountId: number | undefined, chatRollId: number) {
   return useQuery({
     queryKey: sessionQueryKey(accountId ?? 0, chatRollId),
     queryFn: () => fetchChatRollSession(accountId!, chatRollId),
     enabled: accountId !== undefined && Number.isFinite(chatRollId),
     refetchInterval: (query) => {
       const status = query.state.data?.record.status
-      if (status !== 'live') {
-        return false
-      }
-      return SESSION_POLL_MS
+      return status === 'live' ? SESSION_POLL_MS : status === 'off_air' ? 8000 : false
     },
   })
 }
@@ -83,27 +77,25 @@ function useInvalidateChatRollLists() {
   }
 }
 
-export function usePatchChatRollSession(
-  accountId: number | undefined,
-  chatRollId: number,
-) {
-  const invalidateSession = useInvalidateChatRollSession(accountId)
+export function usePatchChatRollSession(accountId: number | undefined, chatRollId: number) {
+  const client = useQueryClient()
+  const key = sessionQueryKey(accountId!, chatRollId)
   const invalidateLists = useInvalidateChatRollLists()
-
   return useMutation({
-    mutationFn: (body: PatchChatRollInput) =>
-      patchChatRoll(accountId!, chatRollId, body),
-    onSuccess: () => {
-      invalidateSession(chatRollId)
+    scope: { id: 'settings-' + accountId + '-' + chatRollId },
+    mutationFn: (body: PatchChatRollInput) => patchChatRoll(accountId!, chatRollId, body),
+    onSuccess: async (record) => {
+      await client.cancelQueries({ queryKey: key })
+      client.setQueryData<ChatRollSessionData>(key, (current) =>
+        current ? { ...current, record } : current,
+      )
       invalidateLists()
     },
+    onError: () => client.invalidateQueries({ queryKey: key }),
   })
 }
 
-export function useGoLiveChatRollSession(
-  accountId: number | undefined,
-  chatRollId: number,
-) {
+export function useGoLiveChatRollSession(accountId: number | undefined, chatRollId: number) {
   const invalidateSession = useInvalidateChatRollSession(accountId)
   const invalidateLists = useInvalidateChatRollLists()
 
@@ -132,16 +124,13 @@ export function useDeactivateChatRollSession(
   })
 }
 
-export function useRollChatRoll(
-  accountId: number | undefined,
-  chatRollId: number,
-) {
+export function useRollChatRoll(accountId: number | undefined, chatRollId: number) {
   const queryClient = useQueryClient()
   const invalidateSession = useInvalidateChatRollSession(accountId)
 
   return useMutation({
-    mutationFn: () => rollChatRoll(accountId!, chatRollId),
-    onSuccess: (win) => {
+    mutationFn: (count: number) => rollChatRoll(accountId!, chatRollId, count),
+    onSuccess: (batch) => {
       if (accountId === undefined) {
         return
       }
@@ -151,12 +140,12 @@ export function useRollChatRoll(
           if (!current) {
             return current
           }
-          const wins = current.wins.some((row) => row.id === win.id)
-            ? current.wins
-            : [...current.wins, win]
+          const winIds = new Set(current.wins.map((w) => w.id))
+          const wins = [...current.wins, ...batch.filter((w) => !winIds.has(w.id))]
+          const picked = new Set(batch.map((w) => w.participantId))
           const participants = sortChatRollParticipantsForDisplay(
             current.participants.map((participant) =>
-              participant.id === win.participantId
+              picked.has(participant.id)
                 ? { ...participant, isEligibleForRoll: false }
                 : participant,
             ),
@@ -194,23 +183,16 @@ export function useDeleteAllChatRollParticipants(
   })
 }
 
-export function useDeleteChatRollWin(
-  accountId: number | undefined,
-  chatRollId: number,
-) {
+export function useDeleteChatRollWin(accountId: number | undefined, chatRollId: number) {
   const invalidateSession = useInvalidateChatRollSession(accountId)
 
   return useMutation({
-    mutationFn: (winId: number) =>
-      deleteChatRollWin(accountId!, chatRollId, winId),
+    mutationFn: (winId: number) => deleteChatRollWin(accountId!, chatRollId, winId),
     onSuccess: () => invalidateSession(chatRollId),
   })
 }
 
-export function useDeleteAllChatRollWins(
-  accountId: number | undefined,
-  chatRollId: number,
-) {
+export function useDeleteAllChatRollWins(accountId: number | undefined, chatRollId: number) {
   const invalidateSession = useInvalidateChatRollSession(accountId)
 
   return useMutation({
@@ -219,10 +201,7 @@ export function useDeleteAllChatRollWins(
   })
 }
 
-export function useArchiveChatRollSession(
-  accountId: number | undefined,
-  chatRollId: number,
-) {
+export function useArchiveChatRollSession(accountId: number | undefined, chatRollId: number) {
   const invalidateSession = useInvalidateChatRollSession(accountId)
   const invalidateLists = useInvalidateChatRollLists()
 

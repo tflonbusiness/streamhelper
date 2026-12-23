@@ -6,6 +6,9 @@ export type MediaInteractiveItem = {
   id: number
   listKind: 'queue' | 'backup'
   source: 'viewer' | 'staff'
+  provider: 'youtube' | 'yandex'
+  trackUrl: string
+  trackId: string
   youtubeUrl: string
   youtubeVideoId: string
   title: string
@@ -28,6 +31,8 @@ export type KickChannelRewardOption = {
 }
 
 export type MediaInteractiveSettings = {
+  youtubeFallback: boolean
+  musicProvider: MediaInteractiveItem['provider']
   volume: number
   showVideo: boolean
   overlayWidth: number
@@ -46,6 +51,7 @@ export type MediaInteractiveSettings = {
 export type MediaInteractiveQueueResponse = {
   items: MediaInteractiveItem[]
   playback: {
+    overlay?: { obs: boolean; preview: boolean; recentlyFailed: boolean }
     settings: MediaInteractiveSettings
     nowPlaying: MediaInteractiveItem | null
   }
@@ -133,6 +139,8 @@ export async function fetchMediaInteractiveSettings(
 export async function patchMediaInteractiveSettings(
   accountId: number,
   patch: Partial<{
+    youtubeFallback: boolean
+    musicProvider: MediaInteractiveItem['provider']
     volume: number
     showVideo: boolean
     overlayWidth: number
@@ -150,6 +158,8 @@ export async function patchMediaInteractiveSettings(
     credentials: 'include',
     headers: jsonHeaders,
     body: JSON.stringify({
+      music_provider: patch.musicProvider,
+      youtube_fallback: patch.youtubeFallback,
       volume: patch.volume,
       show_video: patch.showVideo,
       overlay_width: patch.overlayWidth,
@@ -178,7 +188,17 @@ export async function fetchMediaInteractiveQueue(
   return response.json() as Promise<MediaInteractiveQueueResponse>
 }
 
-export async function staffEnqueueYoutube(
+export async function confirmMediaOrder(accountId: number, itemId: number, url: string) {
+  const response = await fetch(`/accounts/${accountId}/media-interactive/items/${itemId}/confirm`, {
+    method: 'POST',
+    credentials: 'include',
+    headers: jsonHeaders,
+    body: JSON.stringify({ url }),
+  })
+  if (!response.ok) throw new Error(await readError(response))
+}
+
+export async function staffEnqueueMedia(
   accountId: number,
   url: string,
   listKind: 'queue' | 'backup',
@@ -270,17 +290,35 @@ export async function fetchMediaInteractiveRejectedOrders(
 export async function fetchPublicMediaInteractiveWidget(
   accountUcid: string,
 ): Promise<MediaInteractivePublicWidget> {
-  const response = await fetch(`/media-interactive/widget/${accountUcid}`)
+  const response = await fetch(`/media-interactive/widget/${accountUcid}`, {
+    cache: 'no-store',
+    headers: { 'X-StreamHelper-Overlay': 'obsstudio' in window ? 'obs' : 'preview' },
+  })
   if (!response.ok) throw new Error(await readError(response))
   return response.json() as Promise<MediaInteractivePublicWidget>
 }
 
+export async function recoverUnavailableTrack(accountUcid: string, itemId: number) {
+  const response = await fetch(`/media-interactive/widget/${accountUcid}/unavailable`, {
+    method: 'POST',
+    headers: jsonHeaders,
+    body: JSON.stringify({ itemId }),
+  })
+  if (!response.ok) throw new Error(await readError(response))
+}
+
 export async function notifyMediaInteractiveTrackComplete(
   accountUcid: string,
+  itemId: number,
+  failed = false,
+  provider?: MediaInteractiveItem['provider'],
 ): Promise<void> {
-  await fetch(`/media-interactive/widget/${accountUcid}/complete`, {
+  const response = await fetch(`/media-interactive/widget/${accountUcid}/complete`, {
     method: 'POST',
+    headers: jsonHeaders,
+    body: JSON.stringify({ itemId, failed, provider }),
   })
+  if (!response.ok) throw new Error(await readError(response))
 }
 
 export function formatDuration(seconds: number): string {

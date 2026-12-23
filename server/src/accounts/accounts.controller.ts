@@ -110,6 +110,9 @@ type CreateChatRollBody = {
 };
 
 type PatchChatRollBody = {
+  presentation?: unknown;
+  settings_version?: number;
+  reset_settings?: boolean;
   title?: string;
   keyword?: string;
   widget_keyword_prefix?: string;
@@ -185,6 +188,38 @@ export class AccountsController {
     private readonly mediaInteractive: MediaInteractiveService,
     private readonly kickChannelRewards: KickChannelRewardsService,
   ) {}
+
+  @Get(':accountId/live-sessions')
+  async listLiveSessions(
+    @Param('accountId', ParseIntPipe) accountId: number,
+    @Req() req: Request,
+  ) {
+    const user = await this.authService.requireValidSessionUser((req.session as SessionData).user);
+    return this.authService.listLiveSessions(accountId, user.id);
+  }
+
+  @Get(':accountId/kick/chat/:rollId')
+  async getRollMessages(
+    @Param('accountId', ParseIntPipe) accountId: number,
+    @Param('rollId', ParseIntPipe) rollId: number,
+    @Query('sender') sender: string | undefined,
+    @Req() req: Request,
+  ) {
+    const user = await this.authService.requireValidSessionUser(
+      (req.session as SessionData).user,
+    );
+    return this.authService.getKickChat(accountId, user.id, rollId, sender);
+  }
+
+  @Get(':accountId/kick/chat')
+  async getKickChat(
+    @Param('accountId', ParseIntPipe) accountId: number,
+    @Req() req: Request,
+  ) {
+    const session = req.session as SessionData;
+    const user = await this.authService.requireValidSessionUser(session.user);
+    return this.authService.getKickChat(accountId, user.id);
+  }
 
   @Get(':accountId/kick/channel')
   async getKickChannel(
@@ -987,11 +1022,17 @@ export class AccountsController {
     @Param('accountId', ParseIntPipe) accountId: number,
     @Param('chatRollId', ParseIntPipe) chatRollId: number,
     @Req() req: Request,
+    @Body() body?: { count?: number },
   ) {
     const session = req.session as SessionData;
     const user = await this.authService.requireValidSessionUser(session.user);
 
-    return this.authService.rollChatRoll(accountId, user.id, chatRollId);
+    return this.authService.rollChatRoll(
+      accountId,
+      user.id,
+      chatRollId,
+      body?.count,
+    );
   }
 
   @Get(':accountId/chat-roll-widget')
@@ -1315,6 +1356,8 @@ export class AccountsController {
     const session = req.session as SessionData;
     const user = await this.authService.requireValidSessionUser(session.user);
     return this.mediaInteractive.patchSettings(accountId, user.id, {
+      musicProvider: body.music_provider as 'youtube' | 'yandex' | undefined,
+      youtubeFallback: body.youtube_fallback as boolean | undefined,
       volume: body.volume as number | undefined,
       showVideo: body.show_video as boolean | undefined,
       overlayWidth: body.overlay_width as number | undefined,
@@ -1357,7 +1400,7 @@ export class AccountsController {
   }
 
   @Post(':accountId/media-interactive/staff-enqueue')
-  async staffEnqueueYoutube(
+  async staffEnqueueMedia(
     @Param('accountId', ParseIntPipe) accountId: number,
     @Body() body: { url?: string; list_kind?: string },
     @Req() req: Request,
@@ -1369,6 +1412,17 @@ export class AccountsController {
       listKind: body.list_kind === 'backup' ? 'backup' : 'queue',
     });
     return { items };
+  }
+
+  @Post(':accountId/media-interactive/items/:itemId/confirm')
+  async confirmMediaOrder(
+    @Param('accountId', ParseIntPipe) accountId: number,
+    @Param('itemId', ParseIntPipe) itemId: number,
+    @Body() body: { url?: string },
+    @Req() req: Request,
+  ) {
+    const user = await this.authService.requireValidSessionUser((req.session as SessionData).user);
+    return this.mediaInteractive.confirmTrack(accountId, user.id, itemId, body.url ?? '');
   }
 
   @Put(':accountId/media-interactive/reorder')

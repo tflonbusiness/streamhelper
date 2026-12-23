@@ -79,7 +79,7 @@ export function StatCard({
           <Typography variant="h4" component="p" sx={{ fontWeight: 600, letterSpacing: '-0.02em' }}>
             {value}
           </Typography>
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" color="textSecondary">
             {label}
           </Typography>
         </Box>
@@ -88,7 +88,7 @@ export function StatCard({
         <CardContent sx={{ pt: 0, pb: 2 }}>
           <Typography
             variant="caption"
-            color="text.secondary"
+            color="textSecondary"
             sx={{
               display: '-webkit-box',
               WebkitLineClamp: 2,

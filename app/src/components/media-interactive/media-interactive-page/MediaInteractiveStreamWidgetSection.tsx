@@ -1,7 +1,5 @@
-import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { StreamWidgetSection } from '@/components/StreamWidgetSection'
-import { MediaInteractiveSettingsDialog } from '@/components/media-interactive/media-interactive-page/MediaInteractiveSettingsDialog'
 import { useNotification } from '@/context/NotificationContext'
 import {
   buildMediaInteractiveObsOverlayUrl,
@@ -9,17 +7,16 @@ import {
 } from '@/lib/media-interactive-overlay-url'
 
 type MediaInteractiveStreamWidgetSectionProps = {
-  accountId: number
+  onOpenSettings: () => void
   accountUcid: string
 }
 
 export function MediaInteractiveStreamWidgetSection({
-  accountId,
+  onOpenSettings,
   accountUcid,
 }: MediaInteractiveStreamWidgetSectionProps) {
   const { t } = useTranslation()
   const { showSuccess } = useNotification()
-  const [settingsOpen, setSettingsOpen] = useState(false)
 
   const overlayHref = buildMediaInteractiveOverlayPath(accountUcid)
   const obsOverlayUrl = buildMediaInteractiveObsOverlayUrl(accountUcid)
@@ -30,23 +27,16 @@ export function MediaInteractiveStreamWidgetSection({
   }
 
   return (
-    <>
       <StreamWidgetSection
         title={t('mediaInteractive.streamWidgetTitle')}
         description={t('common.streamWidgetDescription')}
         settingsLabel={t('mediaInteractive.streamWidgetSettingsButton')}
-        onOpenSettings={() => setSettingsOpen(true)}
+        onOpenSettings={onOpenSettings}
         overlayHref={overlayHref}
         openOverlayLabel={t('mediaInteractive.openOverlay')}
         obsLinkLabel={t('mediaInteractive.obsLink')}
         obsOverlayUrl={obsOverlayUrl}
         onCopyObsLink={() => void handleCopyObsLink()}
       />
-      <MediaInteractiveSettingsDialog
-        accountId={accountId}
-        open={settingsOpen}
-        onClose={() => setSettingsOpen(false)}
-      />
-    </>
   )
 }

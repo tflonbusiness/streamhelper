@@ -78,7 +78,6 @@ function DrawOutcomeChip({ draw, t }: { draw: FirstReactionDraw; t: TFunction })
 type BuildFirstReactionDrawHistoryColumnsInput = {
   t: TFunction
   theme: Theme
-  locale: string
   sort: FirstReactionDrawSortState
   onSortField: (field: FirstReactionDrawSortField) => void
   readOnly: boolean
@@ -88,7 +87,7 @@ type BuildFirstReactionDrawHistoryColumnsInput = {
 export function buildFirstReactionDrawHistoryColumns(
   input: BuildFirstReactionDrawHistoryColumnsInput,
 ): AppTableColumn<FirstReactionDraw>[] {
-  const { t, theme, locale, sort, onSortField, readOnly, onArchiveDraw } =
+  const { t, theme, sort, onSortField, readOnly, onArchiveDraw } =
     input
 
   return [
@@ -148,21 +147,21 @@ export function buildFirstReactionDrawHistoryColumns(
           {draw.winnerDisplayName ? (
             <Typography
               variant="body2"
-              fontWeight={500}
+              sx={{ fontWeight: 500 }}
               noWrap
               title={draw.winnerDisplayName}
             >
               {draw.winnerDisplayName}
             </Typography>
           ) : (
-            <Typography variant="body2" color="text.secondary">
+            <Typography variant="body2" color="textSecondary">
               {t('firstReaction.drawHistoryNoWinner')}
             </Typography>
           )}
           {draw.proofToken ? (
             <Typography
               variant="caption"
-              color="text.secondary"
+              color="textSecondary"
               noWrap
               title={draw.proofToken}
             >
@@ -187,11 +186,11 @@ export function buildFirstReactionDrawHistoryColumns(
       render: (draw) => (
         <Typography
           variant="body2"
-          color="text.secondary"
+          color="textSecondary"
           sx={{ fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}
         >
           <time dateTime={firstReactionDrawEndedAt(draw)}>
-            {formatDateTime(firstReactionDrawEndedAt(draw), locale)}
+            {formatDateTime(firstReactionDrawEndedAt(draw))}
           </time>
         </Typography>
       ),

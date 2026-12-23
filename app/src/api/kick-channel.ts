@@ -21,6 +21,35 @@ export class KickChannelNotFoundError extends Error {
   }
 }
 
+export type KickChatMessage = {
+  id: string
+  senderId: string
+  senderName: string | null
+  content: string
+  receivedAt: string
+}
+
+export async function fetchKickChat(
+  accountId: number,
+  rollId: number,
+  senderId?: string,
+): Promise<{
+  slug: string
+  isMock: boolean
+  messages: KickChatMessage[]
+}> {
+  const response = await fetch(
+    `/accounts/${accountId}/kick/chat/${rollId}${senderId ? '?sender=' + encodeURIComponent(senderId) : ''}`,
+    {
+      credentials: 'include',
+      cache: 'no-store',
+    },
+  )
+  if (response.status === 404) throw new KickChannelNotFoundError()
+  if (!response.ok) throw new Error('Could not load Kick chat')
+  return response.json()
+}
+
 export async function fetchKickChannel(accountId: number): Promise<KickChannelDto> {
   const response = await fetch(`/accounts/${accountId}/kick/channel`, {
     credentials: 'include',
@@ -31,9 +60,7 @@ export async function fetchKickChannel(accountId: number): Promise<KickChannelDt
   }
 
   if (!response.ok) {
-    throw new Error(
-      await readErrorMessage(response, i18n.t('errors.api.loadKickChannel')),
-    )
+    throw new Error(await readErrorMessage(response, i18n.t('errors.api.loadKickChannel')))
   }
 
   return response.json() as Promise<KickChannelDto>

@@ -41,14 +41,14 @@ export function TelegramActivationNotice() {
             <Typography variant="subtitle1" component="h3">
               {t('subscription.activationTitle')}
             </Typography>
-            <Typography variant="body2" color="text.secondary">
+            <Typography variant="body2" color="textSecondary">
               {t('subscription.activationSubtitle')}
             </Typography>
           </Box>
         </Box>
       </CardContent>
       <CardContent sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-        <Typography variant="body2" color="text.secondary">
+        <Typography variant="body2" color="textSecondary">
           {t('subscription.telegramSupportBody')}
         </Typography>
         <Button

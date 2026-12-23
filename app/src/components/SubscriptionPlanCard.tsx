@@ -80,7 +80,7 @@ export function SubscriptionPlanCard({
               </Typography>
               <PlanBadge subscriptionPlan={subscriptionPlan} />
             </Box>
-            <Typography variant="body2" color="text.secondary">
+            <Typography variant="body2" color="textSecondary">
               {compact
                 ? t('dashboard.planBlurbCompact')
                 : t('dashboard.planBlurbFull')}
@@ -107,7 +107,7 @@ export function SubscriptionPlanCard({
                   }}
                   aria-hidden
                 />
-                <Typography variant="body2" color="text.secondary">
+                <Typography variant="body2" color="textSecondary">
                   {feature}
                 </Typography>
               </Box>

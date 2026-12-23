@@ -21,12 +21,7 @@ export function formatBonusBuyUsd(amount: string, currencyCode = 'USD'): string 
   return formatBonusBuyMoney(amount, currencyCode)
 }
 
-export function formatBonusBuyDateTime(iso: string): string {
-  return new Intl.DateTimeFormat('en-US', {
-    dateStyle: 'medium',
-    timeStyle: 'short',
-  }).format(new Date(iso))
-}
+export { formatDateTime as formatBonusBuyDateTime } from '@/lib/format-date-time'
 
 export function findLiveBonusBuyRecord(
   records: BonusBuyRecord[],

@@ -40,9 +40,8 @@ export function GrowingJackpotRoundHistorySection({
   readOnly,
   pollWhileAccepting = false,
 }: GrowingJackpotRoundHistorySectionProps) {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const theme = useTheme()
-  const locale = i18n.language
   const { showSuccess, showError } = useNotification()
   const [archiveAllDialogOpen, setArchiveAllDialogOpen] = useState(false)
 
@@ -119,13 +118,12 @@ export function GrowingJackpotRoundHistorySection({
       buildGrowingJackpotRoundHistoryColumns({
         t,
         theme,
-        locale,
         sort,
         onSortField: handleSortField,
         readOnly,
         onArchiveRound: handleArchiveRound,
       }),
-    [handleArchiveRound, handleSortField, locale, readOnly, sort, t, theme],
+    [handleArchiveRound, handleSortField, readOnly, sort, t, theme],
   )
 
   const archivableCount = rounds.filter((round) => round.phase === 'closed').length

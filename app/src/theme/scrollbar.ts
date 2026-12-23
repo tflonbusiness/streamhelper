@@ -15,7 +15,7 @@ export function appScrollbarStyles(theme: Theme) {
   const { thumb, thumbHover, thumbActive, track } = scrollbarColors()
 
   return {
-    scrollbarWidth: 'thin',
+    scrollbarWidth: 'thin' as const,
     scrollbarColor: `${thumb} ${track}`,
     '&::-webkit-scrollbar': {
       width: 8,
@@ -49,7 +49,7 @@ export function appScrollbarGlobalStyles(theme: Theme) {
 
   return {
     '*': {
-      scrollbarWidth: 'thin',
+      scrollbarWidth: 'thin' as const,
       scrollbarColor: `${thumb} ${track}`,
     },
     '*::-webkit-scrollbar': {

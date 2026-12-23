@@ -1,4 +1,4 @@
-import { Chip, Tooltip } from '@mui/material'
+import { Chip, Tooltip, CircularProgress } from '@mui/material'
 import CheckCircleOutlineOutlinedIcon from '@mui/icons-material/CheckCircleOutlineOutlined'
 import HighlightOffOutlinedIcon from '@mui/icons-material/HighlightOffOutlined'
 import { useEffect, useState, type ReactElement } from 'react'
@@ -10,13 +10,7 @@ function secondsRemaining(deadlineIso: string): number {
   return Math.max(0, Math.ceil(ms / 1000))
 }
 
-function StatusIconTooltip({
-  title,
-  children,
-}: {
-  title: string
-  children: ReactElement
-}) {
+function StatusIconTooltip({ title, children }: { title: string; children: ReactElement }) {
   return (
     <Tooltip title={title} arrow describeChild>
       <span
@@ -47,7 +41,6 @@ export function ChatRollWinResponseChip({ win }: ChatRollWinResponseChipProps) {
       return
     }
 
-    setRemaining(secondsRemaining(win.responseDeadlineAt))
     const timer = window.setInterval(() => {
       setRemaining(secondsRemaining(win.responseDeadlineAt!))
     }, 1000)
@@ -59,11 +52,7 @@ export function ChatRollWinResponseChip({ win }: ChatRollWinResponseChipProps) {
     const label = t('chatRoll.winnerResponseNotRequired')
     return (
       <StatusIconTooltip title={label}>
-        <CheckCircleOutlineOutlinedIcon
-          color="success"
-          fontSize="small"
-          aria-label={label}
-        />
+        <CheckCircleOutlineOutlinedIcon color="success" fontSize="small" aria-label={label} />
       </StatusIconTooltip>
     )
   }
@@ -72,21 +61,29 @@ export function ChatRollWinResponseChip({ win }: ChatRollWinResponseChipProps) {
     const label = t('chatRoll.winnerConfirmed')
     return (
       <StatusIconTooltip title={label}>
-        <CheckCircleOutlineOutlinedIcon
-          color="success"
-          fontSize="small"
-          aria-label={label}
-        />
+        <CheckCircleOutlineOutlinedIcon color="success" fontSize="small" aria-label={label} />
       </StatusIconTooltip>
     )
   }
 
   if (win.responseStatus === 'pending') {
+    const spanMs = Date.parse(win.responseDeadlineAt ?? '') - Date.parse(win.createdAt)
+    const duration = Math.max(1, spanMs / 1000 || 1)
     const label = t('chatRoll.winnerAwaitingResponse', { seconds: remaining })
     return (
       <Tooltip title={label} arrow>
         <Chip
           size="small"
+          icon={
+            <CircularProgress
+              aria-hidden
+              variant="determinate"
+              color="inherit"
+              size={16}
+              thickness={5}
+              value={Math.min(100, (remaining / duration) * 100)}
+            />
+          }
           color="warning"
           variant="filled"
           label={label}

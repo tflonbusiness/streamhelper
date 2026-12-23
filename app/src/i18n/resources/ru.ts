@@ -35,7 +35,7 @@ export const ru = {
     session: "Сессия",
     sessionsTitle: "Сессии",
     sessionsSectionDescription:
-      "Все сессии аккаунта: активные, в эфире и в архиве.",
+      "Активные сессии, эфир и архив",
     otherSessionsTitle: "Остальные сессии",
     openSession: "Открыть сессию",
     backToSessions: "К списку сессий",
@@ -112,7 +112,7 @@ export const ru = {
     shape: "Форма",
     typography: "Типографика",
     streamWidgetDescription:
-      "Настройки виджета, ссылка для OBS и предпросмотр оверлея."
+      "Оформление и подключение к OBS"
   },
   table: {
     title: "Название",
@@ -166,13 +166,13 @@ export const ru = {
     subscriptionAdmin: "Подписки (admin)"
   },
   auth: {
-    tagline: "Сделайте стрим на Kick интерактивным",
+    tagline: "Управляйте играми и розыгрышами для чата Kick",
     featureChatGames: "Игры в чате",
-    featureChatGamesDesc: "Интерактивные игры в чате Kick",
+    featureChatGamesDesc: "Проводите розыгрыши по ключевому слову",
     featureTeamAccess: "Доступ команды",
-    featureTeamAccessDesc: "Приглашайте модов и управляйте правами",
+    featureTeamAccessDesc: "Приглашайте модераторов и назначайте роли",
     featureObsOverlays: "OBS-оверлеи",
-    featureObsOverlaysDesc: "Добавляйте browser source в OBS",
+    featureObsOverlaysDesc: "Показывайте результаты в эфире через OBS",
     joinLinkInvalid: "Ссылка недействительна или отозвана.",
     signInStateExpired: "Сессия входа истекла. Нажмите «Войти через Kick» снова.",
     signInFailed: "Не удалось войти через Kick. Проверьте настройки приложения и попробуйте снова.",
@@ -181,6 +181,7 @@ export const ru = {
     moderator: "Модератор"
   },
   dashboard: {
+    liveSessions: "Сейчас в эфире",
     title: "Главная",
     description: "Обзор команды и активность",
     descriptionExpired:
@@ -201,7 +202,7 @@ export const ru = {
     kickStatsDescription: "Живая статистика подключённого канала Kick",
     role: "Роль",
     offAir: "не в эфире",
-    giftedSubs: "подаренных подписок",
+    giftedSubs: "Подаренные подписки",
     streamStatus: "Статус стрима",
     viewers: "Зрители",
     subscribers: "Подписчики",
@@ -258,84 +259,95 @@ export const ru = {
       removeAria: "Убрать {{name}} из избранного",
       saveError: "Не удалось сохранить избранное.",
     },
-    availableSectionTitle: "Доступно сейчас",
+    availableSectionTitle: "Доступные виджеты",
     comingSoonSectionTitle: "Скоро",
     comingSoonBadge: "Анонс",
     comingSoonGameCount: "{{count}} виджетов",
     comingSoonLineupTitle: "В линейке",
     comingSoonSectionDescription:
-      "Запланированные виджеты для стрима на Kick. Подключаем их поэтапно: когда виджет готов, он переезжает в «Доступно сейчас».",
+      "Эти виджеты пока в разработке",
     catalog: {
       'bonus-buy': {
         name: "Bonus Buy",
         description:
-          "Видите статистику купленных слотов, следите за коэффициентами и выводите прогресс в виджет OBS."
+          "Следите за купленными слотами и коэффициентами в оверлее OBS"
       },
       'prize-spin': {
         name: "Prize Wheel",
         description:
-          "Добавляйте призовые сектора, управляйте коэффициентами и выводите результат розыгрыша в виджет OBS."
+          "Настройте призы и вес секторов, покажите результат в OBS"
       },
       'chat-roll': {
         name: "Chat Roll",
         description:
-          "Выбирайте победителя из чата Kick по заданному кодовому слову."
+          "Выберите победителя среди зрителей, которые написали кодовое слово в чате Kick"
       },
       'media-interactive': {
         name: "Media Interactive",
         description:
-          "Зрители заказывают любое видео с YouTube за баллы канала — бэкап, оверлей OBS и управление эфиром."
+          "Принимайте заказы из Яндекс Музыки или YouTube за баллы канала"
       },
       'first-reaction': {
         name: "First Reaction",
         description:
-          "Слово на оверлее — побеждает первый с верной командой в чате."
+          "Покажите слово в эфире. Победит тот, кто первым отправит верную команду в чат."
       },
       'growing-jackpot': {
         name: "Растущий джекпот",
         description:
-          "Пул и приз растут до конца таймера — один случайный победитель."
+          "Приз растёт до конца отсчёта. Победитель выбирается случайно."
       },
       'red-vs-black': {
         name: "Красное vs Чёрное",
         description:
-          "Слепой выбор стороны — счёт в конце, победитель из пула победивших."
+          "Слепой выбор стороны — счёт в конце, победитель из пула победивших"
       },
       'tower': {
         name: "Башня",
         description:
-          "Случайные вылеты с этажами, пока не останется один участник."
+          "Случайные вылеты с этажами, пока не останется один участник"
       },
       'safe-crack': {
         name: "Взлом сейфа",
         description:
-          "Одна попытка на зрителя — точный код до конца таймера."
+          "Одна попытка на зрителя — точный код до конца таймера"
       },
       'limit-50': {
         name: "Лимит 50",
         description:
-          "Первые N в пуле, таймер и приз — затем один победитель."
+          "Первые N в пуле, таймер и приз — затем один победитель"
       },
       'marathon': {
         name: "Марафон",
         description:
-          "Лови вспышки, копи серию и попади в финальный розыгрыш."
+          "Лови вспышки, копи серию и попади в финальный розыгрыш"
       }
     }
   },
   mediaInteractive: {
+    controlTab: "Плеер",
+    statsTab: "Статистика",
+    tabAria: "Разделы музыки",
+    queueProblem: "Не удалось загрузить очередь. Проверьте соединение и повторите попытку.",
+    retryQueue: "Повторить",
+    waitingObs: "Ожидание OBS",
+    onlineObs: "OBS подключён",
+    previewObs: "Открыт предпросмотр · Ожидание OBS",
+    missingStatus: "Статус OBS неизвестен",
+    recentFailure: "Ошибка воспроизведения одного из последних треков. Проверьте очередь и доступность источника.",
+    obsInfo: "Индикатор учитывает запросы оверлея за последние 15 секунд. Проверьте звук в микшере OBS.",
     title: "Media Interactive",
-    description: "Очередь YouTube за баллы и фоновое воспроизведение",
+    description: "Музыкальные заказы за баллы канала и фоновое воспроизведение",
     controlTitle: "Очередь и воспроизведение",
     controlDescription: "Воспроизведение, быстрое добавление трека и две очереди рядом.",
     workspaceSectionTitle: "Управление эфиром",
     workspaceSectionDescription:
-      "Воспроизведение, добавление треков и обе очереди в одной рабочей области — как у других модулей.",
+      "Управляйте плеером, очередью заказов и фоновыми треками",
     transport: "Воспроизведение",
     nowPlaying: "Сейчас играет",
     requestedBy: "Заказал {{nick}}",
     nothingPlaying: "Ничего не играет",
-    transportEmptyHint: "Добавьте трек в очередь или бэкап, чтобы начать эфир.",
+    transportEmptyHint: "Добавьте трек в очередь или бэкап",
     overlayPaused: "Пауза",
     pause: "Пауза",
     resume: "Продолжить",
@@ -350,7 +362,25 @@ export const ru = {
       "Сюда можно добавить треки заранее — они играют, когда очередь заказов пуста.",
     staffAdd: "Добавить трек (стример/мод)",
     staffTarget: "Куда добавить",
-    youtubeUrl: "Ссылка YouTube или плейлист",
+    service: "Сервис для заказов",
+    changeService: "Сменить сервис",
+    youtubeFallback: "Если Яндекс Музыка недоступна, искать эту песню на YouTube",
+    replace: "Не запустилось · Заменить",
+    playerUnavailable: "Яндекс Музыка не запустилась в оверлее. Проверьте доступность трека и укажите рабочую ссылку. Заказ и баллы сохранятся.",
+    allowReplacement: "Можно вставить ссылку на эту песню с YouTube.",
+    yandex: "Яндекс Музыка",
+    serviceHint: "Выбор действует на новые заказы зрителей и команды. Треки в очереди сохранят свой источник.",
+    yandexPlayback: "Громкость Яндекс Музыки настраивается в микшере OBS. Доступ к полным трекам зависит от региона и подписки в плеере.",
+    trackInput: "Название или ссылка",
+    trackExample: "Кино — Группа крови",
+    youtubeHint: "YouTube · Название, ссылка на видео или плейлист",
+    yandexHint: "Яндекс Музыка · Название или ссылка на один трек",
+    pending: "Подтвердить трек",
+    pendingHelp: "Не удалось проверить трек автоматически. Откройте сервис, проверьте название и длительность, затем подтвердите прямую ссылку. Заказ и баллы сохранятся.",
+    openService: "Открыть в сервисе «{{service}}»",
+    trackLink: "Ссылка на трек",
+    confirmTrack: "В очередь",
+    addError: "Не удалось добавить трек. Попробуйте ещё раз.",
     toQueue: "В очередь",
     toBackup: "В бэкап",
     addTrack: "Добавить",
@@ -376,6 +406,13 @@ export const ru = {
     rejectedReasonUnknown: "Причина не указана",
     rejectedReason: {
       invalid_youtube_url: "Некорректная ссылка YouTube",
+      invalid_media_input: "Укажите название или ссылку на трек выбранного сервиса",
+      invalid_media_link: "Вставьте прямую ссылку на трек из нужного сервиса",
+      yandex_only: "Сейчас принимаются только заказы из Яндекс Музыки",
+      youtube_only: "Сейчас принимаются только заказы с YouTube",
+      track_not_found: "Трек не найден или недоступен. Уточните исполнителя и название.",
+      playback_failed: "Плеер не смог воспроизвести трек",
+      order_unavailable: "Этот заказ уже обработан или удалён",
       duration_exceeds_limit: "Превышен лимит длительности",
       playlists_disabled: "Плейлисты отключены в настройках",
     },
@@ -391,7 +428,7 @@ export const ru = {
     viewerOrdersDescription:
       "Награды Kick, лимиты для зрителей и поведение очереди. Настройки оверлея — в блоке виджета.",
     viewerOrdersStep1:
-      "На Kick у награды включите обязательный ввод текста (ссылка YouTube).",
+      "На Kick включите обязательное сообщение с названием трека или ссылкой.",
     viewerOrdersStep2: "Включите нужные награды ниже — они появятся в списке.",
     viewerOrdersStep3:
       "Зритель покупает награду в чате — трек автоматически попадает в очередь.",
@@ -403,7 +440,7 @@ export const ru = {
     viewerOrdersDurationPreview: "≈ {{formatted}}",
     kickRewardNoInputShort: "Недоступна",
     kickRewardUnavailableReason:
-      "На Kick у этой награды нет обязательного ввода текста. Включите «требовать сообщение от зрителя», чтобы принимать ссылку YouTube.",
+      "Включите «Требовать сообщение от зрителя» на Kick, чтобы принимать название или ссылку.",
     viewerOrdersLimitTitle: "Лимит длительности",
     viewerOrdersLimitHint: "Треки длиннее этого значения отклоняются.",
     viewerOrdersPlaylistsTitle: "Плейлисты зрителей",
@@ -435,11 +472,11 @@ export const ru = {
     height: "Высота оверлея (px)",
     audioWidgetWidth: "Ширина звуковой плашки (px)",
     audioWidgetWidthHint: "Ширина блока «сейчас играет» в OBS, когда видео выключено.",
-    cutoverImmediate: "Сразу прерывать бэкап при заказе",
+    cutoverImmediate: "Сразу включить заказ",
     cutoverFinish: "Доиграть бэкап, затем очередь",
     maxDuration: "Макс. длина трека зрителя (сек)",
     kickRewardsSelectHint:
-      "Выберите награды за баллы, которые добавляют треки в очередь (нужно поле ввода у зрителя — например ссылка YouTube).",
+      "Выберите награды за баллы. В сообщении зритель указывает название и исполнителя или ссылку из выбранного сервиса.",
     kickRewardsLoading: "Загрузка наград с Kick…",
     kickRewardsLoadError: "Не удалось загрузить награды канала с Kick.",
     kickRewardsReauthHint:
@@ -449,7 +486,7 @@ export const ru = {
     kickRewardDisabled: "Отключена на Kick",
     kickRewardNoInput:
       "Включите у награды на Kick обязательный ввод текста для ссылок",
-    streamWidgetTitle: "Стрим-оверлей",
+    streamWidgetTitle: "Виджет для стрима",
     openSettingsAbove: "Настройки — в блоке выше",
     openOverlay: "Открыть оверлей",
     obsLink: "Ссылка для OBS"
@@ -688,12 +725,12 @@ export const ru = {
   },
   bonusBuy: {
     title: "Bonus Buy",
-    description: "Отслеживайте сессии bonus buy и слоты для стрима",
+    description: "Следите за балансом сессии и результатами слотов",
     pageDescription: "Виджет bonus buy для вашего стрима",
     sessionArchivedViewOnly: "Сессия в архиве. Только просмотр.",
     historyTitle: "История",
     historyDescription: "Сессии bonus buy для этого аккаунта",
-    noSessions: "Сессий bonus buy пока нет",
+    noSessions: "Сессий Bonus Buy пока нет",
     noArchived: "Нет сессий в архиве",
     historyCardMeta: "{{author}} · {{created}}",
     historyCardIndex: "#{{index}}",
@@ -702,11 +739,11 @@ export const ru = {
     historyLiveNowTitle: "Сейчас в эфире",
     historyStartBalanceLabel: "Стартовый баланс",
     historyLiveHint:
-      "Пока сессия в эфире, OBS-оверлей для неё активен.",
+      "Эта сессия отображается в оверлее OBS",
     historyNoLiveSession: "Нет сессии в эфире",
     historyNoLiveHint:
       "Выведите сессию в эфир из списка ниже или создайте новую, чтобы показать виджет bonus buy на стриме.",
-    historyNoOtherSessions: "Других сессий в этом списке нет.",
+    historyNoOtherSessions: "Других сессий в этом списке нет",
     goLive: "В эфир",
     couldNotGoLive: "Не удалось вывести сессию в эфир.",
     createSession: "Создать сессию",
@@ -784,11 +821,11 @@ export const ru = {
       "{{index}}. {{title}}, {{status}}. Открыть сессию.",
     historyLiveNowTitle: "Сейчас в эфире",
     historyLiveHint:
-      "Пока сессия в эфире, для неё активен OBS-оверлей.",
+      "Эта сессия отображается в оверлее OBS",
     historyNoLiveSession: "Нет сессии в эфире",
     historyNoLiveHint:
       "Откройте сессию и нажмите «В эфир», чтобы вывести её в стрим.",
-    historyNoOtherSessions: "Других сессий в этом списке нет.",
+    historyNoOtherSessions: "Других сессий в этом списке нет",
     goLive: "В эфир",
     couldNotGoLive: "Не удалось вывести сессию в эфир.",
     createSession: "Создать сессию",
@@ -979,7 +1016,7 @@ export const ru = {
       "Сколько секунд имя победителя видно в OBS-оверлее после выигрыша ({{min}}–{{max}} с).",
     winnerOverlaySecondsOutOfRange:
       "Укажите значение от {{min}} до {{max}} секунд.",
-    streamWidgetTitle: "Оверлей для стрима",
+    streamWidgetTitle: "Виджет для стрима",
     streamWidgetSettingsTitle: "Размер оверлея",
     streamWidgetSettingsButton: "Настройки виджета",
     widgetPreviewLabel: "Превью оверлея",
@@ -999,12 +1036,12 @@ export const ru = {
     widgetSettingsSaved: "Настройки виджета сохранены.",
     couldNotSaveWidgetSettings: "Не удалось сохранить настройки виджета.",
     openOverlay: "Открыть оверлей",
-    obsLink: "URL для OBS",
+    obsLink: "Ссылка для OBS",
     historyLiveNowTitle: "Сейчас в эфире",
-    historyLiveHint: "Откройте сессию, чтобы запустить розыгрыш.",
+    historyLiveHint: "Откройте сессию, чтобы запустить розыгрыш",
     historyNoLiveSession: "Нет сессии в эфире",
     historyNoLiveHint: "Откройте сессию и выйдите в эфир для оверлея.",
-    historyNoOtherSessions: "Других сессий в списке нет.",
+    historyNoOtherSessions: "Других сессий в списке нет",
     historyCardMeta: "{{author}} · {{created}}",
     historyCardIndex: "#{{index}}",
     noArchivedSessions: "Нет архивных сессий",
@@ -1028,7 +1065,7 @@ export const ru = {
     historyDescription: "Сессии «Растущий джекпот» для этого аккаунта",
     noSessions: "Сессий пока нет",
     noArchivedSessions: "Нет архивных сессий",
-    historyNoOtherSessions: "Других сессий в этом списке нет.",
+    historyNoOtherSessions: "Других сессий в этом списке нет",
     historyCardMeta: "{{author}} · {{created}}",
     historyCardIndex: "#{{index}}",
     couldNotLoadHistory: "Не удалось загрузить историю сессий",
@@ -1083,10 +1120,10 @@ export const ru = {
     roundOutcomeCancelled: "Отменён",
     roundOutcomeClosed: "Завершён",
     historyWinner: "Победитель",
-    streamWidgetTitle: "Оверлей для стрима",
+    streamWidgetTitle: "Виджет для стрима",
     openOverlay: "Открыть оверлей",
-    obsLink: "URL для OBS",
-    widgetSettingsTitle: "Оверлей для стрима",
+    obsLink: "Ссылка для OBS",
+    widgetSettingsTitle: "Виджет для стрима",
     streamWidgetSettingsButton: "Настройки виджета",
     widgetColorsTitle: "Цвета оверлея",
     widgetColorPrizeText: "Приз / заголовок",
@@ -1101,7 +1138,7 @@ export const ru = {
     widgetSettingsLoadFailed: "Не удалось загрузить настройки оверлея",
     historyLiveNowTitle: "В эфире",
     historyLiveKeyword: "Команда входа: {{keyword}}",
-    historyLiveHint: "Приём сообщений Kick активен для этой сессии.",
+    historyLiveHint: "Приём сообщений Kick активен для этой сессии",
     historyNoLiveSession: "Нет сессии в эфире",
     historyNoLiveHint: "Откройте сессию и нажмите «В эфир», чтобы принимать входы.",
     historyOpenSession: "Открыть сессию",
@@ -1141,6 +1178,23 @@ export const ru = {
     couldNotArchiveRounds: "Не удалось архивировать историю раундов"
   },
   chatRoll: {
+    needTwo: "Нужны два активных участника",
+    clearParticipants: "Очистить список участников?",
+    clearWins: "Очистить список победителей?",
+    clearWarning: "Это действие нельзя отменить.",
+    findParticipant: "Найти участника",
+    noMatches: "Никого не нашли. Проверьте ник.",
+    chatShort: "Чат",
+    workspace: "Разделы розыгрыша",
+    compact: "Компактный список",
+    chatLive: "Сообщения поступают",
+    lastMessage: "Последнее в {{time}}",
+    chatSilent: "Ждём сообщений",
+    chatDemo: "Тестовый канал",
+    chatCheck: "Отправьте сообщение в чат подключённого канала. Если оно не появится, проверьте подписку на события Kick и адрес вебхука.",
+    chatUnavailableShort: "Связь прервана",
+    winnerMessage: "Победитель",
+    diagnostics: "Диагностика чата",
     title: "Chat Roll",
     description:
       "Случайный победитель из чата — вход по ключевому слову, шансы настраиваются по ролям зрителей",
@@ -1160,16 +1214,16 @@ export const ru = {
     historyLiveNowTitle: "Сейчас в эфире",
     historyLiveKeyword: "Ключ: {{keyword}}",
     historyLiveKeywordLabel: "Ключ",
-    historyLiveHint: "Для этой сессии включён приём сообщений из чата Kick.",
+    historyLiveHint: "Для этой сессии включён приём сообщений из чата Kick",
     historyNoLiveSession: "Нет сессии в эфире",
     historyNoLiveHint:
       "Откройте сессию и нажмите «В эфир», чтобы начать приём из чата Kick.",
     historyOpenSession: "Открыть сессию",
     historyOtherSessionsTitle: "Остальные сессии",
-    historyNoOtherSessions: "Других сессий в этом списке нет.",
+    historyNoOtherSessions: "Других сессий в этом списке нет",
     createDialogTitle: "Новая сессия",
     createDialogDescription:
-      "Создайте сессию chat roll с названием для вашего стрима.",
+      "Укажите название. Если вы уже проводили розыгрыш, мы перенесём сохранённые настройки последней сессии. Списки участников и победителей будут пустыми.",
     archiveSessionTitle: "Архивировать сессию?",
     noSessionToArchive: "Нет сессии для архивации.",
     archiveListIntro: "«{{title}}» будет убрана из списка активных.",
@@ -1185,6 +1239,35 @@ export const ru = {
     couldNotUpdateSession: "Не удалось обновить сессию",
     couldNotSaveSettings: "Не удалось сохранить настройки",
     settingsSaved: "Настройки сохранены.",
+    conflict: "Настройки изменились на другом устройстве. Загрузите актуальные значения.",
+    drawCount:"Победителей",
+    drawMany:"Выбрать победителей",
+    manySelected:"Победители выбраны",
+    drawLimit:"Недостаточно участников. Уменьшите число победителей.",
+    againCount:"Ещё {{count}}",
+    finishSettings: "Готово",
+    retryLoading: "Обновить",
+    savedWord: "Сохранено",
+    resetDraw: "Сбросить",
+    resetTitle: "Сбросить настройки?",
+    resetBody: "Вернутся исходные настройки, включая слово !roll и открытый набор. Участники, чат и победители сохранятся.",
+    discardChanges: "Загрузить сохранённые",
+    sound: "Звук победы и ответа",
+    animate: "Анимация розыгрыша",
+    roleFilter: "Фильтр участников",
+    everyone: "Все",
+    skipReveal: "Пропустить",
+    another: "Выбрать ещё",
+    checkPresence: "Проверить ответ",
+    showMessages: "Сообщения",
+    noMessages: "Сообщений пока нет",
+    messagesFailed: "Не удалось загрузить сообщения",
+    rollingGroup: "Выбираем победителей",
+    rollingNow: "Выбираем победителя",
+    loadingSettings: "Сохраняем…",
+    autoSaved: "Изменения сохраняются автоматически",
+    missedReply: "Время вышло",
+    selected: "Победитель выбран",
     settingsUnsaved: "Есть несохранённые изменения",
     settingsUnsavedBanner:
       "Изменения ещё не сохранены. Нажмите «Сохранить», когда закончите.",
@@ -1283,7 +1366,7 @@ export const ru = {
     showWinnerResponseInRevealHelp:
       "В окне выигрыша отображается сообщение из чата Kick, которым победитель подтвердил выигрыш.",
     replyInKickChat: "Отвечать в чате Kick",
-    replyInKickChatHelp: "Скоро будет доступно.",
+    replyInKickChatHelp: "Бот ответит каждому новому участнику в чате Kick.",
     requireWinnerChatResponse: "Требовать ответ победителя в чате",
     requireWinnerChatResponseHelp:
       "Победитель должен написать любое сообщение в чат за отведённое время.",
@@ -1299,7 +1382,12 @@ export const ru = {
     kickChatTitle: "Чат Kick",
     collapseKickChatPanel: "Свернуть панель чата Kick",
     expandKickChatPanel: "Развернуть панель чата Kick",
-    kickChatFrameTitle: "Чат Kick: {{slug}}",
+    chatWaiting: "Здесь появятся новые сообщения зрителей.",
+    chatMock: "Тестовый канал. Для получения сообщений войдите через настоящий аккаунт Kick.",
+    chatUnavailable: "Не удалось загрузить чат.",
+    chatRetry: "Повторить",
+    chatLatest: "К новым сообщениям",
+    chatViewer: "Зритель",
     kickChatNotConnectedBody:
       "Подключите канал Kick на главной, чтобы видеть чат здесь.",
     streamWidgetTitle: "Виджет для стрима",

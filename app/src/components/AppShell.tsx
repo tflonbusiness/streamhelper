@@ -1,3 +1,7 @@
+import Drawer from '@mui/material/Drawer'
+import useMediaQuery from '@mui/material/useMediaQuery'
+import MenuIcon from '@mui/icons-material/Menu'
+import CloseIcon from '@mui/icons-material/Close'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
 import IconButton from '@mui/material/IconButton'
@@ -8,13 +12,13 @@ import type { SvgIconComponent } from '@mui/icons-material'
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft'
 import ChevronRightIcon from '@mui/icons-material/ChevronRight'
 import CreditCardIcon from '@mui/icons-material/CreditCard'
-import DashboardIcon from '@mui/icons-material/Dashboard'
-import SportsEsportsIcon from '@mui/icons-material/SportsEsports'
-import GroupIcon from '@mui/icons-material/Group'
+import DashboardOutlinedIcon from '@mui/icons-material/DashboardOutlined'
+import WidgetsOutlinedIcon from '@mui/icons-material/WidgetsOutlined'
+import GroupOutlinedIcon from '@mui/icons-material/GroupOutlined'
 import LogoutIcon from '@mui/icons-material/Logout'
 import SwapHorizIcon from '@mui/icons-material/SwapHoriz'
-import { alpha, styled } from '@mui/material/styles'
-import { useEffect, useState } from 'react'
+import { alpha, styled, ThemeProvider, useTheme } from '@mui/material/styles'
+import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { LanguageSwitcher } from '@/components/LanguageSwitcher'
@@ -27,6 +31,7 @@ import { useAuth } from '@/context/AuthContext'
 import {
   DEFAULT_FAVORITE_MODULE_IDS,
   getFavoriteNavModules,
+  MODULE_CATALOG,
   moduleNameKey,
   type ModuleIconVariant,
 } from '@/lib/modules'
@@ -35,6 +40,7 @@ import { accountHasSubscriptionAccess } from '@/lib/account-subscription'
 import { MODULES_ROUTE } from '@/lib/routes'
 import { getTelegramSupportUrl } from '@/lib/subscription-plan'
 import { colors } from '@/theme/colors'
+import { moduleAccentColor } from '@/lib/module-accent-color'
 
 type NavItem = {
   to: string
@@ -68,21 +74,21 @@ const navItems: NavItem[] = [
   {
     to: '/dashboard',
     labelKey: 'nav.home',
-    icon: DashboardIcon,
+    icon: DashboardOutlinedIcon,
     end: true,
     requiresAccount: false,
   },
   {
     to: MODULES_ROUTE,
     labelKey: 'nav.widgets',
-    icon: SportsEsportsIcon,
+    icon: WidgetsOutlinedIcon,
     end: false,
     requiresAccount: true,
   },
   {
     to: '/team',
     labelKey: 'nav.team',
-    icon: GroupIcon,
+    icon: GroupOutlinedIcon,
     end: true,
     requiresAccount: true,
     requiresOwner: true,
@@ -112,7 +118,7 @@ const MobileHeader = styled('header')(({ theme }) => ({
   display: 'block',
   borderBottom: '1px solid',
   borderColor: theme.palette.divider,
-  backgroundColor: theme.palette.background.paper,
+  backgroundColor: colors.neutral[900],
   [theme.breakpoints.up('md')]: {
     display: 'none',
   },
@@ -141,26 +147,12 @@ const MobileLogoutButton = styled(Button)({
 })
 
 const StyledLogoutIcon = styled(LogoutIcon)({
-  fontSize: 16,
+  fontSize: 18,
 })
 
 const StyledSwapHorizIcon = styled(SwapHorizIcon)({
-  fontSize: 16,
+  fontSize: 18,
 })
-
-const MobileNav = styled('nav', {
-  shouldForwardProp: (prop) => prop !== 'expanded',
-})<{ expanded?: boolean }>(({ theme }) => ({
-  display: 'flex',
-  gap: theme.spacing(0.5),
-  overflowX: 'auto',
-  borderBottom: '1px solid',
-  borderColor: theme.palette.divider,
-  padding: theme.spacing(1),
-  [theme.breakpoints.up('md')]: {
-    display: 'none',
-  },
-}))
 
 const SidebarRouterLink = styled(NavLink)({
   textDecoration: 'none',
@@ -181,56 +173,28 @@ const BrandDashboardLink = styled(NavLink)(({ theme }) => ({
   },
 }))
 
-const MobileRouterLink = styled(NavLink)({
-  textDecoration: 'none',
-  color: 'inherit',
-  minWidth: 0,
-})
-
 const SidebarNavButton = styled(ListItemButton, {
   shouldForwardProp: (prop) => prop !== 'collapsed',
 })<{ collapsed?: boolean }>(({ theme, collapsed }) => ({
   borderRadius: theme.shape.borderRadius,
-  gap: collapsed ? 0 : theme.spacing(1),
-  padding: collapsed ? theme.spacing(1) : theme.spacing(1, 1.5),
+  gap: collapsed ? 0 : theme.spacing(1.5),
+  padding: theme.spacing(0.5, 1),
   justifyContent: collapsed ? 'center' : 'flex-start',
-  minHeight: 40,
-}))
-
-const MobileNavButton = styled(ListItemButton, {
-  shouldForwardProp: (prop) => prop !== 'collapsed',
-})<{ collapsed?: boolean }>(({ theme, collapsed }) => ({
-  flex: collapsed ? '0 0 auto' : 1,
-  borderRadius: theme.shape.borderRadius,
-  gap: collapsed ? 0 : theme.spacing(0.75),
-  padding: collapsed ? theme.spacing(0.75) : theme.spacing(0.75, 1),
-  justifyContent: 'center',
-  minWidth: collapsed ? 40 : undefined,
+  minHeight: 36,
   color: theme.palette.text.secondary,
-  '&.Mui-selected': {
-    color: theme.palette.text.primary,
-  },
-}))
-
-const DisabledMobileNavButton = styled(ListItemButton, {
-  shouldForwardProp: (prop) => prop !== 'collapsed',
-})<{ collapsed?: boolean }>(({ theme, collapsed }) => ({
-  flex: collapsed ? '0 0 auto' : 1,
-  borderRadius: theme.shape.borderRadius,
-  gap: collapsed ? 0 : theme.spacing(0.75),
-  padding: collapsed ? theme.spacing(0.75) : theme.spacing(0.75, 1),
-  justifyContent: 'center',
-  minWidth: collapsed ? 40 : undefined,
-  opacity: 0.5,
-  color: theme.palette.text.secondary,
+  '&:hover': { color: theme.palette.text.primary },
 }))
 
 const NavIconSlot = styled('span')({
   display: 'inline-flex',
   flexShrink: 0,
-  fontSize: 16,
+  width: 28,
+  height: 28,
+  alignItems: 'center',
+  justifyContent: 'center',
+  fontSize: 20,
   '& .MuiSvgIcon-root': {
-    fontSize: 16,
+    fontSize: 20,
   },
 })
 
@@ -247,12 +211,8 @@ const Sidebar = styled('aside', {
   flexDirection: 'column',
   borderRight: '1px solid',
   borderColor: theme.palette.divider,
-  backgroundColor: theme.palette.background.paper,
+  backgroundColor: colors.neutral[900],
   padding: expanded ? theme.spacing(2) : theme.spacing(2, 1),
-  transition: theme.transitions.create('width', {
-    easing: theme.transitions.easing.sharp,
-    duration: theme.transitions.duration.shortest,
-  }),
   overflow: 'hidden',
   [theme.breakpoints.up('md')]: {
     display: 'flex',
@@ -274,7 +234,7 @@ const SidebarBrandLockup = styled(Box, {
 })<{ expanded?: boolean }>(({ theme, expanded }) => ({
   display: 'flex',
   alignItems: 'center',
-  gap: theme.spacing(1.25),
+  gap: theme.spacing(2),
   minWidth: 0,
   flex: expanded ? 1 : undefined,
   justifyContent: expanded ? 'flex-start' : 'center',
@@ -311,24 +271,26 @@ const SidebarSubmoduleList = styled('ul')(({ theme }) => ({
   flexDirection: 'column',
   gap: theme.spacing(0.25),
   margin: 0,
-  padding: theme.spacing(0, 0.25),
+  padding: 0,
   listStyle: 'none',
 }))
 
-const SidebarSubmoduleButton = styled(ListItemButton)(({ theme }) => ({
+const SidebarSubmoduleButton = styled(ListItemButton, {
+  shouldForwardProp: (prop) => prop !== 'accent',
+})<{ accent: string }>(({ theme, accent }) => ({
   borderRadius: theme.shape.borderRadius,
-  gap: theme.spacing(1),
-  padding: theme.spacing(0.5, 0.75),
+  gap: theme.spacing(1.5),
+  padding: theme.spacing(0.5, 1),
   justifyContent: 'flex-start',
   alignItems: 'center',
   minHeight: 36,
   color: theme.palette.text.secondary,
   '&.Mui-selected': {
-    color: theme.palette.text.primary,
-    backgroundColor: alpha(colors.purple[500], 0.12),
+    color: accent,
+    backgroundColor: alpha(accent, 0.13),
   },
   '&.Mui-selected:hover': {
-    backgroundColor: alpha(colors.purple[500], 0.16),
+    backgroundColor: alpha(accent, 0.18),
   },
   '&:hover': {
     backgroundColor: alpha(theme.palette.text.primary, 0.04),
@@ -339,10 +301,10 @@ const DisabledSidebarNavButton = styled(ListItemButton, {
   shouldForwardProp: (prop) => prop !== 'collapsed',
 })<{ collapsed?: boolean }>(({ theme, collapsed }) => ({
   borderRadius: theme.shape.borderRadius,
-  gap: collapsed ? 0 : theme.spacing(1),
-  padding: collapsed ? theme.spacing(1) : theme.spacing(1, 1.5),
+  gap: collapsed ? 0 : theme.spacing(1.5),
+  padding: theme.spacing(0.5, 1),
   justifyContent: collapsed ? 'center' : 'flex-start',
-  minHeight: 40,
+  minHeight: 36,
   opacity: 0.5,
   color: theme.palette.text.secondary,
 }))
@@ -362,28 +324,30 @@ const SidebarUserRow = styled(Box, {
 })<{ expanded?: boolean }>(({ theme, expanded }) => ({
   display: 'flex',
   alignItems: 'center',
-  gap: theme.spacing(1),
+  gap: theme.spacing(1.5),
   justifyContent: expanded ? 'flex-start' : 'center',
   padding: expanded ? theme.spacing(0, 0.5, 1) : theme.spacing(0, 0, 1),
   minWidth: 0,
 }))
 
-const SidebarUserAvatar = styled(Box)(({ theme }) => ({
+const SidebarUserAvatar = styled(Box)({
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
   flexShrink: 0,
   width: 32,
   height: 32,
-  borderRadius: theme.shape.borderRadius,
-  backgroundColor: alpha(colors.purple[500], 0.12),
+  borderRadius: '50%',
+  backgroundColor: alpha(colors.purple[500], 0.2),
   color: colors.purple[400],
   fontSize: '0.75rem',
-  fontWeight: 700,
+  fontWeight: 600,
   lineHeight: 1,
-}))
+})
 
 const SidebarLogoutButton = styled(Button)(({ theme }) => ({
+  color: theme.palette.text.secondary,
+  '&:hover': { color: theme.palette.error.main, backgroundColor: alpha(theme.palette.error.main, 0.08) },
   justifyContent: 'flex-start',
   textTransform: 'none',
   whiteSpace: 'nowrap',
@@ -392,6 +356,7 @@ const SidebarLogoutButton = styled(Button)(({ theme }) => ({
 }))
 
 const MainColumn = styled(Box)(({ theme }) => ({
+  minWidth: 0,
   display: 'flex',
   minHeight: 0,
   flex: 1,
@@ -407,7 +372,10 @@ const MainContent = styled('main', {
 })<{ wide?: boolean }>(({ theme, wide }) => ({
   flex: 1,
   overflow: 'auto',
-  padding: theme.spacing(wide ? 2 : 3),
+  padding: theme.spacing(2),
+  [theme.breakpoints.up('md')]: {
+    padding: wide ? theme.spacing(2, 3) : theme.spacing(3),
+  },
   backgroundColor: theme.palette.background.default,
 }))
 
@@ -434,9 +402,9 @@ function SidebarNavLink({
   collapsed: boolean
 }) {
   const link = (
-    <SidebarRouterLink to={to} end={end}>
+    <SidebarRouterLink to={to} end={end} aria-label={label}>
       {({ isActive }) => (
-        <SidebarNavButton selected={isActive} collapsed={collapsed}>
+        <SidebarNavButton tabIndex={-1} role="presentation" selected={isActive} collapsed={collapsed}>
           <NavIconSlot>
             <Icon aria-hidden />
           </NavIconSlot>
@@ -464,11 +432,12 @@ function SidebarSubmoduleLink({
   icon: SvgIconComponent
   iconVariant: ModuleIconVariant
 }) {
+  const accent = moduleAccentColor(iconVariant, useTheme())
   return (
     <Box component="li" sx={{ display: 'block' }}>
       <SidebarRouterLink to={to} end={false}>
         {({ isActive }) => (
-          <SidebarSubmoduleButton selected={isActive} dense>
+          <SidebarSubmoduleButton accent={accent} tabIndex={-1} role="presentation" selected={isActive} dense>
             <IconTile icon={icon} variant={iconVariant} size="sm" />
             <Typography
               variant="body2"
@@ -507,6 +476,10 @@ function SidebarModulesNav({
     favorites?.moduleIds ??
     (isPending ? [...DEFAULT_FAVORITE_MODULE_IDS] : [])
   const submodules = getFavoriteNavModules(favoriteIds)
+  const { pathname } = useLocation()
+  const shortcutActive = submodules.some(({ widgetRoute }) =>
+    widgetRoute && (pathname === widgetRoute || pathname.startsWith(`${widgetRoute}/`)),
+  )
 
   if (disabled) {
     const disabledButton = (
@@ -547,7 +520,7 @@ function SidebarModulesNav({
         to={MODULES_ROUTE}
         label={label}
         icon={Icon}
-        end={false}
+        end={shortcutActive}
         collapsed={false}
       />
       {submodules.length > 0 ? (
@@ -577,18 +550,21 @@ function SidebarSupportNavLink({
   collapsed: boolean
 }) {
   const button = (
-    <SidebarNavButton
+    <Box
       component="a"
       href={href}
+      sx={{ display: 'block', color: 'inherit', textDecoration: 'none' }}
       target="_blank"
       rel="noopener noreferrer"
-      collapsed={collapsed}
+      aria-label={label}
     >
-      <NavIconSlot>
-        <TelegramIcon aria-hidden />
-      </NavIconSlot>
-      {!collapsed ? <Typography variant="body2">{label}</Typography> : null}
-    </SidebarNavButton>
+      <SidebarNavButton collapsed={collapsed} tabIndex={-1} role="presentation">
+        <NavIconSlot>
+          <TelegramIcon aria-hidden />
+        </NavIconSlot>
+        {!collapsed ? <Typography variant="body2">{label}</Typography> : null}
+      </SidebarNavButton>
+    </Box>
   )
 
   if (collapsed) {
@@ -602,79 +578,6 @@ function SidebarSupportNavLink({
   return button
 }
 
-function MobileSupportNavLink({
-  href,
-  label,
-  collapsed,
-}: {
-  href: string
-  label: string
-  collapsed: boolean
-}) {
-  const button = (
-    <MobileNavButton
-      component="a"
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      collapsed={collapsed}
-      sx={{ flex: collapsed ? '0 0 auto' : 1, textDecoration: 'none' }}
-    >
-      <NavIconSlot>
-        <TelegramIcon aria-hidden />
-      </NavIconSlot>
-      {!collapsed ? (
-        <Typography variant="body2" noWrap>
-          {label}
-        </Typography>
-      ) : null}
-    </MobileNavButton>
-  )
-
-  if (collapsed) {
-    return <Tooltip title={label}>{button}</Tooltip>
-  }
-
-  return button
-}
-
-function MobileNavLink({
-  to,
-  label,
-  icon: Icon,
-  end,
-  collapsed,
-}: {
-  to: string
-  label: string
-  icon: SvgIconComponent
-  end: boolean
-  collapsed: boolean
-}) {
-  const link = (
-    <MobileRouterLink to={to} end={end} style={{ flex: collapsed ? '0 0 auto' : 1 }}>
-      {({ isActive }) => (
-        <MobileNavButton selected={isActive} collapsed={collapsed}>
-          <NavIconSlot>
-            <Icon aria-hidden />
-          </NavIconSlot>
-          {!collapsed ? (
-            <Typography variant="body2" noWrap>
-              {label}
-            </Typography>
-          ) : null}
-        </MobileNavButton>
-      )}
-    </MobileRouterLink>
-  )
-
-  if (collapsed) {
-    return <Tooltip title={label}>{link}</Tooltip>
-  }
-
-  return link
-}
-
 export function AppShell() {
   const { t } = useTranslation()
   const { user, logout } = useAuth()
@@ -684,17 +587,33 @@ export function AppShell() {
   function navLabel(item: NavItem) {
     return t(item.labelKey)
   }
-  const wideMainContent =
-    location.pathname === '/dashboard' ||
-    location.pathname === '/modules' ||
-    /^\/modules\/(?:bonus-buy|chat-roll|prize-spin|media-interactive|first-reaction|growing-jackpot)(?:\/\d+)?(?:\/|$)/.test(
-      location.pathname,
-    )
-  const [isNavExpanded, setIsNavExpanded] = useState(loadNavExpanded)
+  const theme = useTheme()
+  const module = MODULE_CATALOG.find(({ widgetRoute }) =>
+    widgetRoute && (location.pathname === widgetRoute || location.pathname.startsWith(`${widgetRoute}/`)),
+  )
+  const wideMainContent = Boolean(module) || location.pathname === '/dashboard' || location.pathname === MODULES_ROUTE
+  const contentTheme = useMemo(() => {
+    if (!module) return theme
+    const main = moduleAccentColor(module.iconVariant, theme)
+    return {
+      ...theme,
+      palette: {
+        ...theme.palette,
+        primary: theme.palette.augmentColor({
+          color: { main, contrastText: colors.neutral[950] },
+        }),
+        action: { ...theme.palette.action, selected: alpha(main, 0.12) },
+      },
+    }
+  }, [module, theme])
+  const mobile = useMediaQuery(theme.breakpoints.down('md'))
+  const [drawerOpen, setDrawerOpen] = useState(false)
+  const [desktopExpanded, setDesktopExpanded] = useState(loadNavExpanded)
+  const isNavExpanded = mobile || desktopExpanded
 
   useEffect(() => {
-    localStorage.setItem(NAV_EXPANDED_STORAGE_KEY, String(isNavExpanded))
-  }, [isNavExpanded])
+    localStorage.setItem(NAV_EXPANDED_STORAGE_KEY, String(desktopExpanded))
+  }, [desktopExpanded])
 
   async function handleLogout() {
     await logout()
@@ -721,10 +640,31 @@ export function AppShell() {
   const supportNavLabel = t('nav.support')
   const telegramSupportUrl = getTelegramSupportUrl()
 
-  return (
-    <ShellRoot>
-      <MobileHeader>
-        <MobileHeaderInner>
+  const sidebar = (
+    <Sidebar
+      expanded={isNavExpanded}
+      sx={mobile ? { display: 'flex', width: 'min(288px, 90vw)', height: '100dvh' } : undefined}
+      onClick={(event) => {
+        if (mobile && event.target instanceof Element && event.target.closest('a')) {
+          setDrawerOpen(false)
+        }
+      }}
+    >
+      <SidebarHeaderRow expanded={isNavExpanded}>
+        <SidebarBrandLockup expanded={isNavExpanded}>
+          <BrandDashboardLink to="/dashboard" end aria-label={t('nav.home')}>
+            <AppLogo
+              alt={appBrandNamePlain(t)}
+              size={isNavExpanded ? 'sidebar' : 'sidebarCompact'}
+            />
+          </BrandDashboardLink>
+          {isNavExpanded ? <AppBrandName size="sidebar" /> : null}
+        </SidebarBrandLockup>
+        {mobile ? (
+          <IconButton aria-label={t('common.close')} onClick={() => setDrawerOpen(false)}>
+            <CloseIcon />
+          </IconButton>
+        ) : (
           <Tooltip
             title={
               isNavExpanded
@@ -739,7 +679,7 @@ export function AppShell() {
                   ? t('common.collapseNavigation')
                   : t('common.expandNavigation')
               }
-              onClick={() => setIsNavExpanded((expanded) => !expanded)}
+              onClick={() => setDesktopExpanded((expanded) => !expanded)}
             >
               {isNavExpanded ? (
                 <ChevronLeftIcon fontSize="small" />
@@ -748,6 +688,179 @@ export function AppShell() {
               )}
             </NavToggleButton>
           </Tooltip>
+        )}
+      </SidebarHeaderRow>
+      <SidebarNavList expanded={isNavExpanded}>
+        {visibleNavItems.map((item) => {
+          const disabled = item.requiresAccount && !hasAccount
+
+          if (disabled) {
+            const disabledButton = (
+              <DisabledSidebarNavButton key={item.to} disabled collapsed={isNavCollapsed}>
+                <NavIconSlot>
+                  <item.icon aria-hidden />
+                </NavIconSlot>
+                {!isNavCollapsed ? (
+                  <Typography variant="body2">{navLabel(item)}</Typography>
+                ) : null}
+              </DisabledSidebarNavButton>
+            )
+
+            if (isNavCollapsed) {
+              return (
+                <Tooltip key={item.to} title={navLabel(item)} placement="right">
+                  <span>{disabledButton}</span>
+                </Tooltip>
+              )
+            }
+
+            return disabledButton
+          }
+
+          if (item.to === MODULES_ROUTE) {
+            return (
+              <SidebarModulesNav
+                key={item.to}
+                collapsed={isNavCollapsed}
+                disabled={false}
+                icon={item.icon}
+                label={navLabel(item)}
+              />
+            )
+          }
+
+          return (
+            <SidebarNavLink
+              key={item.to}
+              to={item.to}
+              label={navLabel(item)}
+              icon={item.icon}
+              end={item.end}
+              collapsed={isNavCollapsed}
+            />
+          )
+        })}
+        <Box sx={{ mt: 'auto', pt: 0.5 }}>
+          <SidebarSupportNavLink
+            href={telegramSupportUrl}
+            label={supportNavLabel}
+            collapsed={isNavCollapsed}
+          />
+        </Box>
+      </SidebarNavList>
+      <SidebarFooter>
+        <Box
+          sx={{
+            width: '100%',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 1,
+            px: isNavExpanded ? 0 : 0,
+            alignItems: isNavExpanded ? 'stretch' : 'center',
+          }}
+        >
+          {user?.name ? (
+            isNavExpanded ? (
+              <Tooltip title={user.name} placement="right" enterDelay={400}>
+                <SidebarUserRow expanded>
+                  <SidebarUserAvatar aria-hidden>
+                    {user.name.trim().charAt(0).toUpperCase()}
+                  </SidebarUserAvatar>
+                  <Typography
+                    variant="body2"
+                    noWrap
+                    sx={{ flex: 1, minWidth: 0, fontWeight: 600 }}
+                  >
+                    {user.name}
+                  </Typography>
+                </SidebarUserRow>
+              </Tooltip>
+            ) : (
+              <Tooltip title={user.name} placement="right">
+                <SidebarUserRow expanded={false}>
+                  <SidebarUserAvatar aria-hidden>
+                    {user.name.trim().charAt(0).toUpperCase()}
+                  </SidebarUserAvatar>
+                </SidebarUserRow>
+              </Tooltip>
+            )
+          ) : null}
+          {isNavExpanded ? (
+            <LanguageSwitcher />
+          ) : (
+            <LanguageSwitcher iconOnly />
+          )}
+          <Box
+            sx={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 0.25,
+              alignItems: isNavExpanded ? 'stretch' : 'center',
+            }}
+          >
+            {user?.platformAdmin && isNavExpanded ? (
+              <SidebarLogoutButton
+                type="button"
+                variant="text"
+                fullWidth
+                onClick={() => { setDrawerOpen(false); navigate('/continue') }}
+                startIcon={<StyledSwapHorizIcon aria-hidden />}
+              >
+                {t('continueWorkspace.switchMode')}
+              </SidebarLogoutButton>
+            ) : null}
+            {user?.platformAdmin && !isNavExpanded ? (
+              <Tooltip
+                title={t('continueWorkspace.switchMode')}
+                placement="right"
+              >
+                <NavToggleButton
+                  size="small"
+                  aria-label={t('continueWorkspace.switchMode')}
+                  onClick={() => navigate('/continue')}
+                >
+                  <StyledSwapHorizIcon aria-hidden />
+                </NavToggleButton>
+              </Tooltip>
+            ) : null}
+            {isNavExpanded ? (
+              <SidebarLogoutButton
+                type="button"
+                variant="text"
+                fullWidth
+                onClick={() => void handleLogout()}
+                startIcon={<StyledLogoutIcon aria-hidden />}
+              >
+                {t('common.signOut')}
+              </SidebarLogoutButton>
+            ) : (
+              <Tooltip title={t('common.signOut')} placement="right">
+                <NavToggleButton
+                  size="small"
+                  aria-label={t('common.signOut')}
+                  onClick={() => void handleLogout()}
+                >
+                  <StyledLogoutIcon aria-hidden />
+                </NavToggleButton>
+              </Tooltip>
+            )}
+          </Box>
+        </Box>
+      </SidebarFooter>
+    </Sidebar>
+  )
+
+  return (
+    <ShellRoot>
+      <MobileHeader>
+        <MobileHeaderInner>
+          <IconButton
+            aria-label={t('common.expandNavigation')}
+            aria-expanded={drawerOpen}
+            onClick={() => setDrawerOpen(true)}
+          >
+            <MenuIcon />
+          </IconButton>
           <MobileBrandLockup>
             <BrandDashboardLink to="/dashboard" end aria-label={t('nav.home')}>
               <AppLogo alt={appBrandNamePlain(t)} size={isNavExpanded ? 'sidebar' : 'sidebarCompact'} />
@@ -755,6 +868,7 @@ export function AppShell() {
             <AppBrandName size="sidebar" />
           </MobileBrandLockup>
           <MobileLogoutButton
+            aria-label={t('common.signOut')}
             type="button"
             variant="text"
             size="small"
@@ -765,252 +879,19 @@ export function AppShell() {
         </MobileHeaderInner>
       </MobileHeader>
 
-      <MobileNav expanded={isNavExpanded}>
-        {visibleNavItems.map((item) => {
-          const disabled = item.requiresAccount && !hasAccount
-
-          if (disabled) {
-            const disabledButton = (
-              <DisabledMobileNavButton key={item.to} disabled collapsed={isNavCollapsed}>
-                <NavIconSlot>
-                  <item.icon aria-hidden />
-                </NavIconSlot>
-                {!isNavCollapsed ? (
-                  <Typography variant="body2" noWrap>
-                    {navLabel(item)}
-                  </Typography>
-                ) : null}
-              </DisabledMobileNavButton>
-            )
-
-            if (isNavCollapsed) {
-              return (
-                <Tooltip key={item.to} title={navLabel(item)}>
-                  <span>{disabledButton}</span>
-                </Tooltip>
-              )
-            }
-
-            return disabledButton
-          }
-
-          return (
-            <MobileNavLink
-              key={item.to}
-              to={item.to}
-              label={navLabel(item)}
-              icon={item.icon}
-              end={item.end}
-              collapsed={isNavCollapsed}
-            />
-          )
-        })}
-        <MobileSupportNavLink
-          href={telegramSupportUrl}
-          label={supportNavLabel}
-          collapsed={isNavCollapsed}
-        />
-      </MobileNav>
-
-      <Sidebar expanded={isNavExpanded}>
-        <SidebarHeaderRow expanded={isNavExpanded}>
-          <SidebarBrandLockup expanded={isNavExpanded}>
-            <BrandDashboardLink to="/dashboard" end aria-label={t('nav.home')}>
-              <AppLogo
-                alt={appBrandNamePlain(t)}
-                size={isNavExpanded ? 'sidebar' : 'sidebarCompact'}
-              />
-            </BrandDashboardLink>
-            {isNavExpanded ? <AppBrandName size="sidebar" /> : null}
-          </SidebarBrandLockup>
-          <Tooltip
-            title={
-              isNavExpanded
-                ? t('common.collapseNavigation')
-                : t('common.expandNavigation')
-            }
-          >
-            <NavToggleButton
-              size="small"
-              aria-label={
-                isNavExpanded
-                  ? t('common.collapseNavigation')
-                  : t('common.expandNavigation')
-              }
-              onClick={() => setIsNavExpanded((expanded) => !expanded)}
-            >
-              {isNavExpanded ? (
-                <ChevronLeftIcon fontSize="small" />
-              ) : (
-                <ChevronRightIcon fontSize="small" />
-              )}
-            </NavToggleButton>
-          </Tooltip>
-        </SidebarHeaderRow>
-        <SidebarNavList expanded={isNavExpanded}>
-          {visibleNavItems.map((item) => {
-            const disabled = item.requiresAccount && !hasAccount
-
-            if (disabled) {
-              const disabledButton = (
-                <DisabledSidebarNavButton key={item.to} disabled collapsed={isNavCollapsed}>
-                  <NavIconSlot>
-                    <item.icon aria-hidden />
-                  </NavIconSlot>
-                  {!isNavCollapsed ? (
-                    <Typography variant="body2">{navLabel(item)}</Typography>
-                  ) : null}
-                </DisabledSidebarNavButton>
-              )
-
-              if (isNavCollapsed) {
-                return (
-                  <Tooltip key={item.to} title={navLabel(item)} placement="right">
-                    <span>{disabledButton}</span>
-                  </Tooltip>
-                )
-              }
-
-              return disabledButton
-            }
-
-            if (item.to === MODULES_ROUTE) {
-              return (
-                <SidebarModulesNav
-                  key={item.to}
-                  collapsed={isNavCollapsed}
-                  disabled={false}
-                  icon={item.icon}
-                  label={navLabel(item)}
-                />
-              )
-            }
-
-            return (
-              <SidebarNavLink
-                key={item.to}
-                to={item.to}
-                label={navLabel(item)}
-                icon={item.icon}
-                end={item.end}
-                collapsed={isNavCollapsed}
-              />
-            )
-          })}
-          <Box sx={{ mt: 'auto', pt: 0.5 }}>
-            <SidebarSupportNavLink
-              href={telegramSupportUrl}
-              label={supportNavLabel}
-              collapsed={isNavCollapsed}
-            />
-          </Box>
-        </SidebarNavList>
-        <SidebarFooter>
-          <Box
-            sx={{
-              width: '100%',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: 1,
-              px: isNavExpanded ? 0 : 0,
-              alignItems: isNavExpanded ? 'stretch' : 'center',
-            }}
-          >
-            {user?.name ? (
-              isNavExpanded ? (
-                <Tooltip title={user.name} placement="right" enterDelay={400}>
-                  <SidebarUserRow expanded>
-                    <SidebarUserAvatar aria-hidden>
-                      {user.name.trim().charAt(0).toUpperCase()}
-                    </SidebarUserAvatar>
-                    <Typography
-                      variant="body2"
-                      noWrap
-                      sx={{ flex: 1, minWidth: 0, fontWeight: 600 }}
-                    >
-                      {user.name}
-                    </Typography>
-                  </SidebarUserRow>
-                </Tooltip>
-              ) : (
-                <Tooltip title={user.name} placement="right">
-                  <SidebarUserRow expanded={false}>
-                    <SidebarUserAvatar aria-hidden>
-                      {user.name.trim().charAt(0).toUpperCase()}
-                    </SidebarUserAvatar>
-                  </SidebarUserRow>
-                </Tooltip>
-              )
-            ) : null}
-            {isNavExpanded ? (
-              <LanguageSwitcher />
-            ) : (
-              <LanguageSwitcher iconOnly />
-            )}
-            <Box
-              sx={{
-                display: 'flex',
-                flexDirection: 'column',
-                gap: 0.25,
-                alignItems: isNavExpanded ? 'stretch' : 'center',
-              }}
-            >
-              {user?.platformAdmin && isNavExpanded ? (
-                <SidebarLogoutButton
-                  type="button"
-                  variant="text"
-                  fullWidth
-                  onClick={() => navigate('/continue')}
-                  startIcon={<StyledSwapHorizIcon aria-hidden />}
-                >
-                  {t('continueWorkspace.switchMode')}
-                </SidebarLogoutButton>
-              ) : null}
-              {user?.platformAdmin && !isNavExpanded ? (
-                <Tooltip
-                  title={t('continueWorkspace.switchMode')}
-                  placement="right"
-                >
-                  <NavToggleButton
-                    size="small"
-                    aria-label={t('continueWorkspace.switchMode')}
-                    onClick={() => navigate('/continue')}
-                  >
-                    <StyledSwapHorizIcon aria-hidden />
-                  </NavToggleButton>
-                </Tooltip>
-              ) : null}
-              {isNavExpanded ? (
-                <SidebarLogoutButton
-                  type="button"
-                  variant="text"
-                  fullWidth
-                  onClick={() => void handleLogout()}
-                  startIcon={<StyledLogoutIcon aria-hidden />}
-                >
-                  {t('common.signOut')}
-                </SidebarLogoutButton>
-              ) : (
-                <Tooltip title={t('common.signOut')} placement="right">
-                  <NavToggleButton
-                    size="small"
-                    aria-label={t('common.signOut')}
-                    onClick={() => void handleLogout()}
-                  >
-                    <StyledLogoutIcon aria-hidden />
-                  </NavToggleButton>
-                </Tooltip>
-              )}
-            </Box>
-          </Box>
-        </SidebarFooter>
-      </Sidebar>
+      {mobile ? (
+        <Drawer open={drawerOpen} onClose={() => setDrawerOpen(false)}>
+          {sidebar}
+        </Drawer>
+      ) : sidebar}
 
       <MainColumn>
         <MainContent wide={wideMainContent}>
           <BreadcrumbProvider>
             <MainInner wide={wideMainContent}>
-              <Outlet />
+              <ThemeProvider theme={contentTheme}>
+                <Outlet />
+              </ThemeProvider>
             </MainInner>
           </BreadcrumbProvider>
         </MainContent>

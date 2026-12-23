@@ -4,7 +4,6 @@ import {
   Button,
   Card,
   CardContent,
-  Chip,
   Dialog,
   DialogActions,
   DialogContent,
@@ -151,7 +150,7 @@ export function TeamPage() {
   const { t } = useTranslation()
   const theme = useTheme()
   const { user } = useAuth()
-  const { showSuccess, showError } = useNotification()
+  const { showSuccess } = useNotification()
   const [createDialogOpen, setCreateDialogOpen] = useState(false)
   const [moderatorName, setModeratorName] = useState('')
   const [createError, setCreateError] = useState<string | null>(null)
@@ -566,10 +565,10 @@ export function TeamPage() {
         <DialogTitle>{t('common.add')}</DialogTitle>
         <DialogContent>
           <Stack spacing={1.5} sx={{ mb: 3 }}>
-            <Typography variant="body2" color="text.secondary">
+            <Typography variant="body2" color="textSecondary">
               {t('team.createDialogBody1')}
             </Typography>
-            <Typography variant="body2" color="text.secondary">
+            <Typography variant="body2" color="textSecondary">
               {t('team.createDialogBody2')}
             </Typography>
           </Stack>

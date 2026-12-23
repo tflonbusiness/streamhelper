@@ -2,8 +2,7 @@ import Box from '@mui/material/Box'
 import Grid from '@mui/material/Grid'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
-import { alpha, useTheme } from '@mui/material/styles'
-import SportsEsportsIcon from '@mui/icons-material/SportsEsports'
+import WidgetsOutlinedIcon from '@mui/icons-material/WidgetsOutlined'
 import { useTranslation } from 'react-i18next'
 import { ModuleCatalogCard } from '@/components/ModuleCatalogCard'
 import { ModulesComingSoonSection } from '@/components/modules/ModulesComingSoonSection'
@@ -22,20 +21,12 @@ function ModulesSectionLabel({
   children: string
   id?: string
 }) {
-  const theme = useTheme()
   return (
     <Typography
       id={id}
-      variant="caption"
-      component="p"
-      sx={{
-        mb: 1.5,
-        fontWeight: 600,
-        fontSize: '0.6875rem',
-        letterSpacing: '0.06em',
-        textTransform: 'uppercase',
-        color: alpha(theme.palette.text.secondary, 0.72),
-      }}
+      variant="h6"
+      component="h2"
+      sx={{ mb: 2 }}
     >
       {children}
     </Typography>
@@ -58,20 +49,19 @@ export function ModulesPage() {
       <PageHeader
         title={t('modules.pageTitle')}
         description={t('modules.pageDescription')}
-        icon={SportsEsportsIcon}
+        icon={WidgetsOutlinedIcon}
         iconVariant="primary"
-        moduleSurface
       />
 
       <Box component="section" aria-labelledby="modules-available-heading">
         <ModulesSectionLabel id="modules-available-heading">
           {t('modules.availableSectionTitle')}
         </ModulesSectionLabel>
-        <Grid container spacing={2} alignItems="stretch">
+        <Grid container spacing={2}>
           {MODULE_CATALOG.map((module) => (
             <Grid
               key={module.id}
-              size={{ xs: 12, sm: 6, lg: 4, xl: 3 }}
+              size={{ xs: 12, sm: 6, lg: 4 }}
               sx={{ display: 'flex' }}
             >
               <ModuleCatalogCard

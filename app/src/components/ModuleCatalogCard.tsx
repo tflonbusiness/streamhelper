@@ -8,14 +8,14 @@ import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
 import StarIcon from '@mui/icons-material/Star'
 import StarBorderIcon from '@mui/icons-material/StarBorder'
 import IconButton from '@mui/material/IconButton'
-import { alpha, useTheme } from '@mui/material/styles'
+import { alpha, useTheme, type SxProps, type Theme } from '@mui/material/styles'
 import { useTranslation } from 'react-i18next'
 import { Link as RouterLink } from 'react-router-dom'
 import { IconTile } from '@/components/IconTile'
 import { moduleAccentColor } from '@/lib/module-accent-color'
 import type { ModuleIconVariant } from '@/lib/modules'
 import { moduleDescriptionKey, moduleNameKey } from '@/lib/modules'
-import { cardSx } from '@/theme/colors'
+import { cardSx, colors } from '@/theme/colors'
 
 type ModuleCatalogCardProps = {
   moduleId: string
@@ -23,7 +23,7 @@ type ModuleCatalogCardProps = {
   iconVariant: ModuleIconVariant
   widgetRoute?: string
   available?: boolean
-  /** Uses horizontal icon + copy on wider cards (modules catalog). */
+  /** Horizontal layout is the compact shortcut on the dashboard. */
   layout?: 'stacked' | 'horizontal'
   isFavorite?: boolean
   favoriteTogglePending?: boolean
@@ -48,36 +48,26 @@ export function ModuleCatalogCard({
   const canOpen = available && Boolean(widgetRoute)
   const showFavorite = canOpen && onFavoriteToggle !== undefined
 
-  const cardShellSx = {
+  const cardShellSx: SxProps<Theme> = {
     ...cardSx,
     width: '100%',
     height: '100%',
     flex: 1,
     display: 'flex',
     flexDirection: 'column',
-    position: 'relative' as const,
+    position: 'relative',
     overflow: 'hidden',
     ...(!canOpen ? { opacity: 0.72 } : {}),
-    transition: theme.transitions.create(
-      ['border-color', 'transform', 'box-shadow', 'opacity'],
-      { duration: theme.transitions.duration.shorter },
-    ),
-    '&::before': {
-      content: '""',
-      position: 'absolute',
-      inset: 0,
-      background: `linear-gradient(145deg, ${alpha(accent, canOpen ? 0.14 : 0.08)} 0%, transparent 55%)`,
-      pointerEvents: 'none',
-    },
-    ...(canOpen
-      ? {
-          '&:hover': {
-            borderColor: alpha(accent, 0.45),
-            transform: 'translateY(-2px)',
-            boxShadow: `0 12px 32px ${alpha(theme.palette.common.black, 0.22)}`,
-          },
-        }
-      : {}),
+    transition: 'background-color 150ms ease-out, border-color 150ms ease-out',
+    ...(canOpen && {
+      '@media (hover: hover) and (pointer: fine)': {
+        '&:hover': { borderColor: alpha(accent, 0.38), bgcolor: colors.neutral[800] },
+      },
+      '&:has(:focus-visible)': {
+        borderColor: alpha(accent, 0.38),
+        bgcolor: colors.neutral[800],
+      },
+    }),
   }
 
   const content = (
@@ -88,11 +78,11 @@ export function ModuleCatalogCard({
         width: '100%',
         boxSizing: 'border-box',
         display: 'flex',
-        flexDirection: horizontal ? 'row' : 'column',
-        alignItems: horizontal ? 'flex-start' : 'stretch',
-        gap: 2,
-        p: horizontal ? 2.25 : 2.5,
-        '&:last-child': { pb: horizontal ? 2.25 : 2.5 },
+        flexDirection: horizontal ? 'row' : { xs: 'row', sm: 'column' },
+        alignItems: horizontal ? 'center' : 'stretch',
+        gap: horizontal ? 1.5 : 2,
+        p: horizontal ? 2 : { xs: 2, sm: 2.5 },
+        '&:last-child': { pb: horizontal ? 2 : { xs: 2, sm: 2.5 } },
       }}
     >
       <Box sx={{ flexShrink: 0 }}>
@@ -109,67 +99,41 @@ export function ModuleCatalogCard({
           flex: 1,
           display: 'flex',
           flexDirection: 'column',
-          gap: horizontal ? 1 : 0.75,
-          alignSelf: 'stretch',
+          gap: 1,
+          pr: horizontal ? 0 : { xs: 4, sm: 0 },
+          justifyContent: horizontal ? 'center' : 'flex-start',
         }}
       >
-        <Box
-          sx={{
-            display: 'flex',
-            alignItems: 'flex-start',
-            justifyContent: 'space-between',
-            gap: 1,
-          }}
+        <Typography
+          component="h3"
+          variant="subtitle1"
+          sx={{ color: accent, fontWeight: 600, lineHeight: 1.4, m: 0 }}
         >
-          <Typography
-            variant={horizontal ? 'subtitle1' : 'subtitle1'}
-            sx={{ fontWeight: 600, letterSpacing: '-0.01em', m: 0 }}
-          >
-            {t(moduleNameKey(moduleId))}
+          {t(moduleNameKey(moduleId))}
+        </Typography>
+
+        {!horizontal ? (
+          <Typography variant="body2" color="textSecondary" sx={{ lineHeight: 1.55, pr: canOpen ? { xs: 0, sm: 4 } : 0 }}>
+            {t(moduleDescriptionKey(moduleId))}
           </Typography>
-          {canOpen ? (
-            <ArrowForwardIcon
-              sx={{
-                fontSize: 20,
-                mt: 0.15,
-                flexShrink: 0,
-                color: alpha(theme.palette.text.primary, 0.28),
-                transition: 'transform 0.2s ease, color 0.2s ease',
-                '.MuiCardActionArea-root:hover &': {
-                  transform: 'translateX(2px)',
-                  color: accent,
-                },
-              }}
-              aria-hidden
-            />
-          ) : null}
-        </Box>
-
-        <Typography
-          variant="body2"
-          sx={{
-            color: alpha(theme.palette.text.secondary, 0.72),
-            lineHeight: 1.55,
-            flex: horizontal ? 1 : undefined,
-          }}
-        >
-          {t(moduleDescriptionKey(moduleId))}
-        </Typography>
-
-        <Typography
-          variant="caption"
-          sx={{
-            fontWeight: 600,
-            color: canOpen ? accent : alpha(theme.palette.text.primary, 0.45),
-            letterSpacing: '0.02em',
-            textTransform: 'uppercase',
-            mt: 'auto',
-            pt: 1,
-          }}
-        >
-          {canOpen ? t('common.open') : t('common.comingSoon')}
-        </Typography>
+        ) : null}
+        {!canOpen ? <Typography variant="caption">{t('common.comingSoon')}</Typography> : null}
       </Box>
+      {canOpen && (
+        <ArrowForwardIcon
+          aria-hidden
+          sx={{
+            ...(!horizontal && { position: 'absolute', right: 20, bottom: 20 }),
+            fontSize: 20,
+            flexShrink: 0,
+            color: colors.neutral[400],
+            transition: 'color 150ms ease-out',
+            '@media (hover: hover) and (pointer: fine)': {
+              '.MuiCardActionArea-root:hover &': { color: accent },
+            },
+          }}
+        />
+      )}
     </CardContent>
   )
 
@@ -196,13 +160,17 @@ export function ModuleCatalogCard({
           aria-pressed={isFavorite}
           sx={{
             position: 'absolute',
-            top: 8,
-            right: 8,
+            top: 16,
+            right: 16,
+            width: 36,
+            height: 36,
             zIndex: 2,
-            color: isFavorite ? accent : alpha(theme.palette.text.primary, 0.35),
-            '&:hover': {
-              color: accent,
-              backgroundColor: alpha(accent, 0.12),
+            color: isFavorite ? theme.palette.warning.main : alpha(theme.palette.text.primary, 0.35),
+            '@media (hover: hover) and (pointer: fine)': {
+              '&:hover': {
+                color: theme.palette.warning.main,
+                backgroundColor: alpha(theme.palette.warning.main, 0.12),
+              },
             },
           }}
         >

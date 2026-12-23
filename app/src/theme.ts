@@ -43,8 +43,8 @@ export const theme = createTheme({
     },
     divider: alpha(colors.neutral[100], 0.08),
     text: {
-      primary: alpha(colors.neutral[100], 0.92),
-      secondary: alpha(colors.neutral[300], 0.78),
+      primary: colors.neutral[100],
+      secondary: colors.neutral[300],
       disabled: alpha(colors.neutral[400], 0.5),
     },
     action: {
@@ -54,10 +54,14 @@ export const theme = createTheme({
     },
   },
   shape: {
-    borderRadius: 8,
+    borderRadius: 12,
   },
   typography: {
-    fontFamily: 'Inter, system-ui, sans-serif',
+    fontFamily: '-apple-system, BlinkMacSystemFont, Inter, "Segoe UI", system-ui, sans-serif',
+    h6: { fontSize: '1.125rem', fontWeight: 600 },
+    caption: { color: colors.neutral[400], lineHeight: 1.5 },
+    subtitle1: { fontWeight: 500 },
+    button: { fontWeight: 500, letterSpacing: 0 },
   },
   components: {
     MuiCssBaseline: {
@@ -74,6 +78,10 @@ export const theme = createTheme({
             filter: 'invert(0.92)',
             opacity: 0.92,
           },
+        'a:focus-visible, button:focus-visible, .MuiButtonBase-root.Mui-focusVisible': {
+          outline: `2px solid ${colors.brand[400]}`,
+          outlineOffset: -2,
+        },
         ...appScrollbarGlobalStyles(theme),
       }),
     },
@@ -83,6 +91,7 @@ export const theme = createTheme({
       },
       styleOverrides: {
         root: {
+          borderRadius: 20,
           backgroundImage: 'none',
           border: `1px solid ${alpha(colors.neutral[100], 0.08)}`,
         },
@@ -95,25 +104,102 @@ export const theme = createTheme({
         },
       },
     },
-    MuiButton: {
+    MuiSwitch: {
       styleOverrides: {
         root: {
-          textTransform: 'none',
-          fontWeight: 600,
-          '&.MuiButton-containedPrimary': {
-            boxShadow: 'none',
-            '&:hover': {
-              boxShadow: 'none',
-              backgroundColor: colors.brand[400],
+          width: 44,
+          height: 26,
+          padding: 0,
+          margin: '4px 8px',
+          overflow: 'visible',
+          '& .MuiSwitch-switchBase': {
+            padding: 3,
+            color: '#fff',
+            transition: 'transform 180ms ease-out',
+            '&.Mui-checked': {
+              transform: 'translateX(18px)',
+              color: '#fff',
+              '& + .MuiSwitch-track': { backgroundColor: colors.success[500], opacity: 1 },
             },
+            '&.Mui-disabled': { opacity: 0.5 },
+            '&.Mui-disabled + .MuiSwitch-track': { opacity: 0.4 },
+            '&.Mui-focusVisible': { outlineOffset: 1 },
+          },
+          '& .MuiSwitch-thumb': { width: 20, height: 20 },
+          '& .MuiSwitch-track': {
+            borderRadius: 16,
+            backgroundColor: colors.neutral[700],
+            opacity: 1,
+            transition: 'background-color 180ms ease-out',
+          },
+          '&.MuiSwitch-sizeSmall': {
+            width: 36,
+            height: 22,
+            '& .MuiSwitch-thumb': { width: 16, height: 16 },
+            '& .MuiSwitch-switchBase.Mui-checked': { transform: 'translateX(14px)' },
           },
         },
+      },
+    },
+    MuiTooltip: {
+      defaultProps: { enterDelay: 380, enterNextDelay: 0, leaveDelay: 50 },
+    },
+    MuiIconButton: {
+      styleOverrides: {
+        root: {
+          '@media (pointer: coarse)': { minWidth: 44, minHeight: 44 },
+          '@media (prefers-reduced-motion: no-preference)': {
+            transition:
+              'transform 120ms cubic-bezier(0.23,1,0.32,1), background-color 150ms ease',
+            '&:active:not(.Mui-disabled)': { transform: 'scale(0.96)' },
+          },
+        },
+      },
+    },
+    MuiButton: {
+      defaultProps: { disableElevation: true },
+      styleOverrides: {
+        root: ({ theme }) => ({
+          textTransform: 'none',
+          borderRadius: 11,
+          fontWeight: 600,
+          '&.MuiButton-sizeMedium': { minHeight: 40 },
+          '&.MuiButton-sizeSmall': { minHeight: 32, paddingInline: 12 },
+          transition:
+            'transform 120ms cubic-bezier(0.23,1,0.32,1), background-color 150ms ease, color 150ms ease, border-color 150ms ease',
+          '@media (prefers-reduced-motion: no-preference)': {
+            '&:active:not(.Mui-disabled)': { transform: 'scale(0.97)' },
+          },
+          '@media (pointer: coarse)': {
+            '&.MuiButton-sizeSmall, &.MuiButton-sizeMedium': { minHeight: 44 },
+          },
+          '&.MuiButton-outlined.MuiButton-colorPrimary': {
+            color: colors.neutral[300],
+            borderColor: alpha(colors.neutral[100], 0.18),
+            '@media (hover: hover) and (pointer: fine)': {
+              '&:hover': {
+                color: colors.neutral[100],
+                backgroundColor: alpha(colors.neutral[100], 0.06),
+              },
+            },
+            '&.Mui-disabled': { color: alpha(colors.neutral[100], 0.38) },
+          },
+          '&.MuiButton-contained.MuiButton-colorPrimary': {
+            boxShadow: 'none',
+            '@media (hover: hover) and (pointer: fine)': {
+              '&:hover:not(.Mui-disabled)': {
+                boxShadow: 'none',
+                backgroundColor: theme.palette.primary.light,
+              },
+            },
+          },
+        }),
       },
     },
     MuiListItemButton: {
       styleOverrides: {
         root: {
-          borderRadius: 8,
+          borderRadius: 16,
           '&.Mui-selected': {
             backgroundColor: alpha(colors.brand[500], 0.12),
             color: colors.brand[400],
@@ -141,9 +227,6 @@ export const theme = createTheme({
           '&:hover .MuiOutlinedInput-notchedOutline': {
             borderColor: alpha(colors.neutral[100], 0.16),
           },
-          '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
-            borderColor: colors.brand[500],
-          },
         },
         notchedOutline: {
           borderColor: alpha(colors.neutral[100], 0.1),
@@ -153,6 +236,7 @@ export const theme = createTheme({
     MuiDialog: {
       styleOverrides: {
         paper: {
+          '&:not(.MuiDialog-paperFullScreen)': { borderRadius: 24 },
           backgroundColor: colors.neutral[850],
           border: `1px solid ${alpha(colors.neutral[100], 0.08)}`,
         },
@@ -184,10 +268,11 @@ export const theme = createTheme({
     MuiTableCell: {
       styleOverrides: {
         root: {
+          fontVariantNumeric: 'tabular-nums',
           borderColor: alpha(colors.neutral[100], 0.06),
         },
         head: {
-          color: alpha(colors.neutral[300], 0.7),
+          color: colors.neutral[300],
           fontWeight: 600,
         },
       },

@@ -1,3 +1,4 @@
+import { vi } from 'vitest';
 import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';
 import cookieParser from 'cookie-parser';
@@ -7,11 +8,15 @@ import { App } from 'supertest/types';
 import { AppModule } from './../src/app.module.js';
 import { DatabaseService } from './../src/database/database.service.js';
 import { FirstReactionService } from './../src/first-reaction/first-reaction.service.js';
+import { commandMatchesKeyword } from './../src/first-reaction/first-reaction-settings.js';
 import { GrowingJackpotService } from './../src/growing-jackpot/growing-jackpot.service.js';
 
 describe('Kick chat webhook (e2e)', () => {
   let app: INestApplication<App>;
-  let previousChatMock: string | undefined;
+  const recordChat = vi.fn(async (input: { messageId: string }) =>
+    input.messageId !== 'dup-001',
+  );
+  const emptyPool = () => ({ query: async () => ({ rows: [] }) });
   const liveSession = {
     id: 1,
     accountId: 10,
@@ -28,22 +33,24 @@ describe('Kick chat webhook (e2e)', () => {
   };
 
   beforeEach(async () => {
-    previousChatMock = process.env.KICK_CHAT_MOCK;
-    process.env.KICK_CHAT_MOCK = 'true';
+    vi.stubEnv('KICK_OAUTH_MOCK', 'true');
+    vi.stubEnv('KICK_CHAT_MOCK', 'true');
+    recordChat.mockClear();
 
     const moduleFixture: TestingModule = await Test.createTestingModule({
       imports: [AppModule],
     })
       .overrideProvider(DatabaseService)
       .useValue({
+        getPool: emptyPool,
         onModuleInit: async () => undefined,
         onModuleDestroy: async () => undefined,
-        recordKickChatEvent: async (input: { messageId: string }) =>
-          input.messageId !== 'dup-001',
+        recordKickChatEvent: recordChat,
         getAccountIdByKickChannelId: async (channelId: string) =>
           channelId === 'channel-mock' ? 10 : null,
         getKickChannelIdByAccountId: async (accountId: number) =>
           accountId === 10 ? 'channel-mock' : null,
+        getLiveChatRollByAccountId: async () => liveSession,
         getChatRollForIntake: async (accountId: number, keyword: string) =>
           accountId === 10 &&
           keyword.trim().toLowerCase() === liveSession.keyword.trim().toLowerCase()
@@ -54,10 +61,6 @@ describe('Kick chat webhook (e2e)', () => {
           participantId: 42,
         }),
         accountHasSubscriptionAccess: async () => true,
-        getPool: () =>
-          ({
-            query: async () => ({ rows: [] }),
-          }) as never,
       })
       .overrideProvider(FirstReactionService)
       .useValue({
@@ -84,11 +87,7 @@ describe('Kick chat webhook (e2e)', () => {
   });
 
   afterEach(async () => {
-    if (previousChatMock === undefined) {
-      delete process.env.KICK_CHAT_MOCK;
-    } else {
-      process.env.KICK_CHAT_MOCK = previousChatMock;
-    }
+    vi.unstubAllEnvs();
     await app.close();
   });
 
@@ -108,6 +107,13 @@ describe('Kick chat webhook (e2e)', () => {
       .expect(200);
 
     expect(response.body.ok).toBe(true);
+    expect(recordChat).toHaveBeenCalledWith({
+      messageId: 'mock-join-001',
+      broadcasterId: 'channel-mock',
+      senderId: 'viewer-1',
+      senderName: 'luckyviewer',
+      content: '!join',
+    });
     expect(response.body.result.winnerResponse).toEqual({
       action: 'ignored',
       reason: 'response_disabled',
@@ -127,11 +133,13 @@ describe('Kick chat webhook (e2e)', () => {
     })
       .overrideProvider(DatabaseService)
       .useValue({
+        getPool: emptyPool,
         onModuleInit: async () => undefined,
         onModuleDestroy: async () => undefined,
         recordKickChatEvent: async () => true,
         getAccountIdByKickChannelId: async () => 10,
         getKickChannelIdByAccountId: async () => 'channel-mock',
+        getLiveChatRollByAccountId: async () => liveSession,
         getChatRollForIntake: async (accountId: number, keyword: string) =>
           accountId === 10 &&
           keyword.trim().toLowerCase() === liveSession.keyword.trim().toLowerCase()
@@ -142,10 +150,6 @@ describe('Kick chat webhook (e2e)', () => {
           participantId: 7,
         }),
         accountHasSubscriptionAccess: async () => true,
-        getPool: () =>
-          ({
-            query: async () => ({ rows: [] }),
-          }) as never,
       })
       .overrideProvider(FirstReactionService)
       .useValue({
@@ -153,6 +157,7 @@ describe('Kick chat webhook (e2e)', () => {
       })
       .overrideProvider(GrowingJackpotService)
       .useValue({
+        matchesKeyword: commandMatchesKeyword,
         getIntakeContext: async () => ({
           growingJackpotId: 2,
           roundId: 99,
@@ -211,6 +216,7 @@ describe('Kick chat webhook (e2e)', () => {
     })
       .overrideProvider(DatabaseService)
       .useValue({
+        getPool: emptyPool,
         onModuleInit: async () => undefined,
         onModuleDestroy: async () => undefined,
         recordKickChatEvent: async () => true,
@@ -274,6 +280,7 @@ describe('Kick chat webhook (e2e)', () => {
     })
       .overrideProvider(DatabaseService)
       .useValue({
+        getPool: emptyPool,
         onModuleInit: async () => undefined,
         onModuleDestroy: async () => undefined,
         getAccountIdByKickChannelId: async (channelId: string) =>

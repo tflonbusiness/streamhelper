@@ -1,4 +1,4 @@
-import Box from '@mui/material/Box'
+import Box, { type BoxProps } from '@mui/material/Box'
 import { alpha, styled } from '@mui/material/styles'
 import { entitlementAlertSx } from '@/components/entitlementAlertStyles'
 import { StatusAlert } from '@/components/StatusAlert'
@@ -17,7 +17,7 @@ const InfoBand = styled(Box)(({ theme }) => ({
     padding: 0,
   },
   '& .MuiAlert-message': {
-    py: 0,
+    paddingBlock: 0,
     fontSize: '0.8125rem',
     lineHeight: 1.5,
     color: theme.palette.text.secondary,
@@ -26,13 +26,15 @@ const InfoBand = styled(Box)(({ theme }) => ({
 
 type SessionCardInlineNoticeProps = {
   children: React.ReactNode
+  sx?: BoxProps['sx']
 }
 
 export function SessionCardInlineNotice({
   children,
+  sx,
 }: SessionCardInlineNoticeProps) {
   return (
-    <InfoBand>
+    <InfoBand sx={sx}>
       <StatusAlert tone="info" sx={entitlementAlertSx}>
         {children}
       </StatusAlert>

@@ -26,5 +26,5 @@ export function ModulePageSectionChrome({
   children,
   sx,
 }: ModulePageSectionChromeProps) {
-  return <Box sx={{ ...modulePageSectionChromeSx, ...sx }}>{children}</Box>
+  return <Box sx={[modulePageSectionChromeSx, ...(Array.isArray(sx) ? sx : [sx ?? {}])]}>{children}</Box>
 }

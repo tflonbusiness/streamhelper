@@ -29,9 +29,7 @@ export function DashboardSection({
     <Stack
       direction={{ xs: 'column', sm: 'row' }}
       spacing={1.5}
-      alignItems={{ sm: 'center' }}
-      justifyContent="space-between"
-      sx={headerInPanel ? { mb: 2 } : undefined}
+      sx={{ alignItems: { sm: 'center' }, justifyContent: 'space-between', mb: headerInPanel ? 2 : 0 }}
     >
       <Box sx={{ minWidth: 0 }}>
         {title ? (
@@ -46,7 +44,7 @@ export function DashboardSection({
         {description ? (
           <Typography
             variant="body2"
-            color="text.secondary"
+            color="textSecondary"
             sx={{ mt: title ? 0.5 : 0, lineHeight: 1.5, maxWidth: 520 }}
           >
             {description}
@@ -63,12 +61,12 @@ export function DashboardSection({
   return (
     <Box
       component="section"
-      sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}
+      sx={{ display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 }}
     >
       {headerOutside}
 
       {variant === 'panel' ? (
-        <Box sx={{ ...cardSx, p: { xs: 2, sm: 2.5 } }}>
+        <Box sx={{ ...cardSx, p: { xs: 2, sm: 2.5 }, flex: 1 }}>
           {headerInside}
           {children}
         </Box>

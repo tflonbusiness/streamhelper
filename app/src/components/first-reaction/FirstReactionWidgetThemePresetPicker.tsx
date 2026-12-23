@@ -53,7 +53,7 @@ export function FirstReactionWidgetThemePresetPicker({
             <PresetChip
               key={preset.id}
               label={
-                <Stack direction="row" alignItems="center" gap={0.5} sx={{ minWidth: 0 }}>
+                <Stack direction="row" sx={{ minWidth: 0, alignItems: 'center', gap: 0.5 }}>
                   <Box
                     component="span"
                     sx={{
@@ -65,7 +65,7 @@ export function FirstReactionWidgetThemePresetPicker({
                   >
                     {getFirstReactionWidgetPresetDisplayName(preset)}
                   </Box>
-                  <Stack direction="row" gap={0.35} sx={{ flexShrink: 0, ml: 0.25 }}>
+                  <Stack direction="row" sx={{ gap: 0.5, flexShrink: 0, ml: 0.5 }}>
                     {dots.map((color) => (
                       <Box
                         key={`${preset.id}-${color}`}

@@ -23,7 +23,7 @@ export function DashboardTariffCard({ user }: DashboardTariffCardProps) {
         {planName}
       </Typography>
       {endsAtLabel ? (
-        <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.25, lineHeight: 1.45 }}>
+        <Typography variant="caption" color="textSecondary" sx={{ display: 'block', mt: 0.25, lineHeight: 1.45 }}>
           {t('subscription.planValidUntil', { date: endsAtLabel })}
         </Typography>
       ) : null}

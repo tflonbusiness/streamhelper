@@ -6,6 +6,7 @@ import {
   Select,
   Stack,
   TextField,
+  Typography,
 } from '@mui/material'
 import AddIcon from '@mui/icons-material/Add'
 import { styled } from '@mui/material/styles'
@@ -13,6 +14,8 @@ import { useTranslation } from 'react-i18next'
 import { inputFieldSx } from '@/theme/colors'
 
 type MediaInteractiveStaffAddFormProps = {
+  onOpenSettings: () => void
+  provider: 'youtube' | 'yandex'
   url: string
   target: 'queue' | 'backup'
   disabled?: boolean
@@ -21,42 +24,26 @@ type MediaInteractiveStaffAddFormProps = {
   onSubmit: () => void
 }
 
-const StyledFormRoot = styled(Stack)(({ theme }) => ({
-  gap: theme.spacing(1.25),
-}))
-
-const StyledFormRow = styled(Stack)(({ theme }) => ({
-  flexDirection: 'row',
-  flexWrap: 'wrap',
-  alignItems: 'flex-start',
-  gap: theme.spacing(1.5),
-  [theme.breakpoints.up('sm')]: {
-    flexWrap: 'nowrap',
-  },
-}))
-
-const StyledUrlField = styled(TextField)({
-  flex: '1 1 220px',
-  minWidth: 0,
+const StyledFormRoot = styled(Stack)({
+  container: 'add-track / inline-size',
 })
 
-const StyledTargetControl = styled(FormControl)(({ theme }) => ({
-  flex: '0 0 auto',
-  minWidth: 148,
-  [theme.breakpoints.up('sm')]: {
-    width: 160,
+const StyledFormRow = styled(Stack)(({ theme }) => ({
+  display: 'grid',
+  gridTemplateColumns: 'minmax(0, 1fr) 160px auto',
+  gap: theme.spacing(1.5),
+  '@container add-track (max-width: 520px)': {
+    gridTemplateColumns: 'minmax(0, 1fr) auto',
+    '& > :first-child': { gridColumn: '1 / -1' },
   },
-}))
-
-const StyledSubmitButton = styled(Button)(({ theme }) => ({
-  flexShrink: 0,
-  height: 40,
-  [theme.breakpoints.up('sm')]: {
-    alignSelf: 'center',
+  '@container add-track (max-width: 288px)': {
+    gridTemplateColumns: 'minmax(0, 1fr)',
   },
 }))
 
 export function MediaInteractiveStaffAddForm({
+  onOpenSettings,
+  provider,
   url,
   target,
   disabled,
@@ -69,9 +56,10 @@ export function MediaInteractiveStaffAddForm({
   return (
     <StyledFormRoot>
       <StyledFormRow>
-        <StyledUrlField
+        <TextField
           size="small"
-          label={t('mediaInteractive.youtubeUrl')}
+          label={t('mediaInteractive.trackInput')}
+          placeholder={t('mediaInteractive.trackExample')}
           value={url}
           onChange={(e) => onUrlChange(e.target.value)}
           disabled={disabled}
@@ -83,7 +71,7 @@ export function MediaInteractiveStaffAddForm({
             }
           }}
         />
-        <StyledTargetControl size="small" disabled={disabled}>
+        <FormControl size="small" disabled={disabled}>
           <InputLabel id="media-interactive-staff-target-label">
             {t('mediaInteractive.staffTarget')}
           </InputLabel>
@@ -98,8 +86,8 @@ export function MediaInteractiveStaffAddForm({
             <MenuItem value="queue">{t('mediaInteractive.toQueue')}</MenuItem>
             <MenuItem value="backup">{t('mediaInteractive.toBackup')}</MenuItem>
           </Select>
-        </StyledTargetControl>
-        <StyledSubmitButton
+        </FormControl>
+        <Button
           type="button"
           variant="contained"
           disabled={disabled || !url.trim()}
@@ -107,8 +95,16 @@ export function MediaInteractiveStaffAddForm({
           onClick={onSubmit}
         >
           {t('mediaInteractive.addTrack')}
-        </StyledSubmitButton>
+        </Button>
       </StyledFormRow>
+      <Stack direction="row" sx={{ alignItems: 'center', flexWrap: 'wrap', gap: 1, mt: 1 }}>
+        <Typography variant="caption" color="textSecondary">
+          {t(provider === 'yandex' ? 'mediaInteractive.yandexHint' : 'mediaInteractive.youtubeHint')}
+        </Typography>
+        <Button size="small" sx={{ fontSize: 12, py: 0, minHeight: 28 }} onClick={onOpenSettings}>
+          {t('mediaInteractive.changeService')}
+        </Button>
+      </Stack>
     </StyledFormRoot>
   )
 }

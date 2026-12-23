@@ -1,3 +1,4 @@
+import useMediaQuery from '@mui/material/useMediaQuery'
 import Collapse from '@mui/material/Collapse'
 import { type ReactNode, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -22,6 +23,8 @@ export function ChatRollSettingsCollapsibleGroup({
   children,
 }: ChatRollSettingsCollapsibleGroupProps) {
   const { t } = useTranslation()
+  const reduce = useMediaQuery('(prefers-reduced-motion: reduce)')
+  const [keyboard, setKeyboard] = useState(false)
   const [expanded, setExpanded] = useState(defaultExpanded)
 
   return (
@@ -35,15 +38,18 @@ export function ChatRollSettingsCollapsibleGroup({
             ? t('common.collapseDetailsAria', { title })
             : t('common.expandDetailsAria', { title })
         }
-        onClick={() => setExpanded((value) => !value)}
+        onClick={(event) => {
+          setKeyboard(event.detail === 0)
+          setExpanded((value) => !value)
+        }}
       >
-        <SettingsGroupTitleMain component="span" variant="inherit">
+        <SettingsGroupTitleMain variant="inherit">
           {titleIcon}
           {title}
         </SettingsGroupTitleMain>
         <SettingsGroupExpandIcon expanded={expanded} aria-hidden />
       </SettingsGroupTitleButton>
-      <Collapse in={expanded} timeout="auto">
+      <Collapse in={expanded} timeout={reduce || keyboard ? 0 : { enter: 180, exit: 140 }}>
         {children}
       </Collapse>
     </SettingsGroupPanel>

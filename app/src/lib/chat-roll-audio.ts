@@ -159,9 +159,9 @@ class ChatRollAudio {
     const stopAt = start + attack + decay + 0.05
 
     for (const [detune, type, mix] of [
-      [0, 'square' as OscillatorType, 0.55],
-      [-7, 'triangle' as OscillatorType, 0.45],
-    ]) {
+      [0, 'square', 0.55],
+      [-7, 'triangle', 0.45],
+    ] as const) {
       const osc = ctx.createOscillator()
       osc.type = type
       osc.frequency.setValueAtTime(freq, start)

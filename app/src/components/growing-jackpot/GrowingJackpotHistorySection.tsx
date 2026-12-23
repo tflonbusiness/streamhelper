@@ -1,16 +1,3 @@
-import AddIcon from '@mui/icons-material/Add'
-import SensorsIcon from '@mui/icons-material/Sensors'
-import {
-  Button,
-  Card,
-  CardContent,
-  FormControl,
-  InputLabel,
-  MenuItem,
-  Select,
-  Stack,
-} from '@mui/material'
-import { styled } from '@mui/material/styles'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type {
@@ -26,7 +13,8 @@ import {
   GROWING_JACKPOT_HISTORY_PAGE_SIZE,
 } from '@/components/growing-jackpot/growing-jackpot-page/growing-jackpot-page-utils'
 import { EntitlementNoticesSection } from '@/components/EntitlementNoticesSection'
-import { SectionHeader } from '@/components/SectionHeader'
+import { SessionHistoryFilter } from '@/components/session/SessionHistoryFilter'
+import { SessionHistoryPanel } from '@/components/session/SessionHistoryPanel'
 import {
   canMutateWithEntitlements,
   hasEntitlementEnvelope,
@@ -44,29 +32,6 @@ type GrowingJackpotHistorySectionProps = {
 }
 
 const LIVE_PEEK_LIMIT = 50
-
-const StyledCard = styled(Card)(({ theme }) => ({
-  backgroundColor: theme.palette.background.paper,
-  border: '1px solid',
-  borderColor: theme.palette.divider,
-  borderRadius: theme.spacing(1),
-  boxShadow: 'none',
-}))
-
-const StyledCardContent = styled(CardContent)(({ theme }) => ({
-  padding: theme.spacing(3),
-  '&:last-child': {
-    paddingBottom: theme.spacing(3),
-  },
-}))
-
-const StyledContentStack = styled(Stack)(({ theme }) => ({
-  gap: theme.spacing(3),
-}))
-
-const StyledFilterFormControl = styled(FormControl)({
-  minWidth: 140,
-})
 
 function findLiveRecord(
   records: GrowingJackpotRecord[],
@@ -148,93 +113,61 @@ export function GrowingJackpotHistorySection({
 
   return (
     <>
-      <StyledCard elevation={0}>
-        <StyledCardContent>
-          <StyledContentStack>
-            <Stack spacing={0} sx={{ width: '100%' }}>
-              <SectionHeader
-                title={t('common.sessionsTitle')}
-                description={t('common.sessionsSectionDescription')}
-                icon={SensorsIcon}
-                iconVariant="success"
-                action={
-                  <Button
-                    type="button"
-                    variant="contained"
-                    startIcon={<AddIcon fontSize="small" aria-hidden />}
-                    onClick={() => setCreateDialogOpen(true)}
-                    disabled={createSessionDisabled}
-                  >
-                    {t('common.newSession')}
-                  </Button>
-                }
-              />
-              <EntitlementNoticesSection envelope={listEnvelope} />
-            </Stack>
-            {showLiveHero ? (
-              <GrowingJackpotHistoryLiveHero
-                record={liveRecord}
-                loading={heroLoading && !liveRecord}
-              />
-            ) : null}
-            <GrowingJackpotHistoryList
-              records={listRecords}
-              loading={listLoading}
-              emptyMessage={listEmptyMessage}
-              showArchiveAction={archivedFilter !== 'true'}
-              showGoLiveAction={archivedFilter !== 'true'}
-              showSectionTitle={showLiveHero}
-              goLivePendingId={
-                goLiveMutation.isPending
-                  ? goLiveMutation.variables
-                  : undefined
-              }
-              goLiveDisabled={!canMutateWithEntitlements(listEnvelope)}
-              onArchive={setArchiveRecord}
-              onGoLive={(record) => {
-                goLiveMutation.mutate(record.id, {
-                  onSuccess: () =>
-                    showSuccess(formatGrowingJackpotLiveSessionHint(t)),
-                  onError: (error) =>
-                    showError(
-                      error instanceof Error
-                        ? error.message
-                        : t('growingJackpot.couldNotGoLive'),
-                    ),
-                })
-              }}
-              toolbar={
-                <StyledFilterFormControl size="small">
-                  <InputLabel id="growing-jackpot-archived-filter">
-                    {t('common.show')}
-                  </InputLabel>
-                  <Select
-                    labelId="growing-jackpot-archived-filter"
-                    label={t('common.show')}
-                    value={archivedFilter}
-                    onChange={(e) => {
-                      setArchivedFilter(
-                        e.target.value as GrowingJackpotArchivedFilter,
-                      )
-                      setRecordsPage(1)
-                    }}
-                  >
-                    <MenuItem value="false">{t('common.active')}</MenuItem>
-                    <MenuItem value="true">{t('table.archived')}</MenuItem>
-                    <MenuItem value="all">{t('common.all')}</MenuItem>
-                  </Select>
-                </StyledFilterFormControl>
-              }
-              pagination={{
-                count: recordsResult?.total ?? 0,
-                page: recordsPage,
-                onPageChange: setRecordsPage,
-                rowsPerPage: GROWING_JACKPOT_HISTORY_PAGE_SIZE,
+      <SessionHistoryPanel
+        hasLiveSession={showLiveHero && Boolean(liveRecord)}
+        createDisabled={createSessionDisabled}
+        onCreate={() => setCreateDialogOpen(true)}
+      >
+        <EntitlementNoticesSection placement="standalone" envelope={listEnvelope} />
+        {showLiveHero ? (
+          <GrowingJackpotHistoryLiveHero
+            record={liveRecord}
+            loading={heroLoading && !liveRecord}
+          />
+        ) : null}
+        <GrowingJackpotHistoryList
+          records={listRecords}
+          loading={listLoading}
+          emptyMessage={listEmptyMessage}
+          showArchiveAction={archivedFilter !== 'true'}
+          showGoLiveAction={archivedFilter !== 'true'}
+          showSectionTitle={showLiveHero}
+          goLivePendingId={
+            goLiveMutation.isPending
+              ? goLiveMutation.variables
+              : undefined
+          }
+          goLiveDisabled={!canMutateWithEntitlements(listEnvelope)}
+          onArchive={setArchiveRecord}
+          onGoLive={(record) => {
+            goLiveMutation.mutate(record.id, {
+              onSuccess: () =>
+                showSuccess(formatGrowingJackpotLiveSessionHint(t)),
+              onError: (error) =>
+                showError(
+                  error instanceof Error
+                    ? error.message
+                    : t('growingJackpot.couldNotGoLive'),
+                ),
+            })
+          }}
+          toolbar={
+            <SessionHistoryFilter
+              value={archivedFilter}
+              onChange={(filter) => {
+                setArchivedFilter(filter)
+                setRecordsPage(1)
               }}
             />
-          </StyledContentStack>
-        </StyledCardContent>
-      </StyledCard>
+          }
+          pagination={{
+            count: recordsResult?.total ?? 0,
+            page: recordsPage,
+            onPageChange: setRecordsPage,
+            rowsPerPage: GROWING_JACKPOT_HISTORY_PAGE_SIZE,
+          }}
+        />
+      </SessionHistoryPanel>
       <GrowingJackpotCreateDialog
         accountId={accountId}
         open={createDialogOpen}

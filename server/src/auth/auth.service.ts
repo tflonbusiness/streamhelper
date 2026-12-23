@@ -1343,6 +1343,39 @@ export class AuthService {
     );
   }
 
+  async listLiveSessions(accountId: number, callerUserId: number) {
+    await this.requireAccountMember(accountId, callerUserId);
+    return this.database.listLiveSessions(accountId);
+  }
+
+  async getKickChat(
+    accountId: number,
+    callerUserId: number,
+    rollId?: number,
+    sender?: string,
+  ) {
+    await this.requireAccountMember(accountId, callerUserId);
+    if (
+      rollId !== undefined &&
+      (!rollId || !(await this.database.getChatRollById(accountId, rollId)))
+    ) {
+      throw new NotFoundException('Chat roll not found');
+    }
+    const channel = await this.database.getPrimaryKickChannel(accountId);
+    if (!channel) throw new NotFoundException('Kick channel not connected');
+    return {
+      slug: channel.channelSlug,
+      isMock: channel.channelId === 'channel-mock',
+      messages: rollId
+        ? await this.database.listRecentKickMessages(
+            channel.channelId,
+            rollId,
+            sender,
+          )
+        : await this.database.listRecentKickMessages(channel.channelId),
+    };
+  }
+
   async getKickChannel(
     accountId: number,
     callerUserId: number,
@@ -1846,6 +1879,8 @@ export class AuthService {
 
   private formatChatRollRecord(row: DbChatRoll) {
     return {
+      settingsVersion: row.settingsVersion,
+      presentation: row.presentation,
       id: row.id,
       accountId: row.accountId,
       title: row.title,
@@ -2074,6 +2109,9 @@ export class AuthService {
     callerUserId: number,
     chatRollId: number,
     body: {
+      presentation?: unknown;
+      settings_version?: number;
+      reset_settings?: boolean;
       title?: string;
       keyword?: string;
       widget_keyword_prefix?: string;
@@ -2091,6 +2129,58 @@ export class AuthService {
     await this.requireAccountMember(accountId, callerUserId);
 
     const input: PatchChatRollInput = {};
+    if (body.reset_settings === true) input.reset = true;
+    if (body.presentation !== undefined) {
+      const options = body.presentation;
+      if (!options || typeof options !== 'object' || Array.isArray(options)) {
+        throw new BadRequestException('Invalid presentation');
+      }
+      for (const [key, value] of Object.entries(options)) {
+        if (
+          ['sound', 'animate', 'compact', 'chatVisible'].includes(key) &&
+          typeof value === 'boolean'
+        )
+          continue;
+        if (
+          key === 'filter' &&
+          [
+            'all',
+            'eligible',
+            'inactive',
+            'viewer',
+            'vip',
+            'og',
+            'moderator',
+            'paid_subscriber',
+          ].includes(value)
+        )
+          continue;
+        if (
+          key === 'columns' &&
+          Array.isArray(value) &&
+          value.length === 2 &&
+          value.every((v) => Number.isInteger(v) && v >= 26) &&
+          value[0] + value[1] <= 74
+        )
+          continue;
+        if (
+          key === 'winnerCount' &&
+          Number.isInteger(value) &&
+          value >= 1 &&
+          value <= 100
+        )
+          continue;
+        if (
+          key === 'split' &&
+          Number.isInteger(value) &&
+          value >= 26 &&
+          value <= 74
+        )
+          continue;
+        throw new BadRequestException('Invalid presentation option');
+      }
+      input.presentation = options;
+    }
     if (body.title !== undefined) {
       input.title = body.title;
     }
@@ -2128,7 +2218,8 @@ export class AuthService {
       input.showWinnerResponseInReveal = body.show_winner_response_in_reveal;
     }
     if (body.role_settings !== undefined) {
-      input.roleSettings = body.role_settings as PatchChatRollInput['roleSettings'];
+      input.roleSettings =
+        body.role_settings as PatchChatRollInput['roleSettings'];
     }
 
     if (Object.keys(input).length === 0) {
@@ -2136,13 +2227,26 @@ export class AuthService {
     }
 
     try {
+      if (body.settings_version !== undefined) {
+        if (
+          !Number.isSafeInteger(body.settings_version) ||
+          body.settings_version < 0
+        ) {
+          throw new BadRequestException('Invalid settings version');
+        }
+        input.settingsVersion = body.settings_version;
+      }
       const row = await this.database.patchChatRoll(
         accountId,
         chatRollId,
         input,
+        callerUserId,
       );
       return this.formatChatRollRecord(row);
     } catch (error) {
+      if (error instanceof Error && error.message === 'SETTINGS_CONFLICT') {
+        throw new ConflictException('SETTINGS_CONFLICT');
+      }
       this.mapChatRollMutationError(error);
     }
   }
@@ -2250,16 +2354,21 @@ export class AuthService {
     accountId: number,
     callerUserId: number,
     chatRollId: number,
+    count: number = 1,
   ) {
     await this.requireAccountMember(accountId, callerUserId);
-
+    if (!Number.isInteger(count) || count < 1 || count > 100) {
+      throw new BadRequestException('Invalid winner count');
+    }
     try {
-      const row = await this.database.rollChatRoll(
+      const rows = await this.database.rollChatRoll(
         accountId,
         chatRollId,
         callerUserId,
+        count,
       );
-      return this.formatChatRollWin(row);
+      const wins = rows.map((row) => this.formatChatRollWin(row));
+      return count === 1 ? wins[0] : { wins };
     } catch (error) {
       this.mapChatRollMutationError(error);
     }

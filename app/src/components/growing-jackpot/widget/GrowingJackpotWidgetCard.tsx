@@ -115,7 +115,7 @@ export function GrowingJackpotWidgetCard({
   if (view.status === 'unavailable') {
     return (
       <Box sx={{ width, height, p: 2 }}>
-        <Typography color="text.secondary">
+        <Typography color="textSecondary">
           {widgetUiCopy.subscriptionExpired}
         </Typography>
       </Box>

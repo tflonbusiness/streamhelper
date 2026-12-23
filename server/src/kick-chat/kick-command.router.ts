@@ -48,6 +48,7 @@ export class KickCommandRouter {
           messageId: event.message_id,
           broadcasterId,
           senderId: String(event.sender.user_id),
+          senderName: event.sender.username.trim(),
           content: event.content,
         });
         if (!isNew) {

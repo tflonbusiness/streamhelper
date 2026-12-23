@@ -2,11 +2,7 @@ import { CHAT_ROLL_WIDGET_KEYWORD_PREFIX_MAX_LENGTH } from './chat-roll-widget.c
 import { initialSessionStatusOnCreate } from '../session-lifecycle/initial-session-status-on-create.js';
 
 export type ChatRollRoleId =
-  | 'moderator'
-  | 'vip'
-  | 'og'
-  | 'viewer'
-  | 'paid_subscriber';
+  'moderator' | 'vip' | 'og' | 'viewer' | 'paid_subscriber';
 
 export type WeightCombineMode = 'highest' | 'sum';
 
@@ -125,7 +121,11 @@ export function computeParticipantCoefficient(
 
 export function pickWeightedParticipant<
   T extends { id: number; roleIds: string[] },
->(participants: T[], roles: ChatRollRoleSettings, combineMode: WeightCombineMode): T | null {
+>(
+  participants: T[],
+  roles: ChatRollRoleSettings,
+  combineMode: WeightCombineMode,
+): T | null {
   const weighted = participants
     .map((participant) => ({
       participant,
@@ -152,6 +152,30 @@ export function pickWeightedParticipant<
   }
 
   return weighted[weighted.length - 1].participant;
+}
+
+/** Draw without replacement using the same weighted picker for every place. */
+export function pickChatRollWinners<
+  T extends { id: number; roleIds: string[] },
+>(
+  entrants: T[],
+  roles: ChatRollRoleSettings,
+  combineMode: WeightCombineMode,
+  count: number,
+): T[] {
+  if (!Number.isInteger(count) || count < 1 || count > 100) {
+    throw new Error('INVALID_WINNER_COUNT');
+  }
+  if (entrants.length < count) throw new Error('NO_ELIGIBLE_PARTICIPANTS');
+  const pool = [...entrants];
+  const winners: T[] = [];
+  for (let i = 0; i < count; i++) {
+    const winner = pickWeightedParticipant(pool, roles, combineMode);
+    if (!winner) throw new Error('NO_ELIGIBLE_PARTICIPANTS');
+    winners.push(winner);
+    pool.splice(pool.indexOf(winner), 1);
+  }
+  return winners;
 }
 
 export function normalizeKeyword(value: string): string | null {

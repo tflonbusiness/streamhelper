@@ -236,7 +236,7 @@ export const PrizeSpinWidgetSettingsDialog = (
                         </Typography>
                         <Typography
                           variant="caption"
-                          color="text.secondary"
+                          color="textSecondary"
                           sx={{ display: 'block', mt: 0.25 }}
                         >
                           {t('prizeSpin.equalSectorSlicesDescription')}
@@ -266,7 +266,7 @@ export const PrizeSpinWidgetSettingsDialog = (
                         </Typography>
                         <Typography
                           variant="caption"
-                          color="text.secondary"
+                          color="textSecondary"
                           sx={{ display: 'block', mt: 0.25 }}
                         >
                           {t('prizeSpin.showSectorWeightInWinnerDescription')}

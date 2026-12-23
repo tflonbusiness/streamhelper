@@ -27,7 +27,7 @@ export function SubscriptionPlansOverview({ user }: SubscriptionPlansOverviewPro
   return (
     <Stack spacing={4}>
       <Box>
-        <Typography variant="overline" color="text.secondary" sx={{ letterSpacing: 0.8 }}>
+        <Typography variant="overline" color="textSecondary" sx={{ letterSpacing: 0.8 }}>
           {t('subscription.currentPlanSection')}
         </Typography>
         <Box sx={{ mt: 1.5 }}>
@@ -41,10 +41,10 @@ export function SubscriptionPlansOverview({ user }: SubscriptionPlansOverviewPro
 
       {alternatives.length > 0 ? (
         <Box>
-          <Typography variant="overline" color="text.secondary" sx={{ letterSpacing: 0.8 }}>
+          <Typography variant="overline" color="textSecondary" sx={{ letterSpacing: 0.8 }}>
             {t('subscription.alternativesSection')}
           </Typography>
-          <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5, mb: 1.5 }}>
+          <Typography variant="body2" color="textSecondary" sx={{ mt: 0.5, mb: 1.5 }}>
             {t('subscription.alternativesHint')}
           </Typography>
           <Grid container spacing={2}>

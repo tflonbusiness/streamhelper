@@ -111,12 +111,12 @@ export const PrizeSpinSessionStatsCard = (
                       <PrizeSpinSessionTruncatedText text={row.label} />
                     </StatLabel>
                     <StatValue direction="row" spacing={0.75}>
-                      <StatValueText variant="body2" color="text.secondary">
+                      <StatValueText variant="body2" color="textSecondary">
                         {row.count}{' '}
                         <Typography
                           component="span"
                           variant="caption"
-                          color="text.secondary"
+                          color="textSecondary"
                         >
                           ({row.actualPercent.toFixed(1)}%)
                         </Typography>

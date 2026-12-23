@@ -33,7 +33,6 @@ export function ModulePageHeader({
       description={description}
       icon={Icon}
       iconVariant={module.iconVariant as ModuleIconVariant}
-      moduleSurface
       action={action}
       compact={compact}
     />

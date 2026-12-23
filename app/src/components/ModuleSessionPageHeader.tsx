@@ -70,7 +70,6 @@ export function ModuleSessionPageHeader({
       description={description}
       icon={Icon}
       iconVariant={module.iconVariant as ModuleIconVariant}
-      moduleSurface
       action={action}
       omitBreadcrumbBar={omitBreadcrumbBar}
     />

@@ -61,19 +61,19 @@ export function GrowingJackpotRoundSection(
             showDivider={false}
           />
           {!props.isLive ? (
-            <Typography variant="body2" color="text.secondary">
+            <Typography variant="body2" color="textSecondary">
               {t('growingJackpot.goLiveToStartRound')}
             </Typography>
           ) : null}
           {isAccepting && props.activeRound ? (
             <Stack spacing={0.5}>
-              <Typography variant="caption" color="text.secondary">
+              <Typography variant="caption" color="textSecondary">
                 {t('growingJackpot.joinKeywordLabel')}
               </Typography>
               <CommandDisplay data-testid="growing-jackpot-join-keyword">
                 {props.activeRound.joinKeyword}
               </CommandDisplay>
-              <Typography variant="body2" color="text.secondary">
+              <Typography variant="body2" color="textSecondary">
                 {t('growingJackpot.participantCount', {
                   count: props.activeRound.participantCount,
                 })}
@@ -92,9 +92,8 @@ export function GrowingJackpotRoundSection(
                   />
                   <Typography
                     variant="body2"
-                    color={timer.urgent ? 'warning.main' : 'text.secondary'}
-                    fontWeight={timer.urgent ? 700 : 500}
-                    sx={{ fontVariantNumeric: 'tabular-nums' }}
+                    color={timer.urgent ? 'warning' : 'textSecondary'}
+                    sx={{ fontWeight: timer.urgent ? 600 : 500, fontVariantNumeric: 'tabular-nums' }}
                   >
                     {t('growingJackpot.secondsLeft', {
                       seconds: timer.secondsLeft,
