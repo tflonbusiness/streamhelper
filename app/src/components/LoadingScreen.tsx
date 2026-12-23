@@ -22,7 +22,7 @@ export function LoadingScreen() {
         }}
       >
         <CircularProgress size={24} thickness={4} sx={{ color: 'primary.main' }} />
-        <Typography variant="caption" color="text.secondary">
+        <Typography variant="caption" color="textSecondary">
           {t('common.loading')}
         </Typography>
       </Box>

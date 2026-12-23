@@ -20,7 +20,6 @@ import type { PrizeSpinRecord } from '@/api/prize-spin'
 import { pickEntitlementEnvelope, type EntitlementEnvelope } from '@/lib/entitlements'
 import { prizeSpinKeys } from '@/queries/keys'
 
-const WIDGET_POLL_MS = 5000
 
 export type PrizeSpinSessionData = {
   record: PrizeSpinRecord

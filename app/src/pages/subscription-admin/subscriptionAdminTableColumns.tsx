@@ -159,7 +159,7 @@ export function buildSubscriptionAdminTableColumns(
           <Typography variant="body2" sx={{ fontWeight: 600 }}>{row.name}</Typography>
           <Typography
             variant="caption"
-            color="text.secondary"
+            color="textSecondary"
             sx={{ fontFamily: 'monospace', fontSize: '0.7rem' }}
           >
             {row.ucid}
@@ -179,7 +179,7 @@ export function buildSubscriptionAdminTableColumns(
       minWidth: 100,
       render: (row) =>
         row.channelSlug ? `@${row.channelSlug}` : (
-          <Typography variant="body2" color="text.secondary">—</Typography>
+          <Typography variant="body2" color="textSecondary">—</Typography>
         ),
     },
     {

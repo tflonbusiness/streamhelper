@@ -11,7 +11,6 @@ export const StyledSessionCard = styled(Card)(({ theme }) => ({
   backgroundColor: theme.palette.background.paper,
   border: '1px solid',
   borderColor: theme.palette.divider,
-  borderRadius: theme.spacing(1),
   boxShadow: 'none',
 }))
 

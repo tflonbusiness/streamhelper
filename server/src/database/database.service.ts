@@ -27,7 +27,7 @@ import {
   normalizeKeyword,
   normalizeRoleSettings,
   normalizeWidgetKeywordPrefix,
-  pickWeightedParticipant,
+  pickChatRollWinners,
   type ChatRollRoleSettings,
 } from '../chat-roll/chat-roll-utils.js';
 import { CHAT_ROLL_WIDGET_KEYWORD_PREFIX_DEFAULT } from '../chat-roll/chat-roll-widget.constants.js';
@@ -184,7 +184,20 @@ export type ChatRollWinResponseStatus =
   | 'no_response'
   | 'not_required';
 
+export type RollPresentation = {
+  winnerCount?: number;
+  sound?: boolean;
+  animate?: boolean;
+  compact?: boolean;
+  chatVisible?: boolean;
+  columns?: number[];
+  split?: number;
+  filter?: 'all' | 'eligible' | 'inactive' | 'vip' | 'paid_subscriber' | 'moderator' | 'og' | 'viewer';
+};
+
 export type DbChatRoll = {
+  presentation?: RollPresentation;
+  settingsVersion?: number;
   id: number;
   accountId: number;
   title: string;
@@ -245,6 +258,9 @@ export type DbChatRollWidget = {
 };
 
 export type PatchChatRollInput = {
+  presentation?: RollPresentation;
+  settingsVersion?: number;
+  reset?: boolean;
   title?: string;
   keyword?: string;
   widgetKeywordPrefix?: string;
@@ -4189,6 +4205,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
           cr.show_winner_response_in_reveal,
           cr.hide_people_counts,
           cr.role_settings,
+          cr.presentation, cr.settings_version,
           cr.created_at,
           cr.created_by_user_id,
           u.name AS created_by_name
@@ -4297,6 +4314,8 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
   }
 
   private mapChatRollRow(row: {
+    presentation?: RollPresentation;
+    settings_version?: number;
     id: string | number;
     account_id: string | number;
     title: string;
@@ -4324,6 +4343,8 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
       accountId: toInt(row.account_id),
       title: row.title,
       status: row.status as ChatRollStatus,
+      presentation: row.presentation ?? {},
+      settingsVersion: row.settings_version ?? 0,
       keyword: row.keyword,
       widgetKeywordPrefix:
         row.widget_keyword_prefix ?? CHAT_ROLL_WIDGET_KEYWORD_PREFIX_DEFAULT,
@@ -4461,6 +4482,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
           cr.show_winner_response_in_reveal,
           cr.hide_people_counts,
           cr.role_settings,
+          cr.presentation, cr.settings_version,
           cr.created_at,
           cr.created_by_user_id,
           u.name AS created_by_name
@@ -4529,6 +4551,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
           cr.show_winner_response_in_reveal,
           cr.hide_people_counts,
           cr.role_settings,
+          cr.presentation, cr.settings_version,
           cr.created_at,
           cr.created_by_user_id,
           u.name AS created_by_name
@@ -4560,33 +4583,47 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
       throw new Error('INVALID_TITLE');
     }
 
-    const keyword = '!roll';
-    const combineMode = 'highest';
-    const excludeWinnerAfterRoll = true;
-    const replyInChat = false;
-    const winnerResponseEnabled = true;
-    const winnerResponseSeconds = 25;
-    const showWinnerResponseInReveal = true;
-    const roleSettings = DEFAULT_CHAT_ROLL_ROLE_SETTINGS;
-
     const client = await this.pool.connect();
     try {
       await client.query('BEGIN');
 
-      const prefixResult = await client.query<{ widget_keyword_prefix: string }>(
+      // Archiving a draw ends its lifecycle, but keeps its saved settings.
+      const {
+        rows: [fallback],
+      } = await client.query<{
+        is_accepting_participants: boolean;
+        presentation: RollPresentation;
+        keyword: string;
+        widget_keyword_prefix: string;
+        combine_mode: DbChatRoll['combineMode'];
+        exclude_winner_after_roll: boolean;
+        reply_in_chat: boolean;
+        winner_response_enabled: boolean;
+        winner_response_seconds: number;
+        show_winner_response_in_reveal: boolean;
+        hide_people_counts: boolean;
+        role_settings: unknown;
+      }>(
         `
-          SELECT widget_keyword_prefix
+          SELECT keyword, widget_keyword_prefix, combine_mode, is_accepting_participants, presentation,
+                 exclude_winner_after_roll, reply_in_chat,
+                 winner_response_enabled, winner_response_seconds,
+                 show_winner_response_in_reveal, hide_people_counts, role_settings
           FROM chat_roll
           WHERE account_id = $1
-            AND status != 'archived'
-          ORDER BY created_at DESC
+          ORDER BY created_at DESC, id DESC
           LIMIT 1
         `,
         [accountId],
       );
-      const widgetKeywordPrefix =
-        prefixResult.rows[0]?.widget_keyword_prefix ??
-        CHAT_ROLL_WIDGET_KEYWORD_PREFIX_DEFAULT;
+      const preferences = await client.query<{ settings: typeof fallback }>(
+        'SELECT settings FROM chat_roll_preferences WHERE account_id = $1 AND user_id = $2',
+        [accountId, createdByUserId],
+      );
+      const previous = preferences.rows[0]?.settings ?? fallback;
+      const roleSettings =
+        normalizeRoleSettings(previous?.role_settings) ??
+        DEFAULT_CHAT_ROLL_ROLE_SETTINGS;
 
       const liveCheck = await client.query<{ has_live: boolean }>(
         `
@@ -4618,9 +4655,10 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
             winner_response_enabled,
             winner_response_seconds,
             show_winner_response_in_reveal,
-            role_settings
+            hide_people_counts,
+            role_settings, is_accepting_participants, presentation
           )
-          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
+          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16)
           RETURNING
             id,
             account_id,
@@ -4636,7 +4674,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
             winner_response_seconds,
             show_winner_response_in_reveal,
             hide_people_counts,
-            role_settings,
+            role_settings, presentation, settings_version,
             created_at,
             created_by_user_id,
             (SELECT name FROM users WHERE id = $2) AS created_by_name
@@ -4646,15 +4684,19 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
           createdByUserId,
           trimmedTitle,
           initialStatus,
-          keyword,
-          widgetKeywordPrefix,
-          combineMode,
-          excludeWinnerAfterRoll,
-          replyInChat,
-          winnerResponseEnabled,
-          winnerResponseSeconds,
-          showWinnerResponseInReveal,
+          previous?.keyword ?? '!roll',
+          previous?.widget_keyword_prefix ??
+            CHAT_ROLL_WIDGET_KEYWORD_PREFIX_DEFAULT,
+          previous?.combine_mode ?? 'highest',
+          previous?.exclude_winner_after_roll ?? true,
+          previous?.reply_in_chat ?? false,
+          previous?.winner_response_enabled ?? true,
+          previous?.winner_response_seconds ?? 25,
+          previous?.show_winner_response_in_reveal ?? true,
+          previous?.hide_people_counts ?? false,
           JSON.stringify(roleSettings),
+          previous?.is_accepting_participants ?? true,
+          JSON.stringify(previous?.presentation ?? {}),
         ],
       );
 
@@ -4757,6 +4799,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
             cr.show_winner_response_in_reveal,
             cr.hide_people_counts,
             cr.role_settings,
+            cr.presentation, cr.settings_version,
             cr.created_at,
             cr.created_by_user_id,
             u.name AS created_by_name
@@ -4807,6 +4850,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
           cr.show_winner_response_in_reveal,
           cr.hide_people_counts,
           cr.role_settings,
+          cr.presentation, cr.settings_version,
           cr.created_at,
           cr.created_by_user_id,
           u.name AS created_by_name
@@ -4830,8 +4874,28 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
     accountId: number,
     chatRollId: number,
     input: PatchChatRollInput,
+    callerUserId?: number,
   ): Promise<DbChatRoll> {
     const existing = await this.requireMutableChatRoll(accountId, chatRollId);
+
+    if (input.reset) {
+      input = {
+        settingsVersion: input.settingsVersion,
+        reset: true,
+        keyword: '!roll',
+        widgetKeywordPrefix: CHAT_ROLL_WIDGET_KEYWORD_PREFIX_DEFAULT,
+        combineMode: 'highest',
+        excludeWinnerAfterRoll: true,
+        isAcceptingParticipants: true,
+        replyInChat: false,
+        winnerResponseEnabled: true,
+        winnerResponseSeconds: 25,
+        showWinnerResponseInReveal: true,
+        hidePeopleCounts: false,
+        roleSettings: DEFAULT_CHAT_ROLL_ROLE_SETTINGS,
+        presentation: {},
+      };
+    }
 
     const nextTitle =
       input.title !== undefined ? input.title.trim() : existing.title;
@@ -4882,7 +4946,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
 
     const result = await this.pool.query(
       `
-        UPDATE chat_roll cr
+        WITH saved AS (UPDATE chat_roll cr
         SET
           title = $3,
           keyword = $4,
@@ -4895,12 +4959,15 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
           winner_response_seconds = $11,
           show_winner_response_in_reveal = $12,
           role_settings = $13,
-          hide_people_counts = COALESCE($14, cr.hide_people_counts)
+          hide_people_counts = COALESCE($14, cr.hide_people_counts),
+          presentation = CASE WHEN $16 THEN '{}'::jsonb ELSE cr.presentation || $15::jsonb END,
+          settings_version = cr.settings_version + 1
         FROM users u
         WHERE cr.created_by_user_id = u.id
           AND cr.account_id = $1
           AND cr.id = $2
           AND cr.status != 'archived'
+          AND ($17::integer IS NULL OR cr.settings_version = $17)
         RETURNING
           cr.id,
           cr.account_id,
@@ -4917,9 +4984,18 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
           cr.show_winner_response_in_reveal,
           cr.hide_people_counts,
           cr.role_settings,
+          cr.presentation, cr.settings_version,
           cr.created_at,
           cr.created_by_user_id,
           u.name AS created_by_name
+        ), remembered AS (
+          INSERT INTO chat_roll_preferences (account_id, user_id, settings)
+          SELECT account_id, $18, to_jsonb(saved) - ARRAY[
+            'id','account_id','created_by_name','created_by_user_id','created_at','status','title','settings_version'
+          ] FROM saved WHERE $19
+          ON CONFLICT (account_id,user_id) DO UPDATE SET settings = EXCLUDED.settings
+        )
+        SELECT * FROM saved
       `,
       [
         accountId,
@@ -4936,12 +5012,19 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
         input.showWinnerResponseInReveal ?? existing.showWinnerResponseInReveal,
         JSON.stringify(nextRoleSettings),
         input.hidePeopleCounts ?? null,
+        JSON.stringify(input.presentation ?? {}),
+        input.reset ?? false,
+        input.settingsVersion ?? existing.settingsVersion ?? null,
+        callerUserId ?? existing.createdByUserId,
+        Object.keys(input).some(
+          (key) => key !== 'title' && key !== 'settingsVersion',
+        ),
       ],
     );
 
     const row = result.rows[0];
     if (!row) {
-      throw new Error('NOT_FOUND');
+      throw new Error('SETTINGS_CONFLICT');
     }
 
     return this.mapChatRollRow(row);
@@ -5015,8 +5098,15 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
     }
 
     await this.expirePendingChatRollWinResponses(chatRollId);
+    return this.loadRollParticipants(accountId,chatRollId,this.pool);
+  }
 
-    const result = await this.pool.query(
+  private async loadRollParticipants(
+    accountId: number,
+    chatRollId: number,
+    connection: Pool | PoolClient,
+  ) {
+    const result = await connection.query(
       `
         SELECT
           p.id,
@@ -5212,129 +5302,80 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
     accountId: number,
     chatRollId: number,
     rolledByUserId: number,
-  ): Promise<DbChatRollWin> {
-    const session = await this.requireMutableChatRoll(accountId, chatRollId);
-    const participants = (
-      await this.listChatRollParticipants(accountId, chatRollId)
-    ).filter((participant) => participant.isEligibleForRoll);
-
-    const winner = pickWeightedParticipant(
-      participants.map((participant) => ({
-        id: participant.id,
-        roleIds: participant.roleIds,
-      })),
-      session.roleSettings,
-      session.combineMode,
-    );
-
-    if (!winner) {
-      throw new Error('NO_ELIGIBLE_PARTICIPANTS');
+    count = 1,
+  ): Promise<DbChatRollWin[]> {
+    if (!Number.isInteger(count) || count < 1 || count > 100) {
+      throw new Error('INVALID_WINNER_COUNT');
     }
-
-    const pickedParticipant = participants.find(
-      (participant) => participant.id === winner.id,
-    );
-    if (!pickedParticipant) {
-      throw new Error('NO_ELIGIBLE_PARTICIPANTS');
-    }
-
-    const coefficient = computeParticipantCoefficient(
-      pickedParticipant.roleIds,
-      session.roleSettings,
-      session.combineMode,
-    );
-
     const client = await this.pool.connect();
     try {
       await client.query('BEGIN');
-
-      const rollIndexResult = await client.query<{ next_index: string | number }>(
-        `
-          SELECT COALESCE(MAX(roll_index), 0) + 1 AS next_index
-          FROM chat_roll_win
-          WHERE chat_roll_id = $1
-        `,
-        [chatRollId],
+      // Serialize draws before reading the pool and assigning consecutive indices.
+      const locked = await client.query(
+        `SELECT cr.*, u.name AS created_by_name
+         FROM chat_roll cr JOIN users u ON cr.created_by_user_id=u.id
+         WHERE cr.account_id=$1 AND cr.id=$2 AND cr.status <> 'archived'
+         FOR UPDATE OF cr`,
+        [accountId, chatRollId],
       );
-      const rollIndex = toInt(rollIndexResult.rows[0]?.next_index ?? 1);
-
-      const responseStatus: ChatRollWinResponseStatus =
-        session.winnerResponseEnabled ? 'pending' : 'not_required';
-
-      const insertResult = await client.query(
-        `
+      if (!locked.rows.length) throw new Error('NOT_FOUND');
+      const session = this.mapChatRollRow(locked.rows[0]);
+      const pool = (
+        await this.loadRollParticipants(accountId, chatRollId, client)
+      ).filter((p) => p.isEligibleForRoll);
+      const picked = pickChatRollWinners(
+        pool,
+        session.roleSettings,
+        session.combineMode,
+        count,
+      );
+      const coefficients = picked.map((winner) =>
+        computeParticipantCoefficient(
+          winner.roleIds,
+          session.roleSettings,
+          session.combineMode,
+        ).toFixed(1),
+      );
+      const ids = picked.map((p) => p.id);
+      const marked = await client.query(
+        `UPDATE chat_roll_participant SET excluded_from_roll_pool=true
+         WHERE id=ANY($1::bigint[]) AND chat_roll_id=$2 AND NOT is_archived AND NOT excluded_from_roll_pool`,
+        [ids, chatRollId],
+      );
+      if (marked.rowCount !== count)
+        throw new Error('NO_ELIGIBLE_PARTICIPANTS');
+      const result = await client.query(
+        `WITH batch AS (
+          SELECT *, statement_timestamp() AS draw_time
+          FROM unnest($2::bigint[], $3::text[], $4::numeric[]) WITH ORDINALITY AS p(id,nick,weight,position)
+        ), inserted AS (
           INSERT INTO chat_roll_win (
-            chat_roll_id,
-            participant_id,
-            display_name,
-            coefficient_at_pick,
-            rolled_by_user_id,
-            roll_index,
-            response_status,
-            response_deadline_at
+            chat_roll_id, participant_id, display_name, coefficient_at_pick, rolled_by_user_id,
+            roll_index, response_status, response_deadline_at, created_at
           )
-          VALUES (
-            $1,
-            $2,
-            $3,
-            $4,
-            $5,
-            $6,
-            $7,
-            CASE
-              WHEN $7 = 'pending' THEN now() + ($8::double precision * interval '1 second')
-              ELSE NULL
-            END
-          )
-          RETURNING
-            id,
-            chat_roll_id,
-            participant_id,
-            display_name,
-            coefficient_at_pick,
-            rolled_by_user_id,
-            roll_index,
-            is_archived,
-            response_status,
-            response_deadline_at,
-            responded_at,
-            created_at,
-            winner_response_message
-        `,
+          SELECT $1,id,nick,weight,$5,
+            (SELECT COALESCE(MAX(roll_index),0) FROM chat_roll_win WHERE chat_roll_id=$1)+position,
+            CASE WHEN $6 THEN 'pending' ELSE 'not_required' END,
+            CASE WHEN $6 THEN draw_time+($7::double precision * interval '1 second') END,
+            draw_time
+          FROM batch ORDER BY position
+          RETURNING *
+        )
+        SELECT inserted.*,u.name AS rolled_by_name FROM inserted
+        JOIN users u ON u.id=inserted.rolled_by_user_id ORDER BY roll_index`,
         [
           chatRollId,
-          pickedParticipant.id,
-          pickedParticipant.displayName,
-          coefficient.toFixed(1),
+          ids,
+          picked.map((p) => p.displayName),
+          coefficients,
           rolledByUserId,
-          rollIndex,
-          responseStatus,
+          session.winnerResponseEnabled,
           session.winnerResponseSeconds,
         ],
       );
-
-      await client.query(
-        `
-          UPDATE chat_roll_participant
-          SET excluded_from_roll_pool = true
-          WHERE id = $1
-            AND chat_roll_id = $2
-        `,
-        [pickedParticipant.id, chatRollId],
-      );
-
+      const wins = result.rows.map((row) => this.mapChatRollWinRow(row));
       await client.query('COMMIT');
-
-      const winRow = insertResult.rows[0];
-      const rolledByResult = await this.pool.query<{ name: string }>(
-        `SELECT name FROM users WHERE id = $1`,
-        [rolledByUserId],
-      );
-
-      return this.mapChatRollWinRow({
-        ...winRow,
-        rolled_by_name: rolledByResult.rows[0]?.name ?? '',
-      });
+      return wins;
     } catch (error) {
       await client.query('ROLLBACK');
       throw error;
@@ -5463,20 +5504,81 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
     };
   }
 
+  async listLiveSessions(accountId: number) {
+    const result = await this.pool.query<{ module: string; id: string; title: string }>(
+      `
+        SELECT 'chat-roll' AS module, id, title FROM chat_roll WHERE account_id = $1 AND status = 'live'
+        UNION ALL SELECT 'prize-spin', id, title FROM prize_spin WHERE account_id = $1 AND status = 'live'
+        UNION ALL SELECT 'bonus-buy', id, name FROM bonus_buy WHERE account_id = $1 AND status = 'live'
+        UNION ALL SELECT 'first-reaction', id, title FROM first_reaction WHERE account_id = $1 AND status = 'live'
+        UNION ALL SELECT 'growing-jackpot', id, title FROM growing_jackpot WHERE account_id = $1 AND status = 'live'
+        ORDER BY module
+      `,
+      [accountId],
+    );
+    return result.rows;
+  }
+
+  async listRecentKickMessages(
+    broadcasterId: string,
+    rollId?: number,
+    senderId?: string,
+  ) {
+    const result = await this.pool.query<{
+      id: string;
+      senderName: string | null;
+      senderId: string;
+      content: string;
+      receivedAt: Date;
+    }>(
+      `
+        SELECT e.message_id AS id, e.sender_name AS "senderName", e.sender_id AS "senderId", e.content,
+               e.received_at AS "receivedAt"
+        FROM kick_chat_events e
+        ${rollId ? 'JOIN chat_roll_message m ON m.message_id = e.message_id' : ''}
+        WHERE e.broadcaster_id = $1
+        ${rollId ? 'AND m.chat_roll_id = $2' : "AND e.received_at > now() - interval '6 hours'"}
+        ${rollId && senderId ? 'AND e.sender_id = $3' : ''}
+        ORDER BY ${rollId ? 'm' : 'e'}.received_at DESC, e.message_id DESC
+        LIMIT 100
+      `,
+      rollId
+        ? [broadcasterId, rollId, ...(senderId ? [senderId] : [])]
+        : [broadcasterId],
+    );
+    return result.rows.reverse();
+  }
+
   async recordKickChatEvent(input: {
     messageId: string;
     broadcasterId: string;
     senderId: string;
+    senderName: string;
     content: string;
   }): Promise<boolean> {
     const result = await this.pool.query(
       `
-        INSERT INTO kick_chat_events (message_id, broadcaster_id, sender_id, content)
-        VALUES ($1, $2, $3, $4)
-        ON CONFLICT (message_id) DO NOTHING
-        RETURNING message_id
+        WITH event AS (
+          INSERT INTO kick_chat_events (message_id, broadcaster_id, sender_id, content, sender_name)
+          VALUES ($1, $2, $3, $4, $5)
+          ON CONFLICT (message_id) DO NOTHING
+          RETURNING message_id, broadcaster_id, received_at
+        ), linked AS (
+          INSERT INTO chat_roll_message (message_id, chat_roll_id, received_at)
+          SELECT e.message_id, r.id, e.received_at FROM event e
+          JOIN account_channels c ON c.channel_id = e.broadcaster_id AND c.provider='kick' AND c.is_primary
+          JOIN chat_roll r ON r.account_id = c.account_id AND r.status='live'
+          ON CONFLICT DO NOTHING
+        )
+        SELECT message_id FROM event
       `,
-      [input.messageId, input.broadcasterId, input.senderId, input.content],
+      [
+        input.messageId,
+        input.broadcasterId,
+        input.senderId,
+        input.content,
+        input.senderName,
+      ],
     );
     return Boolean(result.rows[0]);
   }

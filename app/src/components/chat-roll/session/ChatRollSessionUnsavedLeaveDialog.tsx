@@ -20,7 +20,7 @@ export function ChatRollSessionUnsavedLeaveDialog(
   const { t } = useTranslation()
 
   return (
-    <Dialog open={props.open} onClose={props.onStay} maxWidth="xs" fullWidth>
+    <Dialog className="cr-dialog" open={props.open} onClose={props.onStay} maxWidth="xs" fullWidth>
       <DialogTitle>{t('chatRoll.leaveUnsavedTitle')}</DialogTitle>
       <DialogContent>
         <DialogContentText>{t('chatRoll.leaveUnsavedBody')}</DialogContentText>

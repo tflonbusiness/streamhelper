@@ -72,7 +72,7 @@ function RejectedOrderCard({
           </Typography>
           <Typography
             variant="caption"
-            color="text.secondary"
+            color="textSecondary"
             sx={{
               flexShrink: 0,
               fontVariantNumeric: 'tabular-nums',
@@ -83,7 +83,7 @@ function RejectedOrderCard({
             {formatRejectedTime(row.createdAt)}
           </Typography>
         </StyledRejectedOrderTitleRow>
-        <Typography variant="caption" color="text.secondary" sx={{ lineHeight: 1.45 }}>
+        <Typography variant="caption" color="textSecondary" sx={{ lineHeight: 1.45 }}>
           <Typography
             component="span"
             variant="caption"

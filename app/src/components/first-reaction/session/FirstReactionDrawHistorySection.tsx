@@ -40,9 +40,8 @@ export function FirstReactionDrawHistorySection({
   readOnly,
   pollWhileAccepting = false,
 }: FirstReactionDrawHistorySectionProps) {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const theme = useTheme()
-  const locale = i18n.language
   const { showSuccess, showError } = useNotification()
   const [archiveAllDialogOpen, setArchiveAllDialogOpen] = useState(false)
 
@@ -119,13 +118,12 @@ export function FirstReactionDrawHistorySection({
       buildFirstReactionDrawHistoryColumns({
         t,
         theme,
-        locale,
         sort,
         onSortField: handleSortField,
         readOnly,
         onArchiveDraw: handleArchiveDraw,
       }),
-    [handleArchiveDraw, handleSortField, locale, readOnly, sort, t, theme],
+    [handleArchiveDraw, handleSortField, readOnly, sort, t, theme],
   )
 
   const archivableCount = draws.filter((draw) => draw.phase === 'closed').length

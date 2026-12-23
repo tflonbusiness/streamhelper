@@ -11,7 +11,8 @@ import {
   removeMediaInteractiveItem,
   reorderMediaInteractive,
   skipMediaInteractive,
-  staffEnqueueYoutube,
+  confirmMediaOrder,
+  staffEnqueueMedia,
 } from '@/api/media-interactive'
 
 const POLL_MS = 3000
@@ -57,6 +58,7 @@ export function useMediaInteractiveQueue(
     queryKey: mediaInteractiveKeys.queue(accountId ?? 0, listKind),
     queryFn: () => fetchMediaInteractiveQueue(accountId!, listKind),
     enabled: accountId !== undefined,
+    retry: false,
     refetchInterval: POLL_MS,
   })
 }
@@ -110,7 +112,12 @@ export function useMediaInteractiveMutations(accountId: number) {
       }: {
         url: string
         listKind: 'queue' | 'backup'
-      }) => staffEnqueueYoutube(accountId, url, listKind),
+      }) => staffEnqueueMedia(accountId, url, listKind),
+      onSuccess: invalidate,
+    }),
+    confirm: useMutation({
+      mutationFn: ({ itemId, url }: { itemId: number; url: string }) =>
+        confirmMediaOrder(accountId, itemId, url),
       onSuccess: invalidate,
     }),
     reorder: useMutation({

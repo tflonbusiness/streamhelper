@@ -56,7 +56,7 @@ export function DashboardSubscriptionExpiredState({
               </Typography>
               <Typography
                 variant="body2"
-                color="text.secondary"
+                color="textSecondary"
                 sx={{ mt: 1, lineHeight: 1.55 }}
               >
                 {subscriptionExpiredBody(user, t)}

@@ -33,9 +33,9 @@ export function FirstReactionCustomWordsField(
       onChange={(_, newValue) => {
         props.onChange(dedupeFirstReactionCustomWords(newValue.map(String)))
       }}
-      renderTags={(value, getTagProps) =>
+      renderValue={(value, getItemProps) =>
         value.map((word, index) => {
-          const { key, ...tagProps } = getTagProps({ index })
+          const { key, ...tagProps } = getItemProps({ index })
           const token = normalizeFirstReactionKeywordToken(word)
           const invalid =
             token.length > 0 && !isFirstReactionPoolKeywordLength(token)

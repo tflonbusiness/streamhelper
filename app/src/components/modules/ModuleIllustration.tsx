@@ -1,26 +1,11 @@
 import Box from '@mui/material/Box'
 import { useTheme } from '@mui/material/styles'
-import { moduleAccentColor } from '@/lib/module-accent-color'
+import { moduleAccentColor, moduleAccentForModuleId } from '@/lib/module-accent-color'
 import type { ModuleIconVariant, ModulePageId } from '@/lib/modules'
 
 type ModuleIllustrationProps = {
   moduleId: ModulePageId
   variant?: ModuleIconVariant
-}
-
-function moduleVariantForId(id: ModulePageId): ModuleIconVariant {
-  switch (id) {
-    case 'bonus-buy':
-      return 'warning'
-    case 'prize-spin':
-      return 'purple'
-    case 'chat-roll':
-      return 'info'
-    case 'media-interactive':
-      return 'danger'
-    case 'first-reaction':
-      return 'warning'
-  }
 }
 
 function IllustrationFrame({ children }: { children: React.ReactNode }) {
@@ -199,7 +184,7 @@ function ChatRollIllustration({ accent }: { accent: string }) {
 
 export function ModuleIllustration({ moduleId, variant }: ModuleIllustrationProps) {
   const theme = useTheme()
-  const accent = moduleAccentColor(variant ?? moduleVariantForId(moduleId), theme)
+  const accent = variant ? moduleAccentColor(variant, theme) : moduleAccentForModuleId(moduleId, theme)
 
   switch (moduleId) {
     case 'bonus-buy':

@@ -27,7 +27,7 @@ const StyledIconWrap = styled(Box)(({ theme }) => ({
   justifyContent: 'center',
   width: 40,
   height: 40,
-  borderRadius: theme.spacing(1),
+  borderRadius: 16,
   backgroundColor: alpha(theme.palette.text.primary, 0.05),
   color: theme.palette.text.secondary,
   marginBottom: theme.spacing(0.5),
@@ -51,7 +51,7 @@ export function MediaInteractiveListEmptyState({
       </Typography>
       <Typography
         variant="body2"
-        color="text.secondary"
+        color="textSecondary"
         sx={{ maxWidth: 320, lineHeight: 1.5 }}
       >
         {description}

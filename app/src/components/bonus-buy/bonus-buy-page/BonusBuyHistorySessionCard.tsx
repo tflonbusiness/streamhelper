@@ -16,6 +16,7 @@ import { bonusBuyHistoryStatusChip } from '@/components/bonus-buy/bonus-buy-page
 import { OpenSessionButton } from '@/components/OpenSessionButton'
 import { bonusBuySessionRoute } from '@/lib/routes'
 import { colors } from '@/theme/colors'
+import { SessionIndex, SessionMeta } from '@/components/session/liveSessionStyles'
 
 type BonusBuyHistorySessionCardProps = {
   record: BonusBuyRecord
@@ -32,19 +33,20 @@ const StyledCard = styled(Stack)(({ theme }) => ({
   minWidth: 0,
   border: '1px solid',
   borderColor: theme.palette.divider,
-  borderRadius: theme.shape.borderRadius,
+  borderRadius: 16,
   padding: theme.spacing(2),
   gap: theme.spacing(1),
-  backgroundColor: alpha(colors.neutral[100], 0.02),
-  transition: 'border-color 0.15s ease, background-color 0.15s ease',
+  backgroundColor: alpha(colors.neutral[100], 0.035),
+  transition: 'border-color 150ms ease-out, background-color 150ms ease-out',
   '&:hover': {
-    backgroundColor: alpha(colors.neutral[100], 0.04),
+    backgroundColor: alpha(colors.neutral[100], 0.06),
     borderColor: alpha(theme.palette.primary.main, 0.25),
   },
 }))
 
 const StyledTitleRow = styled(Stack)(({ theme }) => ({
   flexDirection: 'row',
+  flexWrap: 'wrap',
   alignItems: 'center',
   justifyContent: 'space-between',
   gap: theme.spacing(1.5),
@@ -66,30 +68,10 @@ const StyledTitleLink = styled(Link)(({ theme }) => ({
 
 const StyledTitleMain = styled(Box)(({ theme }) => ({
   display: 'flex',
-  flex: 1,
+  flex: '1 1 144px',
   minWidth: 0,
   alignItems: 'center',
   gap: theme.spacing(1),
-}))
-
-const CardIndex = styled('span')(({ theme }) => ({
-  display: 'inline-flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  minWidth: 28,
-  height: 24,
-  paddingLeft: theme.spacing(0.75),
-  paddingRight: theme.spacing(0.75),
-  borderRadius: theme.shape.borderRadius,
-  fontSize: '0.75rem',
-  fontWeight: 600,
-  fontVariantNumeric: 'tabular-nums',
-  lineHeight: 1,
-  color: theme.palette.text.secondary,
-  backgroundColor: alpha(theme.palette.text.primary, 0.06),
-  border: '1px solid',
-  borderColor: alpha(theme.palette.text.primary, 0.1),
-  flexShrink: 0,
 }))
 
 const RecordTitle = styled(Typography, {
@@ -99,21 +81,13 @@ const RecordTitle = styled(Typography, {
   fontSize: '0.9375rem',
   lineHeight: 1.35,
   color: archived ? theme.palette.text.secondary : theme.palette.text.primary,
-  overflow: 'hidden',
-  textOverflow: 'ellipsis',
-  whiteSpace: 'nowrap',
+  overflowWrap: 'anywhere',
 }))
 
 const RecordBalance = styled(Typography)(({ theme }) => ({
   fontSize: '0.8125rem',
-  fontWeight: 500,
-  color: theme.palette.text.primary,
-}))
-
-const RecordMeta = styled(Typography)(({ theme }) => ({
+  fontWeight: 400,
   color: theme.palette.text.secondary,
-  fontSize: '0.75rem',
-  lineHeight: 1.4,
 }))
 
 const StyledCardActions = styled(Box)(({ theme }) => ({
@@ -199,7 +173,7 @@ export function BonusBuyHistorySessionCard({
     <StyledCard>
       <StyledTitleRow>
         <StyledTitleMain>
-          <CardIndex aria-hidden>{indexLabel}</CardIndex>
+          <SessionIndex aria-hidden>{indexLabel}</SessionIndex>
           <StyledTitleLink
             to={sessionPath}
             aria-label={t('bonusBuy.historyListItemAria', {
@@ -215,11 +189,11 @@ export function BonusBuyHistorySessionCard({
       </StyledTitleRow>
       <RecordBalance>
         {t('bonusBuy.historyStartBalanceLabel')}:{' '}
-        <Box component="span" sx={{ fontWeight: 600 }}>
+        <Box component="span" sx={{ fontWeight: 500, color: 'text.primary', fontVariantNumeric: 'tabular-nums' }}>
           {balanceLabel}
         </Box>
       </RecordBalance>
-      <RecordMeta>{meta}</RecordMeta>
+      <SessionMeta>{meta}</SessionMeta>
       <StyledCardActions>
         <StyledSecondaryActions>
           {showSecondaryArchive ? (
@@ -241,7 +215,7 @@ export function BonusBuyHistorySessionCard({
           {canGoLive ? (
             <Button
               type="button"
-              variant="contained"
+              variant="text"
               color="primary"
               size="small"
               disabled={goLivePending || goLiveDisabled}

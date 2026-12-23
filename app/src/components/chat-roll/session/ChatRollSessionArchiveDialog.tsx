@@ -77,7 +77,7 @@ export const ChatRollSessionArchiveDialog = (
   }
 
   return (
-    <Dialog open={props.open} onClose={handleClose} maxWidth="xs" fullWidth>
+    <Dialog className="cr-dialog" open={props.open} onClose={handleClose} maxWidth="xs" fullWidth>
       <DialogTitle>{t('chatRoll.archiveSessionTitle')}</DialogTitle>
       <DialogContent>
         <StyledDescription variant="body2">

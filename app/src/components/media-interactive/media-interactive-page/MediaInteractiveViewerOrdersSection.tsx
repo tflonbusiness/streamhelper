@@ -94,7 +94,7 @@ function RewardTile({
       }}
     >
       <StyledRewardTileBody>
-        <Typography variant="body2" fontWeight={600} component="p" sx={{ m: 0 }}>
+        <Typography variant="body2" component="p" sx={{ m: 0, fontWeight: 600 }}>
           {reward.title}
         </Typography>
         <StyledRewardTileBadges>
@@ -130,7 +130,7 @@ function RewardTile({
           )}
         </StyledRewardTileBadges>
         {missingLinkInput && (
-          <StyledRewardTileReason component="p">
+          <StyledRewardTileReason variant="body2">
             {t('mediaInteractive.kickRewardUnavailableReason')}
           </StyledRewardTileReason>
         )}
@@ -143,7 +143,7 @@ function RewardTile({
           onChange={() => {
             if (!switchDisabled) onToggle()
           }}
-          inputProps={{ 'aria-label': reward.title }}
+          slotProps={{ input: { 'aria-label': reward.title } }}
         />
       </StyledRewardTileSwitch>
     </StyledRewardTile>
@@ -259,9 +259,9 @@ export function MediaInteractiveViewerOrdersSection({
         </Box>
 
         {loading ? (
-          <Stack direction="row" alignItems="center" spacing={1} sx={{ mt: 2 }}>
+          <Stack direction="row" spacing={1} sx={{ mt: 2, alignItems: 'center' }}>
             <CircularProgress size={20} />
-            <Typography variant="body2" color="text.secondary">
+            <Typography variant="body2" color="textSecondary">
               {t('mediaInteractive.kickRewardsLoading')}
             </Typography>
           </Stack>
@@ -302,7 +302,7 @@ export function MediaInteractiveViewerOrdersSection({
               </Alert>
             )}
 
-            <StyledRewardGrid component="div">
+            <StyledRewardGrid>
               {kickRewards?.map((reward) => (
                 <RewardTile
                   key={reward.id}
@@ -320,7 +320,7 @@ export function MediaInteractiveViewerOrdersSection({
           <StyledSubsectionLabel>
             {t('mediaInteractive.settingsSectionBackup')}
           </StyledSubsectionLabel>
-          <Typography variant="body2" color="text.secondary" sx={{ mb: 2, mt: 1 }}>
+          <Typography variant="body2" color="textSecondary" sx={{ mb: 2, mt: 1 }}>
             {t('mediaInteractive.settingsSectionBackupHint')}
           </Typography>
           <FormControl
@@ -349,11 +349,11 @@ export function MediaInteractiveViewerOrdersSection({
           </FormControl>
         </StyledViewerOrdersLimitPanel>
 
-        <StyledViewerOrdersLimitPanel>
+        {settings?.musicProvider !== 'yandex' && <StyledViewerOrdersLimitPanel>
           <StyledSubsectionLabel>
             {t('mediaInteractive.viewerOrdersPlaylistsTitle')}
           </StyledSubsectionLabel>
-          <Typography variant="body2" color="text.secondary" sx={{ mb: 2, mt: 1 }}>
+          <Typography variant="body2" color="textSecondary" sx={{ mb: 2, mt: 1 }}>
             {t('mediaInteractive.viewerOrdersPlaylistsHint')}
           </Typography>
           <FormControlLabel
@@ -367,15 +367,14 @@ export function MediaInteractiveViewerOrdersSection({
             label={t('mediaInteractive.viewerOrdersPlaylistsEnabled')}
           />
           <Stack
-            direction={{ xs: 'column', sm: 'row' }}
+            direction="column"
             spacing={1.5}
-            alignItems={{ xs: 'stretch', sm: 'flex-end' }}
-            sx={{ mt: 2 }}
+            sx={{ mt: 2, alignItems: 'stretch' }}
           >
             <TextField
               size="small"
               type="number"
-              inputProps={{ min: 1, max: 50 }}
+              slotProps={{ htmlInput: { min: 1, max: 50 } }}
               label={t('mediaInteractive.viewerOrdersMaxPlaylistTracks')}
               value={maxPlaylistTracksDraft ?? ''}
               disabled={
@@ -387,7 +386,7 @@ export function MediaInteractiveViewerOrdersSection({
                 setMaxPlaylistTracksDraft(Number(e.target.value))
               }
               helperText={t('mediaInteractive.viewerOrdersMaxPlaylistTracksHint')}
-              sx={{ ...inputFieldSx, minWidth: { sm: 220 } }}
+              sx={inputFieldSx}
             />
             <Button
               variant={playlistLimitDirty ? 'contained' : 'outlined'}
@@ -404,19 +403,19 @@ export function MediaInteractiveViewerOrdersSection({
               {t('mediaInteractive.viewerOrdersSavePlaylistLimit')}
             </Button>
           </Stack>
-        </StyledViewerOrdersLimitPanel>
+        </StyledViewerOrdersLimitPanel>}
 
         <StyledViewerOrdersLimitPanel>
           <StyledSubsectionLabel>
             {t('mediaInteractive.viewerOrdersLimitTitle')}
           </StyledSubsectionLabel>
-          <Typography variant="body2" color="text.secondary" sx={{ mb: 2, mt: 1 }}>
+          <Typography variant="body2" color="textSecondary" sx={{ mb: 2, mt: 1 }}>
             {t('mediaInteractive.viewerOrdersLimitHint')}
           </Typography>
           <Stack
-            direction={{ xs: 'column', sm: 'row' }}
+            direction="column"
             spacing={1.5}
-            alignItems={{ xs: 'stretch', sm: 'flex-end' }}
+            sx={{ alignItems: 'stretch' }}
           >
             <TextField
               size="small"
@@ -432,7 +431,7 @@ export function MediaInteractiveViewerOrdersSection({
                     })
                   : undefined
               }
-              sx={{ ...inputFieldSx, minWidth: { sm: 220 } }}
+              sx={inputFieldSx}
             />
             <Button
               variant={limitDirty ? 'contained' : 'outlined'}

@@ -73,7 +73,7 @@ export function SubscriptionAdminSearchToolbar({
           {searching ? t('common.loading') : t('subscriptionAdmin.searchCta')}
         </Button>
       </Stack>
-      <Typography variant="caption" color="text.secondary">
+      <Typography variant="caption" color="textSecondary">
         {isFiltered
           ? t('subscriptionAdmin.resultsSummary', {
               count: total,

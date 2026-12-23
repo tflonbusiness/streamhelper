@@ -80,11 +80,11 @@ export function SubscriptionPlanOfferingCard({
               />
             ) : null}
           </Box>
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" color="textSecondary">
             {t(definition.blurbKey)}
           </Typography>
           {isCurrent && endsAtLabel ? (
-            <Typography variant="caption" color="text.secondary">
+            <Typography variant="caption" color="textSecondary">
               {t('subscription.planValidUntil', { date: endsAtLabel })}
             </Typography>
           ) : null}
@@ -109,7 +109,7 @@ export function SubscriptionPlanOfferingCard({
                 }}
                 aria-hidden
               />
-              <Typography variant="body2" color="text.secondary">
+              <Typography variant="body2" color="textSecondary">
                 {feature}
               </Typography>
             </Box>

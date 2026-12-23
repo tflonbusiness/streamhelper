@@ -13,10 +13,12 @@ const ErrorStack = styled(Stack)(({ theme }) => ({
 
 type ChatRollSessionErrorStateProps = {
   message: string
+  retry?: () => void
 }
 
 export const ChatRollSessionErrorState = ({
   message,
+  retry,
 }: ChatRollSessionErrorStateProps) => {
   const { t } = useTranslation()
 
@@ -27,10 +29,23 @@ export const ChatRollSessionErrorState = ({
         title={t('chatRoll.title')}
         description={t('chatRoll.sessionDescription')}
       />
-      <ErrorStack>
-        <Typography variant="body1" color="text.secondary">
+      <ErrorStack
+        className="cr-workspace"
+        sx={{
+          borderRadius: '24px',
+          background: 'var(--surface)',
+          border: '1px solid var(--line)',
+          p: 3,
+        }}
+      >
+        <Typography variant="body1" color="textSecondary">
           {message}
         </Typography>
+        {retry && (
+          <Button variant="contained" onClick={retry}>
+            {t('chatRoll.retryLoading')}
+          </Button>
+        )}
         <Button component={Link} to={CHAT_ROLL_ROUTE} variant="outlined">
           {t('common.backToSessions')}
         </Button>

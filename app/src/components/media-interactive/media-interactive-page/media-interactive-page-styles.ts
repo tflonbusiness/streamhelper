@@ -1,11 +1,10 @@
 import { Box, Card, CardContent, Stack, Typography } from '@mui/material'
-import { styled } from '@mui/material/styles'
+import { alpha, styled } from '@mui/material/styles'
 
 export const StyledCard = styled(Card)(({ theme }) => ({
   backgroundColor: theme.palette.background.paper,
   border: '1px solid',
   borderColor: theme.palette.divider,
-  borderRadius: theme.spacing(1),
   boxShadow: 'none',
 }))
 
@@ -14,10 +13,13 @@ export const StyledCardContent = styled(CardContent)(({ theme }) => ({
   '&:last-child': {
     paddingBottom: theme.spacing(3),
   },
+  [theme.breakpoints.down('sm')]: {
+    '&&': { padding: theme.spacing(2) },
+  },
 }))
 
 export const StyledContentStack = styled(Stack)(({ theme }) => ({
-  gap: theme.spacing(3),
+  gap: theme.spacing(2.5),
 }))
 
 export const StyledSubsectionStack = styled(Stack)(({ theme }) => ({
@@ -25,10 +27,9 @@ export const StyledSubsectionStack = styled(Stack)(({ theme }) => ({
 }))
 
 export const StyledSubsectionLabel = styled('span')(({ theme }) => ({
-  fontSize: '0.6875rem',
-  fontWeight: 600,
-  letterSpacing: '0.06em',
-  textTransform: 'uppercase',
+  fontSize: '0.875rem',
+  lineHeight: 1.5,
+  fontWeight: 500,
   color: theme.palette.text.secondary,
 }))
 
@@ -45,7 +46,7 @@ export const StyledViewerOrdersSteps = styled(Stack)(({ theme }) => ({
   gap: theme.spacing(1.25),
   marginTop: theme.spacing(2),
   padding: theme.spacing(2),
-  borderRadius: theme.spacing(1),
+  borderRadius: 16,
   backgroundColor: theme.palette.action.hover,
   border: `1px solid ${theme.palette.divider}`,
 }))
@@ -125,14 +126,12 @@ export const StyledRewardTile = styled(Box, {
       selected ? theme.palette.primary.main : theme.palette.divider
     }`,
     backgroundColor: selected
-      ? theme.palette.mode === 'dark'
-        ? 'rgba(144, 202, 249, 0.12)'
-        : 'rgba(25, 118, 210, 0.08)'
+      ? alpha(theme.palette.primary.main, 0.12)
       : theme.palette.background.default,
     cursor: disabled || unavailable ? 'not-allowed' : 'pointer',
     opacity: unavailable ? 0.55 : disabled ? 0.7 : 1,
     transition: theme.transitions.create(
-      ['border-color', 'background-color', 'box-shadow'],
+      ['border-color', 'background-color'],
       { duration: theme.transitions.duration.shortest },
     ),
     ...(!disabled && !unavailable && {
@@ -140,7 +139,6 @@ export const StyledRewardTile = styled(Box, {
         borderColor: selected
           ? theme.palette.primary.main
           : theme.palette.text.disabled,
-        boxShadow: theme.shadows[1],
       },
     }),
   }),
@@ -176,17 +174,10 @@ export const StyledRejectedOrderCard = styled(Box)(({ theme }) => ({
   position: 'relative',
   overflow: 'hidden',
   padding: theme.spacing(1.5, 1.5, 1.5, 1.75),
-  borderRadius: theme.spacing(1),
+  borderRadius: 16,
   border: `1px solid ${theme.palette.divider}`,
   backgroundColor: theme.palette.background.paper,
-  boxShadow: `inset 3px 0 0 ${theme.palette.error.main}`,
-  '&::before': {
-    content: '""',
-    position: 'absolute',
-    inset: 0,
-    background: `linear-gradient(125deg, ${theme.palette.error.main}14 0%, transparent 52%)`,
-    pointerEvents: 'none',
-  },
+  borderLeft: `3px solid ${theme.palette.error.main}`,
 }))
 
 export const StyledRejectedOrderCardBody = styled(Stack)(({ theme }) => ({

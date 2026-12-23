@@ -25,6 +25,7 @@ export async function fetchYoutubeVideoMetadata(
   try {
     const oembedUrl = `https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(watchUrl)}`;
     const oembedRes = await fetch(oembedUrl, {
+      signal: AbortSignal.timeout(4500),
       headers: { 'User-Agent': 'StreamHelper/1.0' },
     });
     if (oembedRes.ok) {
@@ -39,6 +40,7 @@ export async function fetchYoutubeVideoMetadata(
 
   try {
     const pageRes = await fetch(watchUrl, {
+      signal: AbortSignal.timeout(4500),
       headers: { 'User-Agent': 'Mozilla/5.0' },
     });
     if (pageRes.ok) {

@@ -65,7 +65,7 @@ export function FirstReactionDrawSection(props: FirstReactionDrawSectionProps) {
             showDivider={false}
           />
           {!props.isLive ? (
-            <Typography variant="body2" color="text.secondary">
+            <Typography variant="body2" color="textSecondary">
               {t('firstReaction.goLiveToDraw')}
             </Typography>
           ) : null}
@@ -81,11 +81,11 @@ export function FirstReactionDrawSection(props: FirstReactionDrawSectionProps) {
           ) : null}
           {isAccepting && props.activeDraw ? (
             <Stack spacing={0.5}>
-              <Typography variant="caption" color="text.secondary">
+              <Typography variant="caption" color="textSecondary">
                 {t('firstReaction.activeKeyword')}
               </Typography>
               <CommandDisplay>{props.activeDraw.keyword}</CommandDisplay>
-              <Typography variant="body2" color="text.secondary">
+              <Typography variant="body2" color="textSecondary">
                 {t('firstReaction.phaseAccepting')}
               </Typography>
               {timer.secondsLeft !== null ? (
@@ -98,9 +98,8 @@ export function FirstReactionDrawSection(props: FirstReactionDrawSectionProps) {
                   />
                   <Typography
                     variant="body2"
-                    color={timer.urgent ? 'warning.main' : 'text.secondary'}
-                    fontWeight={timer.urgent ? 700 : 500}
-                    sx={{ fontVariantNumeric: 'tabular-nums' }}
+                    color={timer.urgent ? 'warning' : 'textSecondary'}
+                    sx={{ fontWeight: timer.urgent ? 600 : 500, fontVariantNumeric: 'tabular-nums' }}
                   >
                     {t('firstReaction.acceptTimeRemaining', {
                       seconds: timer.secondsLeft,

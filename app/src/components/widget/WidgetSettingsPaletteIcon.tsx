@@ -1,8 +1,8 @@
-import PaletteIcon from '@mui/icons-material/Palette'
+import TuneRoundedIcon from '@mui/icons-material/TuneRounded'
 import DialogTitle, { type DialogTitleProps } from '@mui/material/DialogTitle'
 
 export function WidgetSettingsPaletteIcon() {
-  return <PaletteIcon fontSize="small" aria-hidden />
+  return <TuneRoundedIcon fontSize="small" aria-hidden />
 }
 
 export function WidgetSettingsDialogTitle(props: DialogTitleProps) {

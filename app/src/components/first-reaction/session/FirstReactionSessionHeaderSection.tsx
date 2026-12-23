@@ -53,7 +53,7 @@ export function FirstReactionSessionHeaderSection(
     <StyledSessionCard elevation={0}>
       <StyledCompactSessionCardContent>
         {readOnly ? (
-          <SessionCardInlineNotice severity="info" sx={{ mb: 2 }}>
+          <SessionCardInlineNotice sx={{ mb: 2 }}>
             {t('firstReaction.sessionArchivedViewOnly')}
           </SessionCardInlineNotice>
         ) : null}

@@ -146,7 +146,7 @@ export function FirstReactionSessionPage() {
             onOpenEditDialog={() => setEditSessionDialogOpen(true)}
           />
         </ModulePageSectionChrome>
-        <Grid container spacing={3} alignItems="flex-start">
+        <Grid container spacing={3} sx={{ alignItems: 'flex-start' }}>
           <Grid size={{ xs: 12, lg: 8 }}>
             <ColumnStack>
               <FirstReactionDrawSection

@@ -1,5 +1,6 @@
 import {
   Box,
+  Button,
   IconButton,
   Stack,
   Typography,
@@ -8,10 +9,12 @@ import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward'
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward'
 import CloseIcon from '@mui/icons-material/Close'
 import { styled } from '@mui/material/styles'
+import { useTranslation } from 'react-i18next'
 import { formatDuration, type MediaInteractiveItem } from '@/api/media-interactive'
 
 type MediaInteractiveQueueItemRowProps = {
   item: MediaInteractiveItem
+  onConfirm: () => void
   onRemove: () => void
   onMoveUp: () => void
   onMoveDown: () => void
@@ -39,16 +42,14 @@ const StyledMeta = styled(Typography)(({ theme }) => ({
 
 export function MediaInteractiveQueueItemRow({
   item,
+  onConfirm,
   onRemove,
   onMoveUp,
   onMoveDown,
   disableUp,
   disableDown,
 }: MediaInteractiveQueueItemRowProps) {
-  const statusSuffix =
-    item.status !== 'queued' && item.status !== 'playing'
-      ? ` · ${item.status}`
-      : ''
+  const { t } = useTranslation()
 
   return (
     <StyledRow>
@@ -56,11 +57,16 @@ export function MediaInteractiveQueueItemRow({
         <Typography variant="body2" sx={{ fontWeight: 600 }} noWrap>
           {item.title}
         </Typography>
-        <StyledMeta variant="caption" component="span">
-          {formatDuration(item.durationSeconds)} · {item.requesterNick}
+        <StyledMeta variant="caption">
+          {item.provider === 'yandex' ? t('mediaInteractive.yandex') : 'YouTube'} · {item.requesterNick}
+          {item.durationSeconds > 0 ? ` · ${formatDuration(item.durationSeconds)}` : ''}
           {item.pointsCharged > 0 ? ` · ${item.pointsCharged} pts` : ''}
-          {statusSuffix}
         </StyledMeta>
+        {item.status === 'pending' && (
+          <Button size="small" color="warning" sx={{ display: 'block', px: 0 }} onClick={onConfirm}>
+            {t(item.rejectReason === 'player_unavailable' ? 'mediaInteractive.replace' : 'mediaInteractive.pending')}
+          </Button>
+        )}
       </Box>
       <IconButton
         size="small"

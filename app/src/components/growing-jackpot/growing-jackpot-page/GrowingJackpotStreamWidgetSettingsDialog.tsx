@@ -55,11 +55,6 @@ const StyledLoadingText = styled(Typography)(({ theme }) => ({
   color: theme.palette.text.secondary,
 }))
 
-const StyledFormStack = styled(Stack)(({ theme }) => ({
-  gap: theme.spacing(2),
-  paddingTop: theme.spacing(1),
-}))
-
 const StyledSizeField = styled(TextField)(({ theme }) => ({
   '& .MuiOutlinedInput-root': {
     backgroundColor: theme.palette.background.default,
@@ -178,7 +173,8 @@ export function GrowingJackpotStreamWidgetSettingsDialog(
           </StyledLoadingText>
         ) : (
           <Stack spacing={3}>
-            <StyledFormStack
+            <Stack
+              sx={{ gap: 2, pt: 1 }}
               component="form"
               id="growing-jackpot-widget-settings-form"
               onSubmit={onSubmit}
@@ -218,7 +214,7 @@ export function GrowingJackpotStreamWidgetSettingsDialog(
                   />
                 )}
               />
-            </StyledFormStack>
+            </Stack>
             <GrowingJackpotWidgetThemePresetPicker
               presets={GROWING_JACKPOT_WIDGET_THEME_PRESETS}
               activePresetId={activePresetId}

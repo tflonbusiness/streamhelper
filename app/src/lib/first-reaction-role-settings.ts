@@ -42,7 +42,7 @@ export function resolveFirstReactionRoleSettings(
 }
 
 export function hasEnabledFirstReactionParticipantRole(
-  settings: FirstReactionSettings,
+  settings: Pick<FirstReactionSettings, 'roleSettings'>,
 ): boolean {
   const roles = resolveFirstReactionRoleSettings(settings.roleSettings)
   return FIRST_REACTION_ROLE_IDS.some((roleId) => roles[roleId].enabled)

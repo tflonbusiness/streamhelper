@@ -1,15 +1,18 @@
+import type { colors } from '@/theme/colors'
 import type { SvgIconComponent } from '@mui/icons-material'
-import CardGiftcardIcon from '@mui/icons-material/CardGiftcard'
-import AutorenewIcon from '@mui/icons-material/Autorenew'
-import CasinoIcon from '@mui/icons-material/Casino'
-import YouTubeIcon from '@mui/icons-material/YouTube'
-import BoltIcon from '@mui/icons-material/Bolt'
-import TrendingUpIcon from '@mui/icons-material/TrendingUp'
-import BalanceIcon from '@mui/icons-material/Balance'
-import ApartmentIcon from '@mui/icons-material/Apartment'
-import LockIcon from '@mui/icons-material/Lock'
-import HourglassTopIcon from '@mui/icons-material/HourglassTop'
-import DirectionsRunIcon from '@mui/icons-material/DirectionsRun'
+import {
+  BonusBuyIcon,
+  ChatRollIcon,
+  FirstReactionIcon,
+  GrowingJackpotIcon,
+  MediaInteractiveIcon,
+  PrizeWheelIcon,
+  RedVsBlackIcon,
+  TowerIcon,
+  SafeCrackIcon,
+  LimitIcon,
+  MarathonIcon,
+} from '@/components/modules/WidgetIcons'
 import {
   BONUS_BUY_ROUTE,
   CHAT_ROLL_ROUTE,
@@ -37,6 +40,7 @@ export type ModulePageId =
 export type ModuleCatalogStatus = 'available' | 'coming_soon'
 
 export type ModuleIconVariant =
+  | keyof typeof colors.widget
   | 'primary'
   | 'success'
   | 'warning'
@@ -97,48 +101,48 @@ export const MODULE_CATALOG: ModuleDefinition[] = [
   {
     id: 'bonus-buy',
     status: 'available',
-    icon: CardGiftcardIcon,
-    iconVariant: 'warning',
+    icon: BonusBuyIcon,
+    iconVariant: 'apricot',
     widgetRoute: BONUS_BUY_ROUTE,
     hasToggle: false,
   },
   {
     id: 'prize-spin',
     status: 'available',
-    icon: AutorenewIcon,
-    iconVariant: 'purple',
+    icon: PrizeWheelIcon,
+    iconVariant: 'lilac',
     widgetRoute: PRIZE_SPIN_ROUTE,
     hasToggle: false,
   },
   {
     id: 'chat-roll',
     status: 'available',
-    icon: CasinoIcon,
-    iconVariant: 'info',
+    icon: ChatRollIcon,
+    iconVariant: 'sky',
     widgetRoute: CHAT_ROLL_ROUTE,
     hasToggle: false,
   },
   {
     id: 'media-interactive',
     status: 'available',
-    icon: YouTubeIcon,
-    iconVariant: 'danger',
+    icon: MediaInteractiveIcon,
+    iconVariant: 'rose',
     widgetRoute: MEDIA_INTERACTIVE_ROUTE,
     hasToggle: false,
   },
   {
     id: 'first-reaction',
     status: 'available',
-    icon: BoltIcon,
-    iconVariant: 'warning',
+    icon: FirstReactionIcon,
+    iconVariant: 'lemon',
     widgetRoute: FIRST_REACTION_ROUTE,
     hasToggle: false,
   },
   {
     id: 'growing-jackpot',
     status: 'available',
-    icon: TrendingUpIcon,
-    iconVariant: 'success',
+    icon: GrowingJackpotIcon,
+    iconVariant: 'turquoise',
     widgetRoute: GROWING_JACKPOT_ROUTE,
     hasToggle: false,
   },
@@ -149,31 +153,31 @@ export const COMING_SOON_WIDGET_CATALOG: ModuleDefinition[] = [
   {
     id: 'red-vs-black',
     status: 'coming_soon',
-    icon: BalanceIcon,
+    icon: RedVsBlackIcon,
     iconVariant: 'danger',
   },
   {
     id: 'tower',
     status: 'coming_soon',
-    icon: ApartmentIcon,
+    icon: TowerIcon,
     iconVariant: 'info',
   },
   {
     id: 'safe-crack',
     status: 'coming_soon',
-    icon: LockIcon,
+    icon: SafeCrackIcon,
     iconVariant: 'purple',
   },
   {
     id: 'limit-50',
     status: 'coming_soon',
-    icon: HourglassTopIcon,
+    icon: LimitIcon,
     iconVariant: 'primary',
   },
   {
     id: 'marathon',
     status: 'coming_soon',
-    icon: DirectionsRunIcon,
+    icon: MarathonIcon,
     iconVariant: 'muted',
   },
 ]

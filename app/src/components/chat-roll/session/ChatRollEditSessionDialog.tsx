@@ -108,7 +108,7 @@ export const ChatRollEditSessionDialog = (
   })
 
   return (
-    <Dialog open={props.open} onClose={handleClose} maxWidth="sm" fullWidth>
+    <Dialog className="cr-dialog" open={props.open} onClose={handleClose} maxWidth="sm" fullWidth>
       <DialogTitle>{t('common.edit')}</DialogTitle>
       <DialogContent>
         <Box component="form" id={FORM_ID} onSubmit={onSubmit}>

@@ -56,11 +56,11 @@ export function MediaInteractiveBurnedSection({
           </Alert>
         ) : (
           <>
-            <Stack direction="row" alignItems="baseline" spacing={1.5} sx={{ mt: 2 }}>
-              <Typography variant="h4" sx={{ fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>
+            <Stack direction="row" spacing={1.5} sx={{ mt: 2, alignItems: 'baseline', flexWrap: 'wrap' }}>
+              <Typography variant="h4" sx={{ fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>
                 {(burned?.burnedTotal ?? 0).toLocaleString()}
               </Typography>
-              <Typography variant="body2" color="text.secondary">
+              <Typography variant="body2" color="textSecondary">
                 {t('mediaInteractive.burnedOrdersCount', {
                   count: burned?.orderCount ?? 0,
                 })}

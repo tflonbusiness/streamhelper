@@ -11,7 +11,7 @@ export const SectionDivider = styled(Divider)(({ theme }) => ({
   marginLeft: theme.spacing(-3),
   marginRight: theme.spacing(-3),
   marginTop: theme.spacing(2),
-  marginBottom: theme.spacing(3),
+  marginBottom: theme.spacing(1),
 }))
 
 const StyledHeaderRow = styled(Stack, {
@@ -20,7 +20,7 @@ const StyledHeaderRow = styled(Stack, {
   ({ theme, showDivider, hasDescription }) => ({
     alignItems: hasDescription ? 'flex-start' : 'center',
     justifyContent: 'space-between',
-    marginBottom: showDivider ? 0 : theme.spacing(3),
+    marginBottom: showDivider ? 0 : theme.spacing(2),
   }),
 )
 
@@ -28,22 +28,24 @@ const StyledHeaderMain = styled(Stack, {
   shouldForwardProp: (prop) => prop !== 'hasDescription',
 })<{ hasDescription?: boolean }>(({ theme, hasDescription }) => ({
   flexDirection: 'row',
+  flex: '1 1 min-content',
+  minWidth: 'min(100%, 176px)',
   gap: theme.spacing(1.5),
   alignItems: hasDescription ? 'flex-start' : 'center',
   minHeight: hasDescription ? undefined : 40,
 }))
 
-const StyledHeaderText = styled(Stack)({})
+const StyledHeaderText = styled(Stack)({ minWidth: 0, overflowWrap: 'anywhere' })
 
 const StyledTitle = styled(Typography)<TypographyProps>({
-  fontWeight: 700,
-  fontSize: '1.0625rem',
+  fontWeight: 600,
+  fontSize: '1.125rem',
   lineHeight: 1.25,
-  letterSpacing: '-0.01em',
 })
 
 const StyledDescription = styled(Typography)(({ theme }) => ({
   fontSize: '0.8125rem',
+  marginTop: theme.spacing(0.5),
   lineHeight: 1.5,
   display: 'block',
   whiteSpace: 'normal',
@@ -76,7 +78,8 @@ export function SectionHeader({
     <>
       <StyledHeaderRow
         direction="row"
-        spacing={2}
+        useFlexGap
+        sx={{ flexWrap: 'wrap', gap: 1.5 }}
         showDivider={showDivider}
         hasDescription={hasDescription}
       >

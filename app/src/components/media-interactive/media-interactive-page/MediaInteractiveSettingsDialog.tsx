@@ -5,6 +5,8 @@ import {
   DialogActions,
   DialogContent,
   Divider,
+  FormControlLabel,
+  Switch,
   Slider,
   Stack,
   TextField,
@@ -36,6 +38,8 @@ type MediaInteractiveSettingsDialogProps = {
 }
 
 type SettingsDraft = {
+  youtubeFallback: boolean
+  musicProvider: 'youtube' | 'yandex'
   volume: number
   showVideo: boolean
   overlayWidth: number
@@ -59,6 +63,8 @@ function settingsToDraft(
   settings: NonNullable<ReturnType<typeof useMediaInteractiveSettings>['data']>,
 ): SettingsDraft {
   return {
+    musicProvider: settings.musicProvider ?? 'youtube',
+    youtubeFallback: settings.youtubeFallback ?? true,
     volume: settings.volume,
     showVideo: settings.showVideo,
     overlayWidth: settings.overlayWidth,
@@ -109,8 +115,10 @@ export function MediaInteractiveSettingsDialog({
 
   const handleSave = () => {
     if (!draft) return
-    void mutations.patchSettings.mutateAsync(
+    mutations.patchSettings.mutate(
       {
+        musicProvider: draft.musicProvider,
+        youtubeFallback: draft.youtubeFallback,
         volume: draft.volume,
         showVideo: draft.showVideo,
         overlayWidth: draft.overlayWidth,
@@ -138,7 +146,7 @@ export function MediaInteractiveSettingsDialog({
       </WidgetSettingsDialogTitle>
       <DialogContent>
         {isLoading || !draft ? (
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" color="textSecondary">
             {t('common.loading')}
           </Typography>
         ) : (
@@ -152,14 +160,57 @@ export function MediaInteractiveSettingsDialog({
           >
             <StyledSettingsSectionsRoot>
               <StyledSettingsSection>
+                <StyledSubsectionLabel>{t('mediaInteractive.service')}</StyledSubsectionLabel>
+                <ToggleButtonGroup
+                  exclusive
+                  fullWidth
+                  size="small"
+                  aria-label={t('mediaInteractive.service')}
+                  value={draft.musicProvider}
+                  onChange={(_, value) => {
+                    if (value === 'youtube' || value === 'yandex') {
+                      setDraft({ ...draft, musicProvider: value })
+                    }
+                  }}
+                  sx={{
+                    '& button': { gap: 1, lineHeight: 1.3, minHeight: 44, px: 1, textTransform: 'none' },
+                    '& button.Mui-selected': { color: 'text.primary', bgcolor: 'action.selected' },
+                  }}
+                >
+                  <ToggleButton value="youtube">
+                    <Box component="span" sx={{ color: '#ff6269', fontSize: 16 }} aria-hidden>▶</Box>
+                    YouTube
+                  </ToggleButton>
+                  <ToggleButton value="yandex">
+                    <Box component="span" sx={{ color: '#ffce47', fontSize: 20 }} aria-hidden>✦</Box>
+                    {t('mediaInteractive.yandex')}
+                  </ToggleButton>
+                </ToggleButtonGroup>
+                <Typography variant="body2" color="textSecondary">
+                  {t('mediaInteractive.serviceHint')}
+                </Typography>
+                {draft.musicProvider === 'yandex' && (
+                  <FormControlLabel
+                    sx={{ mr: 0 }}
+                    control={<Switch checked={draft.youtubeFallback}
+                      onChange={(_, checked) => setDraft({ ...draft, youtubeFallback: checked })} />}
+                    label={<Typography variant="body2">{t('mediaInteractive.youtubeFallback')}</Typography>}
+                  />
+                )}
+              </StyledSettingsSection>
+              <Divider />
+              <StyledSettingsSection>
                 <StyledSubsectionLabel>
                   {t('mediaInteractive.settingsSectionPlayback')}
                 </StyledSubsectionLabel>
-                <Stack spacing={1}>
+                {draft.musicProvider === 'yandex' ? (
+                  <Typography variant="body2" color="textSecondary" sx={{ mt: 1 }}>
+                    {t('mediaInteractive.yandexPlayback')}
+                  </Typography>
+                ) : <Stack spacing={1}>
                   <Stack
                     direction="row"
-                    alignItems="baseline"
-                    justifyContent="space-between"
+                    sx={{ alignItems: 'baseline', justifyContent: 'space-between' }}
                     spacing={2}
                   >
                     <Typography
@@ -193,7 +244,7 @@ export function MediaInteractiveSettingsDialog({
                       )
                     }
                   />
-                </Stack>
+                </Stack>}
               </StyledSettingsSection>
 
               <Divider />
@@ -231,7 +282,7 @@ export function MediaInteractiveSettingsDialog({
                       {t('mediaInteractive.overlayModeAudio')}
                     </ToggleButton>
                   </ToggleButtonGroup>
-                  <Typography variant="caption" color="text.secondary">
+                  <Typography variant="caption" color="textSecondary">
                     {draft.showVideo
                       ? t('mediaInteractive.overlayModeVideoHint')
                       : t('mediaInteractive.overlayModeAudioHint')}
@@ -266,7 +317,7 @@ export function MediaInteractiveSettingsDialog({
                       }
                     />
                     {obsBrowserSize ? (
-                      <Typography variant="caption" color="text.secondary">
+                      <Typography variant="caption" color="textSecondary">
                         {t('mediaInteractive.overlayObsBrowserSizeHint', {
                           width: obsBrowserSize.width,
                           height: obsBrowserSize.height,

@@ -1,7 +1,7 @@
 import type { SxProps, Theme } from '@mui/material/styles'
 import { modulePageSectionChromeSx } from '@/lib/module-page-layout'
 
-/** Minimum height of the session workspace row (settings / chat / lists) on large layouts. */
+/** Minimum height of the session workspace row (chat and lists) on large layouts. */
 export const CHAT_ROLL_SESSION_WORKSPACE_MIN_HEIGHT_PX = 480
 
 /** Matches wide `MainContent` vertical padding (spacing 2 top + bottom). */
@@ -17,7 +17,7 @@ export function chatRollSessionPageShellSx(theme: Theme): SxProps<Theme> {
       boxSizing: 'border-box',
       display: 'flex',
       flexDirection: 'column',
-      minHeight: mainContentVerticalInset(theme),
+      height: mainContentVerticalInset(theme),
     },
   }
 }
@@ -25,7 +25,7 @@ export function chatRollSessionPageShellSx(theme: Theme): SxProps<Theme> {
 /** @deprecated Use `modulePageSectionChromeSx` from `@/lib/module-page-layout`. */
 export const chatRollSessionPageChromeSx = modulePageSectionChromeSx
 
-export function chatRollSessionWorkspaceGridSx(theme: Theme): SxProps<Theme> {
+export function chatRollSessionWorkspaceGridSx(theme: Theme) {
   return {
     alignItems: 'stretch',
     width: '100%',
@@ -44,6 +44,7 @@ export function chatRollSessionWorkspaceColumnSx(theme: Theme): SxProps<Theme> {
     flexDirection: 'column',
     minWidth: 0,
     minHeight: 0,
+    height: 'clamp(280px, 48dvh, 460px)',
     [theme.breakpoints.up('lg')]: {
       alignSelf: 'stretch',
       height: '100%',
@@ -51,7 +52,7 @@ export function chatRollSessionWorkspaceColumnSx(theme: Theme): SxProps<Theme> {
   }
 }
 
-/** Session workspace cards (settings, chat, lists) fill the column height. */
+/** Session workspace cards (chat and lists) fill the column height. */
 export const chatRollSessionWorkspaceCardSx: SxProps<Theme> = {
   flex: '1 1 auto',
   minHeight: 0,

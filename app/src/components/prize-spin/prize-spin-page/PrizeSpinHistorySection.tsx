@@ -1,17 +1,4 @@
 import { useTranslation } from 'react-i18next'
-import {
-  Button,
-  Card,
-  CardContent,
-  FormControl,
-  InputLabel,
-  MenuItem,
-  Select,
-  Stack,
-} from '@mui/material'
-import AddIcon from '@mui/icons-material/Add'
-import SensorsIcon from '@mui/icons-material/Sensors'
-import { styled } from '@mui/material/styles'
 import { useEffect, useMemo, useState } from 'react'
 import {
   isPrizeSpinArchived,
@@ -28,7 +15,8 @@ import {
   PRIZE_SPIN_HISTORY_PAGE_SIZE,
 } from '@/components/prize-spin/prize-spin-page/prize-spin-page-utils'
 import { EntitlementNoticesSection } from '@/components/EntitlementNoticesSection'
-import { SectionHeader } from '@/components/SectionHeader'
+import { SessionHistoryFilter } from '@/components/session/SessionHistoryFilter'
+import { SessionHistoryPanel } from '@/components/session/SessionHistoryPanel'
 import {
   hasEntitlementEnvelope,
   isAtSessionCap,
@@ -44,35 +32,6 @@ type PrizeSpinHistorySectionProps = {
 }
 
 const LIVE_PEEK_LIMIT = 50
-
-const StyledCard = styled(Card)(({ theme }) => ({
-  backgroundColor: theme.palette.background.paper,
-  border: '1px solid',
-  borderColor: theme.palette.divider,
-  borderRadius: theme.spacing(1),
-  boxShadow: 'none',
-}))
-
-const StyledCardContent = styled(CardContent)(({ theme }) => ({
-  padding: theme.spacing(3),
-  '&:last-child': {
-    paddingBottom: theme.spacing(3),
-  },
-}))
-
-const StyledContentStack = styled(Stack)(({ theme }) => ({
-  gap: theme.spacing(3),
-}))
-
-const StyledFilterFormControl = styled(FormControl)({
-  minWidth: 140,
-})
-
-const StyledFilterSelect = styled(Select)(({ theme }) => ({
-  '& .MuiOutlinedInput-root': {
-    backgroundColor: theme.palette.background.default,
-  },
-}))
 
 function findLiveRecord(records: PrizeSpinRecord[]): PrizeSpinRecord | null {
   return (
@@ -178,96 +137,61 @@ export const PrizeSpinHistorySection = ({
 
   return (
     <>
-      <StyledCard elevation={0}>
-        <StyledCardContent>
-          <StyledContentStack>
-            <Stack spacing={0} sx={{ width: '100%' }}>
-              <SectionHeader
-                title={t('common.sessionsTitle')}
-                description={t('common.sessionsSectionDescription')}
-                icon={SensorsIcon}
-                iconVariant="warning"
-                action={
-                  <Button
-                    type="button"
-                    variant="contained"
-                    startIcon={<AddIcon fontSize="small" aria-hidden />}
-                    onClick={() => setCreateDialogOpen(true)}
-                    disabled={createSessionDisabled}
-                  >
-                    {t('common.newSession')}
-                  </Button>
-                }
-              />
-              <EntitlementNoticesSection
-                envelope={listEnvelope}
-                module="prizeSpin"
-              />
-            </Stack>
-            {showLiveHero ? (
-              <PrizeSpinHistoryLiveHero
-                record={liveRecord}
-                loading={heroLoading && !liveRecord}
-              />
-            ) : null}
-            <PrizeSpinHistoryList
-              records={listRecords}
-              loading={listLoading}
-              emptyMessage={listEmptyMessage}
-              showArchiveAction={archivedFilter !== 'true'}
-              showGoLiveAction={archivedFilter !== 'true'}
-              showSectionTitle={showLiveHero}
-              copyDisabled={createSessionDisabled}
-              goLiveDisabled={!canGoLiveModuleSession(listEnvelope, 'prizeSpin')}
-              goLivePendingId={
-                goLiveMutation.isPending ? goLiveMutation.variables : undefined
-              }
-              onArchive={setArchiveDialogRecord}
-              onCopy={setCopyDialogRecord}
-              onGoLive={(record) => {
-                goLiveMutation.mutate(record.id, {
-                  onSuccess: () =>
-                    showSuccess(formatPrizeSpinLiveSessionHint(t)),
-                  onError: (error) =>
-                    showError(
-                      error instanceof Error
-                        ? error.message
-                        : t('prizeSpin.couldNotGoLive'),
-                    ),
-                })
-              }}
-              toolbar={
-                <StyledFilterFormControl size="small">
-                  <InputLabel id="prize-spin-archived-filter-label">
-                    {t('common.show')}
-                  </InputLabel>
-                  <StyledFilterSelect
-                    labelId="prize-spin-archived-filter-label"
-                    label={t('common.show')}
-                    value={archivedFilter}
-                    onChange={(event) => {
-                      setArchivedFilter(
-                        event.target.value as PrizeSpinArchivedFilter,
-                      )
-                      setRecordsPage(1)
-                    }}
-                  >
-                    <MenuItem value="false">{t('common.active')}</MenuItem>
-                    <MenuItem value="true">{t('common.archived')}</MenuItem>
-                    <MenuItem value="all">{t('common.all')}</MenuItem>
-                  </StyledFilterSelect>
-                </StyledFilterFormControl>
-              }
-              pagination={{
-                count: recordsTotal,
-                page: recordsPage,
-                onPageChange: setRecordsPage,
-                rowsPerPage: PRIZE_SPIN_HISTORY_PAGE_SIZE,
+      <SessionHistoryPanel
+        hasLiveSession={showLiveHero && Boolean(liveRecord)}
+        createDisabled={createSessionDisabled}
+        onCreate={() => setCreateDialogOpen(true)}
+      >
+        <EntitlementNoticesSection placement="standalone" envelope={listEnvelope} module="prizeSpin" />
+        {showLiveHero ? (
+          <PrizeSpinHistoryLiveHero
+            record={liveRecord}
+            loading={heroLoading && !liveRecord}
+          />
+        ) : null}
+        <PrizeSpinHistoryList
+          records={listRecords}
+          loading={listLoading}
+          emptyMessage={listEmptyMessage}
+          showArchiveAction={archivedFilter !== 'true'}
+          showGoLiveAction={archivedFilter !== 'true'}
+          showSectionTitle={showLiveHero}
+          copyDisabled={createSessionDisabled}
+          goLiveDisabled={!canGoLiveModuleSession(listEnvelope, 'prizeSpin')}
+          goLivePendingId={
+            goLiveMutation.isPending ? goLiveMutation.variables : undefined
+          }
+          onArchive={setArchiveDialogRecord}
+          onCopy={setCopyDialogRecord}
+          onGoLive={(record) => {
+            goLiveMutation.mutate(record.id, {
+              onSuccess: () =>
+                showSuccess(formatPrizeSpinLiveSessionHint(t)),
+              onError: (error) =>
+                showError(
+                  error instanceof Error
+                    ? error.message
+                    : t('prizeSpin.couldNotGoLive'),
+                ),
+            })
+          }}
+          toolbar={
+            <SessionHistoryFilter
+              value={archivedFilter}
+              onChange={(filter) => {
+                setArchivedFilter(filter)
+                setRecordsPage(1)
               }}
             />
-          </StyledContentStack>
-        </StyledCardContent>
-      </StyledCard>
+          }
+          pagination={{
+            count: recordsTotal,
+            page: recordsPage,
+            onPageChange: setRecordsPage,
+            rowsPerPage: PRIZE_SPIN_HISTORY_PAGE_SIZE,
+          }}
+        />
+      </SessionHistoryPanel>
       <PrizeSpinArchiveDialog
         accountId={accountId}
         open={!!archiveDialogRecord}

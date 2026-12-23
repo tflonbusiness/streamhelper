@@ -12,7 +12,7 @@ type AppBrandNameProps = {
 }
 
 const sizeSx = {
-  sidebar: { fontSize: '0.9375rem' },
+  sidebar: { fontSize: '1rem' },
   md: {},
   lg: { fontSize: '2.125rem' },
 } as const
@@ -44,7 +44,7 @@ export function AppBrandName({
       <Box
         component="span"
         sx={{
-          color: colors.brand[500],
+          color: colors.logo,
         }}
       >
         {t('common.appNameHelper')}

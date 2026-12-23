@@ -99,7 +99,7 @@ export function SubscriptionAdminDetailPanel({
               </Typography>
               <Typography
                 variant="body2"
-                color="text.secondary"
+                color="textSecondary"
                 sx={{ maxWidth: 280 }}
               >
                 {t('subscriptionAdmin.emptySelectBody')}
@@ -128,7 +128,7 @@ export function SubscriptionAdminDetailPanel({
                 }}
               >
                 <Stack spacing={0.5}>
-                  <Typography variant="caption" color="text.secondary">
+                  <Typography variant="caption" color="textSecondary">
                     {t('subscriptionAdmin.fieldAccountId')}
                   </Typography>
                   <Typography variant="body2" sx={{ fontWeight: 600 }}>
@@ -136,7 +136,7 @@ export function SubscriptionAdminDetailPanel({
                   </Typography>
                 </Stack>
                 <Stack spacing={0.5}>
-                  <Typography variant="caption" color="text.secondary">
+                  <Typography variant="caption" color="textSecondary">
                     {t('subscriptionAdmin.fieldPlan')}
                   </Typography>
                   <Typography variant="body2" sx={{ fontWeight: 600 }}>
@@ -145,7 +145,7 @@ export function SubscriptionAdminDetailPanel({
                 </Stack>
                 {selected.channelSlug ? (
                   <Stack spacing={0.5}>
-                    <Typography variant="caption" color="text.secondary">
+                    <Typography variant="caption" color="textSecondary">
                       {t('subscriptionAdmin.columnChannel')}
                     </Typography>
                     <Typography variant="body2" sx={{ fontWeight: 600 }}>
@@ -155,7 +155,7 @@ export function SubscriptionAdminDetailPanel({
                 ) : null}
                 {selected.owners.length > 0 ? (
                   <Stack spacing={0.75} sx={{ gridColumn: { sm: '1 / -1' } }}>
-                    <Typography variant="caption" color="text.secondary">
+                    <Typography variant="caption" color="textSecondary">
                       {t('subscriptionAdmin.fieldOwners')}
                     </Typography>
                     <Stack direction="row" spacing={0.5} useFlexGap sx={{ flexWrap: 'wrap' }}>
@@ -173,7 +173,7 @@ export function SubscriptionAdminDetailPanel({
                 ) : null}
                 <Typography
                   variant="caption"
-                  color="text.secondary"
+                  color="textSecondary"
                   sx={{
                     fontFamily: 'monospace',
                     gridColumn: { sm: '1 / -1' },

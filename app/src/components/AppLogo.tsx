@@ -1,21 +1,5 @@
 import Box from '@mui/material/Box'
-import { alpha, type SxProps, type Theme } from '@mui/material/styles'
-import { colors } from '@/theme/colors'
-
-const LOGO_GLOW_FILTER = [
-  `drop-shadow(0 0 8px ${alpha(colors.brand[500], 0.95)})`,
-  `drop-shadow(0 0 18px ${alpha(colors.brand[400], 0.6)})`,
-  `drop-shadow(0 0 28px ${alpha(colors.brand[500], 0.35)})`,
-].join(' ')
-
-export const appLogoImageTransitionSx = {
-  transition: 'transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.22s ease',
-} as const
-
-export const appLogoImageHoverSx = {
-  transform: 'scale(1.1)',
-  filter: LOGO_GLOW_FILTER,
-} as const
+import type { SxProps, Theme } from '@mui/material/styles'
 
 const sizeMap = {
   sidebarCompact: 28,
@@ -32,8 +16,6 @@ export function appLogoSx(sizePx: number): SxProps<Theme> {
     height: sizePx,
     flexShrink: 0,
     display: 'block',
-    ...appLogoImageTransitionSx,
-    '&:hover': appLogoImageHoverSx,
   }
 }
 

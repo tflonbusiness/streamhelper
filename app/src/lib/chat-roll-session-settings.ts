@@ -1,7 +1,4 @@
-import type {
-  ChatRollRecord,
-  PatchChatRollInput,
-} from '@/api/chat-roll'
+import type { ChatRollRecord, RollPresentation, PatchChatRollInput } from '@/api/chat-roll'
 import type { ChatRollRoleId } from '@/lib/chat-roll'
 import type { ChatRollRoleSettings } from '@/api/chat-roll'
 import type { TFunction } from 'i18next'
@@ -11,12 +8,10 @@ export type ChatRollRoleSettingDraft = {
   weight: number | ''
 }
 
-export type ChatRollRoleSettingsDraft = Record<
-  ChatRollRoleId,
-  ChatRollRoleSettingDraft
->
+export type ChatRollRoleSettingsDraft = Record<ChatRollRoleId, ChatRollRoleSettingDraft>
 
 export type ChatRollSessionSettingsDraft = {
+  presentation: RollPresentation
   keyword: string
   widgetKeywordPrefix: string
   combineMode: ChatRollRecord['combineMode']
@@ -58,6 +53,7 @@ export function chatRollSettingsDraftFromRecord(
   record: ChatRollRecord,
 ): ChatRollSessionSettingsDraft {
   return {
+    presentation: record.presentation ?? {},
     keyword: record.keyword,
     widgetKeywordPrefix: record.widgetKeywordPrefix,
     combineMode: record.combineMode,
@@ -75,6 +71,7 @@ export function areChatRollSettingsDraftsEqual(
   a: ChatRollSessionSettingsDraft,
   b: ChatRollSessionSettingsDraft,
 ): boolean {
+  if (JSON.stringify(a.presentation) !== JSON.stringify(b.presentation)) return false
   if (a.keyword !== b.keyword) return false
   if (a.widgetKeywordPrefix !== b.widgetKeywordPrefix) return false
   if (a.combineMode !== b.combineMode) return false
@@ -100,16 +97,13 @@ export function isChatRollSettingsDraftDirty(
   record: ChatRollRecord,
   draft: ChatRollSessionSettingsDraft,
 ): boolean {
-  return !areChatRollSettingsDraftsEqual(
-    draft,
-    chatRollSettingsDraftFromRecord(record),
-  )
+  return !areChatRollSettingsDraftsEqual(draft, chatRollSettingsDraftFromRecord(record))
 }
 
 export function validateChatRollSettingsDraftKeyword(
   draft: ChatRollSessionSettingsDraft,
 ): boolean {
-  return draft.keyword.trim().length > 0
+  return draft.keyword.trim().length > 0 && draft.keyword.trim().length <= 32
 }
 
 export const WIDGET_KEYWORD_PREFIX_MAX_LENGTH = 120
@@ -133,9 +127,7 @@ export function isWinnerResponseSecondsInRange(seconds: number): boolean {
   )
 }
 
-export function parseWinnerResponseSecondsDraftInput(
-  raw: string,
-): number | '' {
+export function parseWinnerResponseSecondsDraftInput(raw: string): number | '' {
   if (raw === '') {
     return ''
   }
@@ -146,9 +138,7 @@ export function parseWinnerResponseSecondsDraftInput(
   return parsed
 }
 
-export function isWinnerResponseSecondsDraftValueValid(
-  value: number | '',
-): boolean {
+export function isWinnerResponseSecondsDraftValueValid(value: number | ''): boolean {
   return typeof value === 'number' && isWinnerResponseSecondsInRange(value)
 }
 
@@ -156,11 +146,7 @@ export const ROLE_WEIGHT_MIN = 0.1
 export const ROLE_WEIGHT_MAX = 100
 
 export function isRoleWeightInRange(weight: number): boolean {
-  return (
-    Number.isFinite(weight) &&
-    weight >= ROLE_WEIGHT_MIN &&
-    weight <= ROLE_WEIGHT_MAX
-  )
+  return Number.isFinite(weight) && weight >= ROLE_WEIGHT_MIN && weight <= ROLE_WEIGHT_MAX
 }
 
 export function parseRoleWeightDraftInput(raw: string): number | '' {
@@ -225,6 +211,8 @@ export function buildChatRollSettingsPatch(
   draft: ChatRollSessionSettingsDraft,
 ): PatchChatRollInput {
   const body: PatchChatRollInput = {}
+  if (JSON.stringify(draft.presentation) !== JSON.stringify(record.presentation ?? {}))
+    body.presentation = draft.presentation
   const trimmedKeyword = draft.keyword.trim()
 
   if (draft.hidePeopleCounts !== (record.hidePeopleCounts ?? false)) {
@@ -253,22 +241,17 @@ export function buildChatRollSettingsPatch(
   ) {
     body.winner_response_seconds = draft.winnerResponseSeconds
   }
-  if (
-    draft.showWinnerResponseInReveal !== record.showWinnerResponseInReveal
-  ) {
+  if (draft.showWinnerResponseInReveal !== record.showWinnerResponseInReveal) {
     body.show_winner_response_in_reveal = draft.showWinnerResponseInReveal
   }
 
-  const roleSettingsChanged = (
-    Object.keys(draft.roleSettings) as ChatRollRoleId[]
-  ).some((roleId) => {
-    const draftRole = draft.roleSettings[roleId]
-    const recordRole = record.roleSettings[roleId]
-    return (
-      draftRole.enabled !== recordRole.enabled ||
-      draftRole.weight !== recordRole.weight
-    )
-  })
+  const roleSettingsChanged = (Object.keys(draft.roleSettings) as ChatRollRoleId[]).some(
+    (roleId) => {
+      const draftRole = draft.roleSettings[roleId]
+      const recordRole = record.roleSettings[roleId]
+      return draftRole.enabled !== recordRole.enabled || draftRole.weight !== recordRole.weight
+    },
+  )
 
   if (roleSettingsChanged && validateChatRollSettingsDraftRoleWeights(draft)) {
     body.role_settings = serializeRoleSettingsDraft(draft.roleSettings)

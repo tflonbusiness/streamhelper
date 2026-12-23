@@ -31,9 +31,9 @@ export function FirstReactionEligibleRolesField(
 
   return (
     <Stack spacing={2.5}>
-      <Stack direction="row" spacing={1} alignItems="center">
+      <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
         <GroupIcon fontSize="small" color="action" aria-hidden />
-        <Typography variant="body2" color="text.secondary">
+        <Typography variant="body2" color="textSecondary">
           {t('firstReaction.eligibleRolesHelper')}
         </Typography>
       </Stack>

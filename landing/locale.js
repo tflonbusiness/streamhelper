@@ -23,9 +23,12 @@
       appNameStream: 'Stream',
       appNameHelper: 'Helper',
       brandName: 'Stream Helper',
-      heroTitle: 'Engage your Kick chat on every stream',
-      heroLead:
-        'Stream Helper gives streamers ready-to-run engagement widgets — Bonus Buy, Prize Wheel, Chat Roll, and more — with OBS overlays your viewers see on stream.',
+      heroTitle: 'Giveaways and games for Kick chat',
+      heroLead: 'Run games, pick winners from chat and show results in OBS.',
+      heroBrowse: 'View widgets',
+      demoTitle: 'Sample giveaway',
+      demoWinner: 'Winner',
+      demoRoll: 'Pick a winner',
       signInKick: 'Sign in with Kick',
       navModules: 'Widgets',
       navPricing: 'Pricing',
@@ -156,9 +159,12 @@
       appNameStream: 'Stream',
       appNameHelper: 'Helper',
       brandName: 'Stream Helper',
-      heroTitle: 'Вовлекайте чат Kick в каждом стриме',
-      heroLead:
-        'Stream Helper — готовые виджеты для стримеров: Bonus Buy, Prize Wheel, Chat Roll и многое другое — с OBS-оверлеями для зрителей.',
+      heroTitle: 'Розыгрыши и игры для чата Kick',
+      heroLead: 'Запускайте игры со зрителями, выбирайте победителей в чате и показывайте результаты в OBS.',
+      heroBrowse: 'Все виджеты',
+      demoTitle: 'Пробный розыгрыш',
+      demoWinner: 'Победитель',
+      demoRoll: 'Выбрать победителя',
       signInKick: 'Войти через Kick',
       navModules: 'Виджеты',
       navPricing: 'Тарифы',
@@ -363,6 +369,8 @@
   function updateLangSelect(locale, strings) {
     var meta = LOCALE_META[locale] || LOCALE_META.en
     var trigger = document.getElementById('lang-select-trigger')
+    var menu = document.querySelector('.nav-toggle')
+    if (menu) menu.setAttribute('aria-label', locale === 'ru' ? 'Меню' : 'Menu')
     var flagEl = document.getElementById('lang-select-flag')
     var codeEl = document.getElementById('lang-select-code')
     if (trigger && strings.langSelectAria) {

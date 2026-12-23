@@ -1,4 +1,3 @@
-import Box from '@mui/material/Box'
 import Stack from '@mui/material/Stack'
 import { styled, alpha } from '@mui/material/styles'
 import { useTranslation } from 'react-i18next'
@@ -29,7 +28,7 @@ type EntitlementNoticesSectionProps = {
   placement?: 'embedded' | 'standalone'
 }
 
-const StyledNoticesBand = styled(Box, {
+const StyledNoticesBand = styled('section', {
   shouldForwardProp: (prop) =>
     prop !== 'severity' &&
     prop !== 'contentInset' &&
@@ -113,7 +112,6 @@ export function EntitlementNoticesSection({
 
   return (
     <StyledNoticesBand
-      component="section"
       severity={severity}
       contentInset={contentInset}
       placement={placement}

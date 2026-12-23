@@ -91,6 +91,8 @@ export const PrizeSpinSessionPage = () => {
 
   useSetBreadcrumbLabel(record ? `${record.title} #${record.id}` : null)
 
+  const theme = useTheme()
+
   if (loading) {
     return <PrizeSpinSessionLoadingState />
   }
@@ -114,7 +116,6 @@ export const PrizeSpinSessionPage = () => {
   const canMutate = canMutateWithEntitlements(envelope)
   const canAddSector = canMutate && !isAtPrizeSpinSectorCap(envelope)
   const editingDisabled = readOnly || !canMutate
-  const theme = useTheme()
 
   return (
     <ModulePageShell moduleId="prize-spin" spacing={0}>
@@ -154,7 +155,7 @@ export const PrizeSpinSessionPage = () => {
             />
           </ModulePageSectionChrome>
         ) : null}
-        <Grid container spacing={3} sx={prizeSpinSessionWorkspaceGridSx(theme)}>
+        <Grid container spacing={2} sx={prizeSpinSessionWorkspaceGridSx(theme)}>
               <Grid
                 size={{ xs: 12, lg: 5 }}
                 sx={prizeSpinSessionWorkspaceColumnSx(theme)}

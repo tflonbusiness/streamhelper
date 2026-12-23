@@ -1,17 +1,4 @@
 import { useTranslation } from 'react-i18next'
-import {
-  Button,
-  Card,
-  CardContent,
-  FormControl,
-  InputLabel,
-  MenuItem,
-  Select,
-  Stack,
-} from '@mui/material'
-import AddIcon from '@mui/icons-material/Add'
-import SensorsIcon from '@mui/icons-material/Sensors'
-import { styled } from '@mui/material/styles'
 import { useEffect, useMemo, useState } from 'react'
 import { type BonusBuyArchivedFilter, type BonusBuyRecord } from '@/api/bonus-buy'
 import {
@@ -31,7 +18,8 @@ import {
   formatBonusBuyLiveSessionHint,
 } from '@/components/bonus-buy/bonus-buy-page/bonus-buy-page-utils'
 import { BonusBuyArchiveSessionDialog } from '@/components/bonus-buy/session/BonusBuyArchiveSessionDialog'
-import { SectionHeader } from '@/components/SectionHeader'
+import { SessionHistoryFilter } from '@/components/session/SessionHistoryFilter'
+import { SessionHistoryPanel } from '@/components/session/SessionHistoryPanel'
 import { useNotification } from '@/context/NotificationContext'
 import { useBonusBuys, useGoLiveBonusBuy } from '@/queries/use-bonus-buy'
 
@@ -40,35 +28,6 @@ type BonusBuyHistorySectionProps = {
 }
 
 const LIVE_PEEK_LIMIT = 50
-
-const StyledCard = styled(Card)(({ theme }) => ({
-  backgroundColor: theme.palette.background.paper,
-  border: '1px solid',
-  borderColor: theme.palette.divider,
-  borderRadius: theme.spacing(1),
-  boxShadow: 'none',
-}))
-
-const StyledCardContent = styled(CardContent)(({ theme }) => ({
-  padding: theme.spacing(3),
-  '&:last-child': {
-    paddingBottom: theme.spacing(3),
-  },
-}))
-
-const StyledContentStack = styled(Stack)(({ theme }) => ({
-  gap: theme.spacing(3),
-}))
-
-const StyledFilterFormControl = styled(FormControl)({
-  minWidth: 140,
-})
-
-const StyledFilterSelect = styled(Select)(({ theme }) => ({
-  '& .MuiOutlinedInput-root': {
-    backgroundColor: theme.palette.background.default,
-  },
-}))
 
 export const BonusBuyHistorySection = ({
   accountId,
@@ -164,94 +123,59 @@ export const BonusBuyHistorySection = ({
 
   return (
     <>
-      <StyledCard elevation={0}>
-        <StyledCardContent>
-          <StyledContentStack>
-            <Stack spacing={0} sx={{ width: '100%' }}>
-              <SectionHeader
-                title={t('common.sessionsTitle')}
-                description={t('common.sessionsSectionDescription')}
-                icon={SensorsIcon}
-                iconVariant="warning"
-                action={
-                  <Button
-                    type="button"
-                    variant="contained"
-                    startIcon={<AddIcon fontSize="small" aria-hidden />}
-                    onClick={() => setCreateDialogOpen(true)}
-                    disabled={createSessionDisabled}
-                  >
-                    {t('common.newSession')}
-                  </Button>
-                }
-              />
-              <EntitlementNoticesSection
-                envelope={listEnvelope}
-                module="bonusBuy"
-              />
-            </Stack>
-            {showLiveHero ? (
-              <BonusBuyHistoryLiveHero
-                record={liveRecord}
-                loading={heroLoading && !liveRecord}
-              />
-            ) : null}
-            <BonusBuyHistoryList
-              records={listRecords}
-              loading={listLoading}
-              emptyMessage={listEmptyMessage}
-              showArchiveAction={archivedFilter !== 'true'}
-              showGoLiveAction={archivedFilter !== 'true'}
-              showSectionTitle={showLiveHero}
-              goLivePendingId={
-                goLiveMutation.isPending ? goLiveMutation.variables : undefined
-              }
-              goLiveDisabled={!canGoLiveModuleSession(listEnvelope, 'bonusBuy')}
-              onArchive={setArchiveDialogRecord}
-              onGoLive={(record) => {
-                goLiveMutation.mutate(record.id, {
-                  onSuccess: () =>
-                    showSuccess(formatBonusBuyLiveSessionHint(t)),
-                  onError: (error) =>
-                    showError(
-                      error instanceof Error
-                        ? error.message
-                        : t('bonusBuy.couldNotGoLive'),
-                    ),
-                })
-              }}
-              toolbar={
-                <StyledFilterFormControl size="small">
-                  <InputLabel id="bonus-buy-archived-filter-label">
-                    {t('common.show')}
-                  </InputLabel>
-                  <StyledFilterSelect
-                    labelId="bonus-buy-archived-filter-label"
-                    label={t('common.show')}
-                    value={archivedFilter}
-                    onChange={(event) => {
-                      setArchivedFilter(
-                        event.target.value as BonusBuyArchivedFilter,
-                      )
-                      setRecordsPage(1)
-                    }}
-                  >
-                    <MenuItem value="false">{t('common.active')}</MenuItem>
-                    <MenuItem value="true">{t('common.archived')}</MenuItem>
-                    <MenuItem value="all">{t('common.all')}</MenuItem>
-                  </StyledFilterSelect>
-                </StyledFilterFormControl>
-              }
-              pagination={{
-                count: recordsTotal,
-                page: recordsPage,
-                onPageChange: setRecordsPage,
-                rowsPerPage: BONUS_BUY_HISTORY_PAGE_SIZE,
+      <SessionHistoryPanel
+        hasLiveSession={showLiveHero && Boolean(liveRecord)}
+        createDisabled={createSessionDisabled}
+        onCreate={() => setCreateDialogOpen(true)}
+      >
+        <EntitlementNoticesSection placement="standalone" envelope={listEnvelope} module="bonusBuy" />
+        {showLiveHero ? (
+          <BonusBuyHistoryLiveHero
+            record={liveRecord}
+            loading={heroLoading && !liveRecord}
+          />
+        ) : null}
+        <BonusBuyHistoryList
+          records={listRecords}
+          loading={listLoading}
+          emptyMessage={listEmptyMessage}
+          showArchiveAction={archivedFilter !== 'true'}
+          showGoLiveAction={archivedFilter !== 'true'}
+          showSectionTitle={showLiveHero}
+          goLivePendingId={
+            goLiveMutation.isPending ? goLiveMutation.variables : undefined
+          }
+          goLiveDisabled={!canGoLiveModuleSession(listEnvelope, 'bonusBuy')}
+          onArchive={setArchiveDialogRecord}
+          onGoLive={(record) => {
+            goLiveMutation.mutate(record.id, {
+              onSuccess: () =>
+                showSuccess(formatBonusBuyLiveSessionHint(t)),
+              onError: (error) =>
+                showError(
+                  error instanceof Error
+                    ? error.message
+                    : t('bonusBuy.couldNotGoLive'),
+                ),
+            })
+          }}
+          toolbar={
+            <SessionHistoryFilter
+              value={archivedFilter}
+              onChange={(filter) => {
+                setArchivedFilter(filter)
+                setRecordsPage(1)
               }}
             />
-          </StyledContentStack>
-        </StyledCardContent>
-      </StyledCard>
+          }
+          pagination={{
+            count: recordsTotal,
+            page: recordsPage,
+            onPageChange: setRecordsPage,
+            rowsPerPage: BONUS_BUY_HISTORY_PAGE_SIZE,
+          }}
+        />
+      </SessionHistoryPanel>
       <BonusBuyArchiveSessionDialog
         accountId={accountId}
         bonusBuyId={archiveDialogRecord?.id ?? 0}

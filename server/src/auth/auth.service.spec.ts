@@ -15,6 +15,7 @@ describe('AuthService', () => {
   let getPrimaryMembership: ReturnType<typeof vi.fn>;
   let revokeModeratorPermanently: ReturnType<typeof vi.fn>;
   let getPrimaryKickChannel: ReturnType<typeof vi.fn>;
+  let database: DatabaseService;
 
   beforeEach(async () => {
     hasActiveCredentials = vi.fn();
@@ -33,6 +34,8 @@ describe('AuthService', () => {
             findUserById,
             getPrimaryMembership,
             getPrimaryKickChannel,
+            listRecentKickMessages: vi.fn(),
+            accountHasSubscriptionAccess: vi.fn(),
             provisionOwnerFromKick: vi.fn(),
             findCredentialByProvider: vi.fn(),
             findAccessLinkUserIdByToken: vi.fn(),
@@ -64,6 +67,25 @@ describe('AuthService', () => {
     }).compile();
 
     service = module.get(AuthService);
+    database = module.get(DatabaseService);
+  });
+
+  it('only reads chat for a member’s linked Kick channel', async () => {
+    vi.mocked(database.hasActiveMembership).mockResolvedValue(true);
+    vi.mocked(database.accountHasSubscriptionAccess).mockResolvedValue(true);
+    getPrimaryKickChannel.mockResolvedValue({ channelId: '44', channelSlug: 'test' });
+    vi.mocked(database.listRecentKickMessages).mockResolvedValue([]);
+    await expect(service.getKickChat(10, 1)).resolves.toEqual({
+      slug: 'test', isMock: false, messages: [],
+    });
+    expect(getPrimaryKickChannel).toHaveBeenCalledWith(10);
+    expect(database.listRecentKickMessages).toHaveBeenCalledWith('44');
+  });
+
+  it('denies access to another account’s chat before reading messages', async () => {
+    vi.mocked(database.hasActiveMembership).mockResolvedValue(false);
+    await expect(service.getKickChat(10, 2)).rejects.toThrow(ForbiddenException);
+    expect(database.listRecentKickMessages).not.toHaveBeenCalled();
   });
 
   it('establishSessionForUserId returns user with account context', async () => {

@@ -2,42 +2,51 @@ import { alpha, type SxProps, type Theme } from '@mui/material/styles'
 
 export const colors = {
   neutral: {
-    950: '#0B0B0F',
-    900: '#121218',
-    850: '#18181F',
-    800: '#1F1F28',
-    700: '#2A2A35',
-    500: '#6E6E7A',
-    400: '#9898A4',
-    300: '#B8B8C2',
-    100: '#EDEDF0',
+    950: '#101216',
+    900: '#1B1E25',
+    850: '#242832',
+    800: '#303541',
+    700: '#414856',
+    500: '#788394',
+    400: '#929DB1',
+    300: '#C2CAD9',
+    100: '#F2F4F8',
   },
+  widget: {
+    apricot: '#FFB761',
+    lilac: '#C3A4FF',
+    sky: '#55D5FF',
+    rose: '#FF92B6',
+    lemon: '#F6E45C',
+    turquoise: '#48E6C5',
+  },
+  logo: '#FFA348',
   brand: {
-    600: '#D48908',
-    500: '#F0A020',
-    400: '#F7BC4F',
+    600: '#3894F5',
+    500: '#71BFFF',
+    400: '#A1D5FF',
   },
   success: {
-    500: '#3ECF8E',
-    400: '#6EE7B7',
+    500: '#47D5A0',
+    400: '#78E5B8',
   },
   live: {
-    500: '#22c55e',
+    500: '#58E1AE',
   },
   error: {
-    500: '#F87171',
-    600: '#EF4444',
+    500: '#FF858C',
+    600: '#F45561',
   },
   warning: {
-    500: '#FBBF24',
+    500: '#FFBA65',
   },
   info: {
-    500: '#56B4F8',
-    400: '#7DD3FC',
+    500: '#62C5F7',
+    400: '#91D9FF',
   },
   purple: {
-    500: '#A78BFA',
-    400: '#C4B5FD',
+    500: '#AE96FF',
+    400: '#C7B5FF',
   },
 } as const
 
@@ -45,7 +54,7 @@ export const cardSx: SxProps<Theme> = {
   bgcolor: 'background.paper',
   border: '1px solid',
   borderColor: 'divider',
-  borderRadius: 2,
+  borderRadius: '20px',
 }
 
 export const inputFieldSx: SxProps<Theme> = {
@@ -76,7 +85,7 @@ export function toneChipSx(color: string): SxProps<Theme> {
     bgcolor: alpha(color, 0.12),
     color,
     border: '1px solid',
-    borderColor: alpha(color, 0.24),
+    borderColor: alpha(color, 0.16),
   }
 }
 

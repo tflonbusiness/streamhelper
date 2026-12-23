@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react'
 import { Card, CardContent } from '@mui/material'
 import MonitorIcon from '@mui/icons-material/Monitor'
 import { SectionHeader } from '@/components/SectionHeader'
@@ -24,12 +23,12 @@ export function StreamWidgetSection(props: StreamWidgetSectionProps) {
 
   return (
     <Card elevation={0} sx={{ ...cardSx, boxShadow: 'none', width: '100%' }}>
-      <CardContent sx={{ p: 3, '&:last-child': { pb: 3 } }}>
+      <CardContent sx={{ p: { xs: 2, sm: 3 }, '&:last-child': { pb: { xs: 2, sm: 3 } } }}>
         <SectionHeader
           title={props.title}
           description={props.description}
           icon={HeaderIcon}
-          iconVariant="info"
+          iconVariant="muted"
           showDivider={false}
         />
         <StreamWidgetLayoutActions {...props} />

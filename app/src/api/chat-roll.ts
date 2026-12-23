@@ -1,11 +1,7 @@
 import { readApiErrorMessage as readErrorMessage } from '@/api/read-api-error-message'
 import i18n from '@/i18n/init-i18n'
 import type { EntitlementEnvelope } from '@/lib/entitlements'
-import type {
-  ChatRollRoleId,
-  ChatRollRoleSetting,
-  WeightCombineMode,
-} from '@/lib/chat-roll'
+import type { ChatRollRoleId, ChatRollRoleSetting, WeightCombineMode } from '@/lib/chat-roll'
 
 const jsonHeaders = {
   'Content-Type': 'application/json',
@@ -17,7 +13,20 @@ export type ChatRollStatus = 'live' | 'off_air' | 'archived'
 
 export type ChatRollRoleSettings = Record<ChatRollRoleId, ChatRollRoleSetting>
 
+export type RollPresentation = {
+  winnerCount?: number
+  sound?: boolean
+  animate?: boolean
+  compact?: boolean
+  chatVisible?: boolean
+  columns?: number[]
+  split?: number
+  filter?: 'all' | 'eligible' | 'inactive' | ChatRollRoleId
+}
+
 export type ChatRollRecord = {
+  settingsVersion?: number
+  presentation?: RollPresentation
   id: number
   accountId: number
   title: string
@@ -59,10 +68,7 @@ export type ChatRollParticipant = {
 }
 
 export type ChatRollWinResponseStatus =
-  | 'pending'
-  | 'confirmed'
-  | 'no_response'
-  | 'not_required'
+  'pending' | 'confirmed' | 'no_response' | 'not_required'
 
 export type ChatRollWin = {
   id: number
@@ -89,6 +95,9 @@ export type ChatRollWidget = {
 }
 
 export type PatchChatRollInput = {
+  settings_version?: number
+  presentation?: RollPresentation
+  reset_settings?: boolean
   title?: string
   keyword?: string
   widget_keyword_prefix?: string
@@ -108,15 +117,11 @@ export type PatchChatRollWidgetInput = {
   height?: number
 }
 
-export function isChatRollArchived(
-  record: Pick<ChatRollRecord, 'status'>,
-): boolean {
+export function isChatRollArchived(record: Pick<ChatRollRecord, 'status'>): boolean {
   return record.status === 'archived'
 }
 
-export function isChatRollReadOnly(
-  record: Pick<ChatRollRecord, 'status'>,
-): boolean {
+export function isChatRollReadOnly(record: Pick<ChatRollRecord, 'status'>): boolean {
   return record.status === 'archived'
 }
 
@@ -124,10 +129,9 @@ export async function fetchChatRoll(
   accountId: number,
   chatRollId: number,
 ): Promise<ChatRollRecordResponse> {
-  const response = await fetch(
-    `/accounts/${accountId}/chat-rolls/${chatRollId}`,
-    { credentials: 'include' },
-  )
+  const response = await fetch(`/accounts/${accountId}/chat-rolls/${chatRollId}`, {
+    credentials: 'include',
+  })
 
   if (!response.ok) {
     throw new Error(await readErrorMessage(response, i18n.t('errors.api.loadChatRoll')))
@@ -191,17 +195,15 @@ export async function patchChatRoll(
   chatRollId: number,
   body: PatchChatRollInput,
 ): Promise<ChatRollRecord> {
-  const response = await fetch(
-    `/accounts/${accountId}/chat-rolls/${chatRollId}`,
-    {
-      method: 'PATCH',
-      credentials: 'include',
-      headers: jsonHeaders,
-      body: JSON.stringify(body),
-    },
-  )
+  const response = await fetch(`/accounts/${accountId}/chat-rolls/${chatRollId}`, {
+    method: 'PATCH',
+    credentials: 'include',
+    headers: jsonHeaders,
+    body: JSON.stringify(body),
+  })
 
   if (!response.ok) {
+    if (response.status === 409) throw new Error(i18n.t('chatRoll.conflict'))
     throw new Error(await readErrorMessage(response, i18n.t('errors.api.updateChatRoll')))
   }
 
@@ -212,18 +214,13 @@ export async function goLiveChatRoll(
   accountId: number,
   chatRollId: number,
 ): Promise<ChatRollRecord> {
-  const response = await fetch(
-    `/accounts/${accountId}/chat-rolls/${chatRollId}/go-live`,
-    {
-      method: 'POST',
-      credentials: 'include',
-    },
-  )
+  const response = await fetch(`/accounts/${accountId}/chat-rolls/${chatRollId}/go-live`, {
+    method: 'POST',
+    credentials: 'include',
+  })
 
   if (!response.ok) {
-    throw new Error(
-      await readErrorMessage(response, i18n.t('errors.api.goLiveChatRoll')),
-    )
+    throw new Error(await readErrorMessage(response, i18n.t('errors.api.goLiveChatRoll')))
   }
 
   return response.json() as Promise<ChatRollRecord>
@@ -233,34 +230,23 @@ export async function deactivateChatRoll(
   accountId: number,
   chatRollId: number,
 ): Promise<ChatRollRecord> {
-  const response = await fetch(
-    `/accounts/${accountId}/chat-rolls/${chatRollId}/deactivate`,
-    {
-      method: 'POST',
-      credentials: 'include',
-    },
-  )
+  const response = await fetch(`/accounts/${accountId}/chat-rolls/${chatRollId}/deactivate`, {
+    method: 'POST',
+    credentials: 'include',
+  })
 
   if (!response.ok) {
-    throw new Error(
-      await readErrorMessage(response, i18n.t('errors.api.deactivateChatRoll')),
-    )
+    throw new Error(await readErrorMessage(response, i18n.t('errors.api.deactivateChatRoll')))
   }
 
   return response.json() as Promise<ChatRollRecord>
 }
 
-export async function archiveChatRoll(
-  accountId: number,
-  chatRollId: number,
-): Promise<void> {
-  const response = await fetch(
-    `/accounts/${accountId}/chat-rolls/${chatRollId}`,
-    {
-      method: 'DELETE',
-      credentials: 'include',
-    },
-  )
+export async function archiveChatRoll(accountId: number, chatRollId: number): Promise<void> {
+  const response = await fetch(`/accounts/${accountId}/chat-rolls/${chatRollId}`, {
+    method: 'DELETE',
+    credentials: 'include',
+  })
 
   if (!response.ok) {
     throw new Error(await readErrorMessage(response, i18n.t('errors.api.archiveSession')))
@@ -323,10 +309,9 @@ export async function fetchChatRollWins(
   accountId: number,
   chatRollId: number,
 ): Promise<ChatRollWin[]> {
-  const response = await fetch(
-    `/accounts/${accountId}/chat-rolls/${chatRollId}/wins`,
-    { credentials: 'include' },
-  )
+  const response = await fetch(`/accounts/${accountId}/chat-rolls/${chatRollId}/wins`, {
+    credentials: 'include',
+  })
 
   if (!response.ok) {
     throw new Error(await readErrorMessage(response, i18n.t('errors.api.loadWinners')))
@@ -358,13 +343,10 @@ export async function deleteAllChatRollWins(
   accountId: number,
   chatRollId: number,
 ): Promise<void> {
-  const response = await fetch(
-    `/accounts/${accountId}/chat-rolls/${chatRollId}/wins`,
-    {
-      method: 'DELETE',
-      credentials: 'include',
-    },
-  )
+  const response = await fetch(`/accounts/${accountId}/chat-rolls/${chatRollId}/wins`, {
+    method: 'DELETE',
+    credentials: 'include',
+  })
 
   if (!response.ok) {
     throw new Error(await readErrorMessage(response, i18n.t('errors.api.clearWinners')))
@@ -374,25 +356,21 @@ export async function deleteAllChatRollWins(
 export async function rollChatRoll(
   accountId: number,
   chatRollId: number,
-): Promise<ChatRollWin> {
-  const response = await fetch(
-    `/accounts/${accountId}/chat-rolls/${chatRollId}/roll`,
-    {
-      method: 'POST',
-      credentials: 'include',
-    },
-  )
-
-  if (!response.ok) {
+  count: number,
+): Promise<ChatRollWin[]> {
+  const response = await fetch(`/accounts/${accountId}/chat-rolls/${chatRollId}/roll`, {
+    method: 'POST',
+    credentials: 'include',
+    headers: jsonHeaders,
+    body: JSON.stringify({ count }),
+  })
+  if (!response.ok)
     throw new Error(await readErrorMessage(response, i18n.t('errors.api.roll')))
-  }
-
-  return response.json() as Promise<ChatRollWin>
+  const result: ChatRollWin | { wins: ChatRollWin[] } = await response.json()
+  return 'wins' in result ? result.wins : [result]
 }
 
-export async function fetchChatRollWidget(
-  accountId: number,
-): Promise<ChatRollWidget> {
+export async function fetchChatRollWidget(accountId: number): Promise<ChatRollWidget> {
   const response = await fetch(`/accounts/${accountId}/chat-roll-widget`, {
     credentials: 'include',
   })
@@ -416,17 +394,16 @@ export async function patchChatRollWidget(
   })
 
   if (!response.ok) {
-    throw new Error(await readErrorMessage(response, i18n.t('errors.api.saveChatRollWidgetSettings')))
+    throw new Error(
+      await readErrorMessage(response, i18n.t('errors.api.saveChatRollWidgetSettings')),
+    )
   }
 
   return response.json() as Promise<ChatRollWidget>
 }
 
 export type ChatRollPublicWidgetUnavailableReason =
-  | 'no_live_session'
-  | 'no_sessions'
-  | 'subscription_expired'
-  | 'entitlement_over_limit'
+  'no_live_session' | 'no_sessions' | 'subscription_expired' | 'entitlement_over_limit'
 
 export type ChatRollPublicWidgetActiveRecord = {
   id: number

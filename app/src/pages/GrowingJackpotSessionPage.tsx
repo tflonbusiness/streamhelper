@@ -144,7 +144,7 @@ export function GrowingJackpotSessionPage() {
             }
           />
         </ModulePageSectionChrome>
-        <Grid container spacing={3} alignItems="flex-start" sx={{ width: '100%' }}>
+        <Grid container spacing={3} sx={{ alignItems: 'flex-start', width: '100%' }}>
           <Grid size={{ xs: 12, lg: 8 }}>
             <ColumnStack>
               <GrowingJackpotRoundSection

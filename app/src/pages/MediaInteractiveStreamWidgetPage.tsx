@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { Box, Typography } from '@mui/material'
-import { notifyMediaInteractiveTrackComplete } from '@/api/media-interactive'
+import { notifyMediaInteractiveTrackComplete, recoverUnavailableTrack } from '@/api/media-interactive'
+import { YandexMusicPlayer } from '@/components/media-interactive/YandexMusicPlayer'
 import { MediaInteractiveVideoOverlayShell } from '@/components/media-interactive/MediaInteractiveVideoOverlayShell'
 import { StreamWidgetMessage } from '@/components/widget/StreamWidgetMessage'
 import { usePinWidgetUiEnglish, widgetUiCopy } from '@/i18n/widget-ui'
@@ -72,11 +73,14 @@ function loadYoutubeApi(): Promise<void> {
       script.src = 'https://www.youtube.com/iframe_api'
       document.head.appendChild(script)
     }
+    const deadline = Date.now() + 15000
     const waitForYt = () => {
       if (window.YT?.Player) {
         finish()
+      } else if (Date.now() < deadline) {
+        window.setTimeout(waitForYt, 150)
       } else {
-        window.requestAnimationFrame(waitForYt)
+        resolve()
       }
     }
     waitForYt()
@@ -123,7 +127,7 @@ export function MediaInteractiveStreamWidgetPage() {
   const accountUcid =
     ucid && UUID_REGEX.test(ucid) ? ucid : null
 
-  const { data: view, isPending, isError } =
+  const { data: view, isPending, isError, refetch } =
     usePublicMediaInteractiveWidget(accountUcid)
   const playerRef = useRef<YtPlayer | null>(null)
   const [playerHostEl, setPlayerHostEl] = useState<HTMLDivElement | null>(null)
@@ -138,7 +142,21 @@ export function MediaInteractiveStreamWidgetPage() {
     volume: 80,
   })
 
-  const isActive = view?.status === 'active'
+  const track = view?.status === 'active' ? view.playback.nowPlaying : null
+  const youtubeOrderId = track?.youtubeVideoId ? track.id : null
+  const finishOrder = useCallback((itemId: number, failed = false) => {
+    if (!accountUcid) return
+    const send = () => notifyMediaInteractiveTrackComplete(accountUcid, itemId, failed, track?.provider)
+    void send().catch(send).then(() => refetch()).catch(() => {
+      console.warn('Could not confirm media order', itemId)
+    })
+  }, [accountUcid, refetch, track?.provider])
+
+  const recover = useCallback(async (itemId: number) => {
+    if (!accountUcid) return
+    await recoverUnavailableTrack(accountUcid, itemId)
+    await refetch()
+  }, [accountUcid, refetch])
 
   const obsViewport = useMemo(() => {
     if (!view || view.status !== 'active') {
@@ -158,7 +176,7 @@ export function MediaInteractiveStreamWidgetPage() {
   useObsBrowserSourceLayout(obsViewport)
 
   useEffect(() => {
-    if (!isActive || !accountUcid || !playerHostEl) {
+    if (!youtubeOrderId || !playerHostEl) {
       return
     }
     const host = playerHostEl
@@ -171,7 +189,10 @@ export function MediaInteractiveStreamWidgetPage() {
       if (playerRef.current) {
         return
       }
-      playerRef.current = new window.YT.Player(host, {
+      // YouTube replaces its mount node. Keep the React-owned host intact.
+      const mount = document.createElement('div')
+      host.replaceChildren(mount)
+      playerRef.current = new window.YT.Player(mount, {
         height: String(YT_MIN_HEIGHT),
         width: String(YT_MIN_WIDTH),
         playerVars: {
@@ -192,9 +213,20 @@ export function MediaInteractiveStreamWidgetPage() {
               setPlayerReady(true)
             }
           },
+          onAutoplayBlocked: () => {
+            if (!cancelled && playerRef.current && !playbackIntentRef.current.paused) {
+              tryMutedPlay(playerRef.current)
+            }
+          },
+          onError: (event: { data: number }) => {
+            if (!cancelled && [2, 100, 101, 150].includes(event.data)) {
+              finishOrder(youtubeOrderId, true)
+            }
+          },
           onStateChange: (event: { data: number }) => {
-            if (event.data === YT_ENDED && accountUcid) {
-              void notifyMediaInteractiveTrackComplete(accountUcid)
+            if (cancelled) return
+            if (event.data === YT_ENDED) {
+              finishOrder(youtubeOrderId)
               return
             }
             const player = playerRef.current
@@ -229,7 +261,7 @@ export function MediaInteractiveStreamWidgetPage() {
       setPlayerReady(false)
       loadedVideoIdRef.current = null
     }
-  }, [isActive, accountUcid, playerHostEl])
+  }, [youtubeOrderId, finishOrder, playerHostEl])
 
   const drivePlayerFromView = useCallback(() => {
     if (!playerReady || view?.status !== 'active' || !playerRef.current) {
@@ -268,7 +300,7 @@ export function MediaInteractiveStreamWidgetPage() {
 
     if (loadedVideoIdRef.current !== videoId) {
       loadedVideoIdRef.current = videoId
-      tryMutedPlay(player)
+      unlockPlayerAudio(player, volume)
       player.loadVideoById(videoId)
       return
     }
@@ -340,7 +372,7 @@ export function MediaInteractiveStreamWidgetPage() {
 
   if (view.status === 'unavailable') {
     return (
-      <Typography variant="body2" color="text.secondary" sx={{ p: 2 }}>
+      <Typography variant="body2" color="textSecondary" sx={{ p: 2 }}>
         {view.reason === 'subscription_expired'
           ? publicWidgetUnavailableMessage(
               'mediaInteractive',
@@ -368,6 +400,18 @@ export function MediaInteractiveStreamWidgetPage() {
 
   return (
     <Box sx={obsBrowserSourceBoxSx(viewport)}>
+      {np?.provider === 'yandex' ? (
+        <YandexMusicPlayer
+          key={np.id}
+          track={np}
+          width={viewport.width}
+          height={showVideo ? view.settings.overlayHeight : viewport.height}
+          showVideo={showVideo}
+          paused={view.playback.paused}
+          onFinish={finishOrder}
+          onUnavailable={recover}
+        />
+      ) : (
       <MediaInteractiveVideoOverlayShell
         showVideo={showVideo}
         width={view.settings.overlayWidth}
@@ -377,6 +421,7 @@ export function MediaInteractiveStreamWidgetPage() {
         paused={view.playback.paused}
         playerHostRef={handlePlayerHostRef}
       />
+      )}
     </Box>
   )
 }

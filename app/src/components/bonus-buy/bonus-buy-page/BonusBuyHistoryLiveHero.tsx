@@ -1,7 +1,6 @@
-import { Box, Skeleton, Stack, Typography } from '@mui/material'
+import { Box, Skeleton, Typography } from '@mui/material'
 import { alpha, styled } from '@mui/material/styles'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router-dom'
 import type { BonusBuyRecord } from '@/api/bonus-buy'
 import {
   formatBonusBuyDateTime,
@@ -11,74 +10,22 @@ import { bonusBuyHistoryStatusChip } from '@/components/bonus-buy/bonus-buy-page
 import { ChatRollSessionIdBadge } from '@/components/chat-roll/session/ChatRollSessionIdBadge'
 import { OpenSessionButton } from '@/components/OpenSessionButton'
 import { bonusBuySessionRoute } from '@/lib/routes'
-import { moduleLiveHeroCardSx } from '@/lib/module-page-chrome'
+import {
+  SessionMeta,
+  StyledHeroCard,
+  StyledHeroSection,
+  StyledHeroTitle,
+  StyledSectionLabel,
+  StyledTitleLink,
+  StyledTitleMain,
+  StyledTitleRow,
+} from '@/components/session/liveSessionStyles'
 import { colors } from '@/theme/colors'
 
 type BonusBuyHistoryLiveHeroProps = {
   record: BonusBuyRecord | null
   loading?: boolean
 }
-
-const StyledHeroSection = styled(Stack)(({ theme }) => ({
-  gap: theme.spacing(1.5),
-}))
-
-const StyledSectionLabel = styled(Typography)(({ theme }) => ({
-  fontSize: '0.6875rem',
-  fontWeight: 600,
-  letterSpacing: '0.06em',
-  textTransform: 'uppercase',
-  color: theme.palette.text.secondary,
-}))
-
-const StyledHeroCard = styled(Stack, {
-  shouldForwardProp: (prop) => prop !== 'empty',
-})<{ empty?: boolean }>(({ theme, empty }) => ({
-  padding: theme.spacing(2),
-  paddingLeft: empty ? theme.spacing(2) : theme.spacing(2.5),
-  gap: theme.spacing(1),
-  ...(moduleLiveHeroCardSx('warning', theme, empty) as object),
-  '& > *': {
-    position: 'relative',
-    zIndex: 1,
-  },
-}))
-
-const StyledTitleRow = styled(Stack)(({ theme }) => ({
-  flexDirection: 'row',
-  alignItems: 'center',
-  justifyContent: 'space-between',
-  gap: theme.spacing(1.5),
-}))
-
-const StyledTitleMain = styled(Box)({
-  flex: 1,
-  minWidth: 0,
-  display: 'flex',
-  alignItems: 'center',
-  gap: 8,
-})
-
-const StyledTitleLink = styled(Link)(({ theme }) => ({
-  flex: 1,
-  minWidth: 0,
-  textDecoration: 'none',
-  color: 'inherit',
-  borderRadius: theme.shape.borderRadius,
-  '&:focus-visible': {
-    outline: `2px solid ${theme.palette.primary.main}`,
-    outlineOffset: 2,
-  },
-}))
-
-const StyledHeroTitle = styled(Typography)({
-  fontWeight: 600,
-  fontSize: '1rem',
-  lineHeight: 1.35,
-  overflow: 'hidden',
-  textOverflow: 'ellipsis',
-  whiteSpace: 'nowrap',
-})
 
 const StyledBalanceRow = styled(Box)(({ theme }) => ({
   display: 'flex',
@@ -99,19 +46,11 @@ const StyledBalanceValue = styled('span')(({ theme }) => ({
   overflow: 'hidden',
   textOverflow: 'ellipsis',
   whiteSpace: 'nowrap',
-  fontSize: '0.9375rem',
+  fontSize: '1.125rem',
   fontWeight: 600,
   lineHeight: 1.35,
-  color: theme.palette.text.primary,
-  padding: theme.spacing(0.375, 1),
-  borderRadius: theme.shape.borderRadius,
-  backgroundColor: alpha(theme.palette.primary.main, 0.12),
-}))
-
-const StyledMeta = styled(Typography)(({ theme }) => ({
-  fontSize: '0.75rem',
-  color: theme.palette.text.secondary,
-  lineHeight: 1.4,
+  color: theme.palette.primary.light,
+  fontVariantNumeric: 'tabular-nums',
 }))
 
 const StyledHint = styled(Typography)(({ theme }) => ({
@@ -168,18 +107,18 @@ export function BonusBuyHistoryLiveHero({
               {formatBonusBuyUsd(record.startBalance, record.currencyCode)}
             </StyledBalanceValue>
           </StyledBalanceRow>
-          <StyledMeta>
+          <SessionMeta>
             {t('bonusBuy.historyCardMeta', {
               author: record.createdByName,
               created: formatBonusBuyDateTime(record.createdAt),
             })}
-          </StyledMeta>
+          </SessionMeta>
           <StyledHint>{t('bonusBuy.historyLiveHint')}</StyledHint>
           <StyledCardActions>
             <OpenSessionButton
               to={bonusBuySessionRoute(record.id)}
-              variant="outlined"
-              size="small"
+              variant="contained"
+              size="medium"
               fullWidth={false}
               aria-label={t('table.openAria', { title: record.name })}
             />
