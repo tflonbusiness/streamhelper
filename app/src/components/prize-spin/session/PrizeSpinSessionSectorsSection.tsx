@@ -1,8 +1,6 @@
+import { CreateGlyph as AddIcon, BalanceGlyph as BalanceIcon, DistributionGlyph as PieChartIcon } from '@/components/Icons'
 import { Button, Stack, Typography } from '@mui/material'
 import { useTranslation } from 'react-i18next'
-import AddIcon from '@mui/icons-material/Add'
-import BalanceIcon from '@mui/icons-material/Balance'
-import PieChartIcon from '@mui/icons-material/PieChart'
 import { styled } from '@mui/material/styles'
 import { useCallback, useMemo, useState } from 'react'
 import type { PrizeSpinSector } from '@/api/prize-spin'
@@ -55,7 +53,7 @@ const WinPercentTotal = styled(Typography, {
   shouldForwardProp: (prop) => prop !== '$tone',
 })<{ $tone: WinPercentTotalTone }>(({ theme, $tone }) => ({
   marginBottom: theme.spacing(1.5),
-  fontWeight: 700,
+  fontWeight: 600,
   fontSize: '0.9375rem',
   letterSpacing: '-0.01em',
   fontVariantNumeric: 'tabular-nums',

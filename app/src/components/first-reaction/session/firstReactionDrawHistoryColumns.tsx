@@ -1,5 +1,5 @@
+import { DeleteGlyph as DeleteIcon } from '@/components/Icons'
 import { IconButton, Stack, TableSortLabel, Typography } from '@mui/material'
-import DeleteIcon from '@mui/icons-material/Delete'
 import { styled, type Theme } from '@mui/material/styles'
 import type { TFunction } from 'i18next'
 import type { FirstReactionDraw } from '@/api/first-reaction'
@@ -17,7 +17,7 @@ import type {
 import { formatDateTime } from '@/lib/format-date-time'
 
 const KeywordCell = styled(Typography)(({ theme }) => ({
-  fontWeight: 700,
+  fontWeight: 600,
   letterSpacing: '-0.02em',
   fontVariantNumeric: 'tabular-nums',
   color: theme.palette.text.primary,

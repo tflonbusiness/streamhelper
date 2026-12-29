@@ -1,5 +1,4 @@
-import AddIcon from '@mui/icons-material/Add'
-import LayersOutlinedIcon from '@mui/icons-material/LayersOutlined'
+import { CreateGlyph as AddIcon, StackGlyph as LayersOutlinedIcon } from '@/components/Icons'
 import { Button, Card, Stack } from '@mui/material'
 import { useTranslation } from 'react-i18next'
 import { SectionHeader } from '@/components/SectionHeader'

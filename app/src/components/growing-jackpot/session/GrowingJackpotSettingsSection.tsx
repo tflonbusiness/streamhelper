@@ -1,5 +1,4 @@
-import SaveIcon from '@mui/icons-material/Save'
-import SettingsIcon from '@mui/icons-material/Settings'
+import { SaveGlyph as SaveIcon, SettingsGlyph as SettingsIcon } from '@/components/Icons'
 import { Alert, TextField } from '@mui/material'
 import { useTranslation } from 'react-i18next'
 import type { FirstReactionSettings } from '@/api/first-reaction'

@@ -1,10 +1,10 @@
+import { LockGlyph as LockOutlinedIcon } from '@/components/Icons'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
 import Card from '@mui/material/Card'
 import CardContent from '@mui/material/CardContent'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
-import LockOutlinedIcon from '@mui/icons-material/LockOutlined'
 import { alpha, useTheme } from '@mui/material/styles'
 import { useTranslation } from 'react-i18next'
 import { Link as RouterLink } from 'react-router-dom'
@@ -50,7 +50,7 @@ export function DashboardSubscriptionExpiredState({
               <Typography
                 variant="h5"
                 component="h2"
-                sx={{ fontWeight: 700, letterSpacing: '-0.02em', lineHeight: 1.2 }}
+                sx={{ fontWeight: 600, letterSpacing: '-0.02em', lineHeight: 1.2 }}
               >
                 {t('subscription.trialExpiredTitle')}
               </Typography>

@@ -31,39 +31,40 @@ const widgetThemeProps = {
 }
 
 const cellProps = {
-  shouldForwardProp: (prop: string) =>
-    prop !== 'widgetTheme' && prop !== 'cellHeight',
+  shouldForwardProp: (prop: string) => prop !== 'widgetTheme' && prop !== 'cellHeight',
 }
 
 const textColorProps = {
   shouldForwardProp: (prop: string) => prop !== 'textColor',
 }
 
-export const StyledWidgetCard = styled(Box, widgetThemeProps)<WidgetThemeProp>(
-  ({ widgetTheme }) => ({
-    width: widgetTheme.width,
-    height: widgetTheme.height,
-    minWidth: widgetTheme.width,
-    minHeight: widgetTheme.height,
-    maxWidth: widgetTheme.width,
-    maxHeight: widgetTheme.height,
-    backgroundColor: widgetTheme.backgroundColor,
-    border: `1px solid ${widgetTheme.borderColor}`,
-    borderRadius: `${widgetTheme.borderRadius}px`,
-    padding: `${widgetTheme.padding}px`,
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '10px',
-    overflow: 'hidden',
-    fontFamily: widgetTheme.fontFamily,
-    flexShrink: 0,
-    boxSizing: 'border-box',
-  }),
-)
+export const StyledWidgetCard = styled(
+  Box,
+  widgetThemeProps,
+)<WidgetThemeProp>(({ widgetTheme }) => ({
+  width: widgetTheme.width,
+  height: widgetTheme.height,
+  minWidth: widgetTheme.width,
+  minHeight: widgetTheme.height,
+  maxWidth: widgetTheme.width,
+  maxHeight: widgetTheme.height,
+  backgroundColor: widgetTheme.backgroundColor,
+  border: `1px solid ${widgetTheme.borderColor}`,
+  borderRadius: `${widgetTheme.borderRadius}px`,
+  padding: `${widgetTheme.padding}px`,
+  display: 'flex',
+  flexDirection: 'column',
+  gap: '10px',
+  overflow: 'hidden',
+  fontFamily: widgetTheme.fontFamily,
+  flexShrink: 0,
+  boxSizing: 'border-box',
+}))
 
-export const StyledWidgetCell = styled(Box, cellProps)<
-  WidgetThemeProp & CellHeightProp
->(({ widgetTheme, cellHeight }) => ({
+export const StyledWidgetCell = styled(
+  Box,
+  cellProps,
+)<WidgetThemeProp & CellHeightProp>(({ widgetTheme, cellHeight }) => ({
   backgroundColor: widgetTheme.surfaceColor,
   border: `1px solid ${BORDER_SUBTLE}`,
   borderRadius: '12px',
@@ -123,25 +124,27 @@ export const StyledHeaderTitle = styled(Typography)({
   whiteSpace: 'nowrap',
 })
 
-export const StyledSlotCountPill = styled(Box, widgetThemeProps)<WidgetThemeProp>(
-  ({ widgetTheme }) => ({
-    display: 'flex',
-    alignItems: 'center',
-    gap: '6px',
-    flexShrink: 0,
-    backgroundColor: widgetTheme.surfaceColor,
-    border: `1px solid ${widgetTheme.borderColor}`,
-    borderRadius: '8px',
-    paddingLeft: '8px',
-    paddingRight: '8px',
-    paddingTop: '4px',
-    paddingBottom: '4px',
-  }),
-)
+export const StyledSlotCountPill = styled(
+  Box,
+  widgetThemeProps,
+)<WidgetThemeProp>(({ widgetTheme }) => ({
+  display: 'flex',
+  alignItems: 'center',
+  gap: '6px',
+  flexShrink: 0,
+  backgroundColor: widgetTheme.surfaceColor,
+  border: `1px solid ${widgetTheme.borderColor}`,
+  borderRadius: '8px',
+  paddingLeft: '8px',
+  paddingRight: '8px',
+  paddingTop: '4px',
+  paddingBottom: '4px',
+}))
 
-export const StyledSlotCountIcon = styled(BonusBuyWidgetGiftIcon, textColorProps)<
-  TextColorProp
->(({ textColor }) => ({
+export const StyledSlotCountIcon = styled(
+  BonusBuyWidgetGiftIcon,
+  textColorProps,
+)<TextColorProp>(({ textColor }) => ({
   fontSize: 22,
   color: textColor,
 }))
@@ -168,9 +171,10 @@ export const StyledStatsAverageXCell = styled(StyledWidgetCell)({
   flexShrink: 0,
 })
 
-export const StyledAccentIcon = styled(BonusBuyWidgetBasketIcon, textColorProps)<
-  TextColorProp
->(({ textColor }) => ({
+export const StyledAccentIcon = styled(
+  BonusBuyWidgetBasketIcon,
+  textColorProps,
+)<TextColorProp>(({ textColor }) => ({
   fontSize: 36,
   flexShrink: 0,
   color: textColor,
@@ -192,9 +196,10 @@ export const StyledStatValue = styled(Typography)({
   whiteSpace: 'nowrap',
 })
 
-export const StyledStatValueProfit = styled(StyledStatValue, textColorProps)<
-  TextColorProp
->(({ textColor }) => ({
+export const StyledStatValueProfit = styled(
+  StyledStatValue,
+  textColorProps,
+)<TextColorProp>(({ textColor }) => ({
   color: textColor,
 }))
 
@@ -207,21 +212,23 @@ export const StyledStatDivider = styled('span')({
   userSelect: 'none',
 })
 
-export const StyledAverageXIcon = styled('span', textColorProps)<TextColorProp>(
-  ({ textColor }) => ({
-    display: 'inline-flex',
-    flexShrink: 0,
+export const StyledAverageXIcon = styled(
+  'span',
+  textColorProps,
+)<TextColorProp>(({ textColor }) => ({
+  display: 'inline-flex',
+  flexShrink: 0,
+  fontSize: 36,
+  color: textColor,
+  '& svg': {
     fontSize: 36,
-    color: textColor,
-    '& svg': {
-      fontSize: 36,
-    },
-  }),
-)
+  },
+}))
 
-export const StyledAverageXValue = styled(Typography, textColorProps)<
-  TextColorProp
->(({ textColor }) => ({
+export const StyledAverageXValue = styled(
+  Typography,
+  textColorProps,
+)<TextColorProp>(({ textColor }) => ({
   marginLeft: '10px',
   fontWeight: 600,
   fontSize: '28px',
@@ -244,20 +251,21 @@ type TitleOnlyCenteredProp = {
 /** Matches two-line title + provider block so single-line titles stay vertically centered. */
 const WIDGET_TITLE_BLOCK_MIN_HEIGHT = 44
 
-export const StyledBestWinInfo = styled(Box, titleOnlyCenterProps)<TitleOnlyCenteredProp>(
-  ({ titleOnlyCentered }) => ({
-    flex: 1,
-    marginLeft: '10px',
-    minWidth: 0,
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '1px',
-    ...(titleOnlyCentered && {
-      justifyContent: 'center',
-      minHeight: WIDGET_TITLE_BLOCK_MIN_HEIGHT,
-    }),
+export const StyledBestWinInfo = styled(
+  Box,
+  titleOnlyCenterProps,
+)<TitleOnlyCenteredProp>(({ titleOnlyCentered }) => ({
+  flex: 1,
+  marginLeft: '10px',
+  minWidth: 0,
+  display: 'flex',
+  flexDirection: 'column',
+  gap: '1px',
+  ...(titleOnlyCentered && {
+    justifyContent: 'center',
+    minHeight: WIDGET_TITLE_BLOCK_MIN_HEIGHT,
   }),
-)
+}))
 
 export const StyledBestWinName = styled(Typography)({
   fontWeight: 600,
@@ -269,12 +277,13 @@ export const StyledBestWinName = styled(Typography)({
   whiteSpace: 'nowrap',
 })
 
-export const StyledMutedText = styled(Typography, textColorProps)<TextColorProp>(
-  ({ textColor }) => ({
-    fontSize: '18px',
-    color: textColor,
-  }),
-)
+export const StyledMutedText = styled(
+  Typography,
+  textColorProps,
+)<TextColorProp>(({ textColor }) => ({
+  fontSize: '18px',
+  color: textColor,
+}))
 
 export const StyledBestWinProvider = styled(StyledMutedText)({
   lineHeight: 1.2,
@@ -310,16 +319,17 @@ export const StyledBestXValueTrack = styled(Box)({
   },
 })
 
-export const StyledBestXValueItem = styled(Typography, textColorProps)<TextColorProp>(
-  ({ textColor }) => ({
-    height: 32,
-    lineHeight: '32px',
-    fontWeight: 600,
-    fontSize: '26px',
-    color: textColor,
-    flexShrink: 0,
-  }),
-)
+export const StyledBestXValueItem = styled(
+  Typography,
+  textColorProps,
+)<TextColorProp>(({ textColor }) => ({
+  height: 32,
+  lineHeight: '32px',
+  fontWeight: 600,
+  fontSize: '26px',
+  color: textColor,
+  flexShrink: 0,
+}))
 
 export const StyledLiveCell = styled(StyledWidgetCell)({
   position: 'relative',
@@ -330,17 +340,18 @@ export const StyledLiveCell = styled(StyledWidgetCell)({
   paddingRight: '13px',
 })
 
-export const StyledLiveAccentBar = styled(Box, textColorProps)<TextColorProp>(
-  ({ textColor }) => ({
-    position: 'absolute',
-    left: 0,
-    top: -2,
-    bottom: -1,
-    width: 8,
-    backgroundColor: textColor,
-    boxShadow: `0 0 12px ${textColor}`,
-  }),
-)
+export const StyledLiveAccentBar = styled(
+  Box,
+  textColorProps,
+)<TextColorProp>(({ textColor }) => ({
+  position: 'absolute',
+  left: 0,
+  top: -2,
+  bottom: -1,
+  width: 8,
+  backgroundColor: textColor,
+  boxShadow: `0 0 12px ${textColor}`,
+}))
 
 export const StyledLiveContentRow = styled(Box)({
   flex: 1,
@@ -350,30 +361,32 @@ export const StyledLiveContentRow = styled(Box)({
   gap: 16,
 })
 
-export const StyledLiveInfo = styled(Box, titleOnlyCenterProps)<TitleOnlyCenteredProp>(
-  ({ titleOnlyCentered }) => ({
-    flex: 1,
-    minWidth: 0,
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '1px',
-    ...(titleOnlyCentered && {
-      justifyContent: 'center',
-      minHeight: WIDGET_TITLE_BLOCK_MIN_HEIGHT,
-    }),
+export const StyledLiveInfo = styled(
+  Box,
+  titleOnlyCenterProps,
+)<TitleOnlyCenteredProp>(({ titleOnlyCentered }) => ({
+  flex: 1,
+  minWidth: 0,
+  display: 'flex',
+  flexDirection: 'column',
+  gap: '1px',
+  ...(titleOnlyCentered && {
+    justifyContent: 'center',
+    minHeight: WIDGET_TITLE_BLOCK_MIN_HEIGHT,
   }),
-)
+}))
 
-export const StyledLiveName = styled(Typography, textColorProps)<TextColorProp>(
-  ({ textColor }) => ({
-    fontWeight: 600,
-    fontSize: '22px',
-    color: textColor,
-    overflow: 'hidden',
-    textOverflow: 'ellipsis',
-    whiteSpace: 'nowrap',
-  }),
-)
+export const StyledLiveName = styled(
+  Typography,
+  textColorProps,
+)<TextColorProp>(({ textColor }) => ({
+  fontWeight: 600,
+  fontSize: '22px',
+  color: textColor,
+  overflow: 'hidden',
+  textOverflow: 'ellipsis',
+  whiteSpace: 'nowrap',
+}))
 
 export const StyledLivePurchase = styled(StyledMutedText)({
   flexShrink: 0,
@@ -430,19 +443,20 @@ export const StyledSlotRow = styled(StyledWidgetCell)({
   paddingBottom: '8px',
 })
 
-export const StyledSlotInfo = styled(Box, titleOnlyCenterProps)<TitleOnlyCenteredProp>(
-  ({ titleOnlyCentered }) => ({
-    minWidth: 0,
-    flex: 1,
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '1px',
-    ...(titleOnlyCentered && {
-      justifyContent: 'center',
-      minHeight: WIDGET_TITLE_BLOCK_MIN_HEIGHT,
-    }),
+export const StyledSlotInfo = styled(
+  Box,
+  titleOnlyCenterProps,
+)<TitleOnlyCenteredProp>(({ titleOnlyCentered }) => ({
+  minWidth: 0,
+  flex: 1,
+  display: 'flex',
+  flexDirection: 'column',
+  gap: '1px',
+  ...(titleOnlyCentered && {
+    justifyContent: 'center',
+    minHeight: WIDGET_TITLE_BLOCK_MIN_HEIGHT,
   }),
-)
+}))
 
 export const StyledSlotName = styled(Typography)({
   fontSize: '22px',
@@ -454,30 +468,32 @@ export const StyledSlotName = styled(Typography)({
   whiteSpace: 'nowrap',
 })
 
-export const StyledSlotProvider = styled(Typography, textColorProps)<TextColorProp>(
-  ({ textColor }) => ({
-    fontSize: '16px',
-    lineHeight: 1.1,
-    color: textColor,
-    overflow: 'hidden',
-    textOverflow: 'ellipsis',
-    whiteSpace: 'nowrap',
-  }),
-)
+export const StyledSlotProvider = styled(
+  Typography,
+  textColorProps,
+)<TextColorProp>(({ textColor }) => ({
+  fontSize: '16px',
+  lineHeight: 1.1,
+  color: textColor,
+  overflow: 'hidden',
+  textOverflow: 'ellipsis',
+  whiteSpace: 'nowrap',
+}))
 
 export const StyledPurchaseAmount = styled(StyledMutedText)({
   flexShrink: 0,
 })
 
-export const StyledWinAmount = styled(Typography, textColorProps)<TextColorProp>(
-  ({ textColor }) => ({
-    fontSize: '18px',
-    color: textColor,
-    flexShrink: 0,
-    minWidth: 56,
-    textAlign: 'right',
-  }),
-)
+export const StyledWinAmount = styled(
+  Typography,
+  textColorProps,
+)<TextColorProp>(({ textColor }) => ({
+  fontSize: '18px',
+  color: textColor,
+  flexShrink: 0,
+  minWidth: 56,
+  textAlign: 'right',
+}))
 
 export const StyledMultiplierBadge = styled(Box, {
   shouldForwardProp: (prop) => prop !== 'badgeColor',
@@ -492,32 +508,35 @@ export const StyledMultiplierBadge = styled(Box, {
   flexShrink: 0,
 }))
 
-export const StyledMultiplierValue = styled(Typography, textColorProps)<
-  TextColorProp
->(({ textColor }) => ({
+export const StyledMultiplierValue = styled(
+  Typography,
+  textColorProps,
+)<TextColorProp>(({ textColor }) => ({
   fontWeight: 600,
   fontSize: '16px',
   color: textColor,
   lineHeight: 1.2,
 }))
 
-export const StyledSlotListSection = styled(Box, widgetThemeProps)<WidgetThemeProp>(
-  ({ widgetTheme }) => ({
-    flex: 1,
-    minHeight: 0,
-    display: 'flex',
-    flexDirection: 'column',
-    position: 'relative',
-    minWidth: 0,
-    paddingTop: 6,
-    '&::before': {
-      content: '""',
-      position: 'absolute',
-      top: 0,
-      left: 0,
-      right: 0,
-      height: 2,
-      background: `linear-gradient(
+export const StyledSlotListSection = styled(
+  Box,
+  widgetThemeProps,
+)<WidgetThemeProp>(({ widgetTheme }) => ({
+  flex: 1,
+  minHeight: 0,
+  display: 'flex',
+  flexDirection: 'column',
+  position: 'relative',
+  minWidth: 0,
+  paddingTop: 6,
+  '&::before': {
+    content: '""',
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    height: 2,
+    background: `linear-gradient(
         90deg,
         transparent 0%,
         ${alpha(WIDGET_SECTION_DIVIDER, 0.15)} 12%,
@@ -525,86 +544,76 @@ export const StyledSlotListSection = styled(Box, widgetThemeProps)<WidgetThemePr
         ${alpha(WIDGET_SECTION_DIVIDER, 0.15)} 88%,
         transparent 100%
       )`,
-      pointerEvents: 'none',
-    },
-    '&::after': {
-      content: '""',
-      position: 'absolute',
-      top: 0,
-      left: 0,
-      right: 0,
-      height: SLOT_LIST_EDGE_FADE_PX + 6,
-      background: `linear-gradient(
+    pointerEvents: 'none',
+  },
+  '&::after': {
+    content: '""',
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    height: SLOT_LIST_EDGE_FADE_PX + 6,
+    background: `linear-gradient(
         180deg,
         ${widgetTheme.backgroundColor} 0%,
         ${alpha(widgetTheme.backgroundColor, 0.55)} 45%,
         transparent 100%
       )`,
-      pointerEvents: 'none',
-      zIndex: 1,
-    },
-  }),
-)
+    pointerEvents: 'none',
+    zIndex: 1,
+  },
+}))
 
-export const StyledSlotListContainer = styled(Box, widgetThemeProps)<WidgetThemeProp>(
-  ({ widgetTheme }) => ({
-    flex: 1,
-    minHeight: 0,
-    overflow: 'hidden',
-    position: 'relative',
-    zIndex: 0,
-    paddingTop: 4,
-    paddingBottom: 4,
-    maskImage: `linear-gradient(
+export const StyledSlotListContainer = styled(
+  Box,
+  widgetThemeProps,
+)<WidgetThemeProp>(({ widgetTheme }) => ({
+  flex: 1,
+  minHeight: 0,
+  overflowY: 'auto',
+  overflowX: 'hidden',
+  scrollbarWidth: 'none',
+  overscrollBehavior: 'contain',
+  touchAction: 'pan-y',
+  position: 'relative',
+  zIndex: 0,
+  paddingTop: 4,
+  paddingBottom: 4,
+  maskImage: `linear-gradient(
       to bottom,
       transparent 0px,
       black ${SLOT_LIST_EDGE_FADE_PX}px,
       black calc(100% - ${SLOT_LIST_EDGE_FADE_PX}px),
       transparent 100%
     )`,
-    WebkitMaskImage: `linear-gradient(
+  WebkitMaskImage: `linear-gradient(
       to bottom,
       transparent 0px,
       black ${SLOT_LIST_EDGE_FADE_PX}px,
       black calc(100% - ${SLOT_LIST_EDGE_FADE_PX}px),
       transparent 100%
     )`,
-    '&::after': {
-      content: '""',
-      position: 'absolute',
-      bottom: 0,
-      left: 0,
-      right: 0,
-      height: SLOT_LIST_EDGE_FADE_PX,
-      background: `linear-gradient(
+  '&::after': {
+    content: '""',
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    height: SLOT_LIST_EDGE_FADE_PX,
+    background: `linear-gradient(
         180deg,
         transparent 0%,
         ${alpha(widgetTheme.backgroundColor, 0.65)} 65%,
         ${widgetTheme.backgroundColor} 100%
       )`,
-      pointerEvents: 'none',
-      zIndex: 1,
-    },
-  }),
-)
+    pointerEvents: 'none',
+    zIndex: 1,
+  },
+}))
 
-export const StyledSlotScrollTrack = styled(Box, {
-  shouldForwardProp: (prop) =>
-    prop !== 'autoScrollEnabled' && prop !== 'autoScrollDuration',
-})<{ autoScrollEnabled: boolean; autoScrollDuration: number }>(
-  ({ autoScrollEnabled, autoScrollDuration }) => ({
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '10px',
-    ...(autoScrollEnabled
-      ? {
-          '@keyframes bonusBuyWidgetScroll': {
-            from: { transform: 'translateY(0)' },
-            to: { transform: 'translateY(-50%)' },
-          },
-          animation: `bonusBuyWidgetScroll ${autoScrollDuration}s linear infinite`,
-          willChange: 'transform',
-        }
-      : {}),
-  }),
-)
+export const StyledSlotScrollTrack = styled(Box)({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: '10px',
+  '& > *': { flexShrink: 0 },
+})

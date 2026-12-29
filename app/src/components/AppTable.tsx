@@ -1,3 +1,4 @@
+import { DragGlyph as DragIndicatorIcon, ExpandGlyph as ExpandMoreIcon } from '@/components/Icons'
 import Box from '@mui/material/Box'
 import Collapse from '@mui/material/Collapse'
 import LinearProgress from '@mui/material/LinearProgress'
@@ -11,8 +12,6 @@ import TablePagination from '@mui/material/TablePagination'
 import TableRow from '@mui/material/TableRow'
 import type { SxProps, Theme } from '@mui/material/styles'
 import { alpha, styled, useTheme } from '@mui/material/styles'
-import DragIndicatorIcon from '@mui/icons-material/DragIndicator'
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 import { Fragment, useRef, useState, type DragEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { colors } from '@/theme/colors'
@@ -70,7 +69,7 @@ const StyledTableContainer = styled(TableContainer)(({ theme }) => ({
   border: '1px solid',
   borderColor: theme.palette.divider,
   borderRadius: theme.shape.borderRadius,
-  overflow: 'hidden',
+  overflowX: 'auto',
   backgroundColor: alpha(colors.neutral[100], 0.02),
 }))
 

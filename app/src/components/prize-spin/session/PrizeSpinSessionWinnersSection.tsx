@@ -1,7 +1,7 @@
+import { ArchiveGlyph as ArchiveIcon } from '@/components/Icons'
 import { Button } from '@mui/material'
 import { useTranslation } from 'react-i18next'
 import { useTheme } from '@mui/material/styles'
-import ArchiveIcon from '@mui/icons-material/Archive'
 import { useState } from 'react'
 import type { PrizeSpinWin } from '@/api/prize-spin'
 import { AppTable } from '@/components/AppTable'

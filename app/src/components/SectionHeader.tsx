@@ -1,7 +1,7 @@
+import { TableGlyph as TableRowsIcon } from '@/components/Icons'
 import Divider from '@mui/material/Divider'
 import Stack from '@mui/material/Stack'
 import Typography, { type TypographyProps } from '@mui/material/Typography'
-import TableRowsIcon from '@mui/icons-material/TableRows'
 import { styled } from '@mui/material/styles'
 import { IconTile, type IconTileVariant, type TileIcon } from '@/components/IconTile'
 

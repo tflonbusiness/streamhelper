@@ -1,9 +1,6 @@
+import {ConfirmGlyph,CloseGlyph,TimerGlyph} from '@/components/Icons'
+import { CloseGlyph as CloseRounded, RerollGlyph as ShuffleRounded, CopyGlyph as ContentCopyRounded, ChatGlyph as ChatBubbleOutlineRounded, RefreshGlyph as RefreshRounded } from '@/components/Icons'
 import { Button, IconButton, Dialog, CircularProgress, Tooltip } from '@mui/material'
-import CloseRounded from '@mui/icons-material/CloseRounded'
-import ShuffleRounded from '@mui/icons-material/ShuffleRounded'
-import ContentCopyRounded from '@mui/icons-material/ContentCopyRounded'
-import ChatBubbleOutlineRounded from '@mui/icons-material/ChatBubbleOutlineRounded'
-import RefreshRounded from '@mui/icons-material/RefreshRounded'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   animate,
@@ -22,7 +19,7 @@ import { chatRollKeys } from '@/queries/keys'
 import { chatRollAudio } from '@/lib/chat-roll-audio'
 import { getChatRollRoleChipLabel } from '@/lib/chat-roll'
 import { formatTime } from '@/lib/format-date-time'
-import { RollAvatar } from './RollAvatar'
+import { Nickname, RollAvatar } from './RollAvatar'
 import { GroupRollReveal } from './GroupRollReveal'
 
 const stop = 24
@@ -70,7 +67,7 @@ function RibbonRow({
       </motion.div>
       <div className="cr-identity">
         <motion.b layoutId={index === stop ? 'name' : undefined} transition={spring}>
-          {person.displayName}
+<Nickname name={person.displayName} />
         </motion.b>
         <span>{person.roleIds.map((id) => getChatRollRoleChipLabel(t, id)).join(' · ')}</span>
       </div>
@@ -353,7 +350,7 @@ export function ChatRollRollRevealOverlay(props: Props) {
                 {group ? ' · ' + batch.length : ''}
               </motion.span>
               <motion.h2 layoutId={quick ? undefined : 'name'} transition={spring}>
-                {win.displayName}
+<Nickname name={win.displayName} />
               </motion.h2>
               <motion.div
                 className="cr-tools"
@@ -373,7 +370,7 @@ export function ChatRollRollRevealOverlay(props: Props) {
                         onClick={() => setSelected(index)}
                       >
                         <span>{index + 1}</span>
-                        <bdi>{item.displayName}</bdi>
+                        <Nickname name={item.displayName} />
                         <span
                           aria-label={t(
                             item.responseStatus === 'confirmed'
@@ -386,11 +383,11 @@ export function ChatRollRollRevealOverlay(props: Props) {
                           )}
                         >
                           {item.responseStatus === 'confirmed'
-                            ? '✓'
+                            ? <ConfirmGlyph size={16}/>
                             : item.responseStatus === 'pending'
-                              ? '…'
+                              ? <TimerGlyph size={16}/>
                               : item.responseStatus === 'no_response'
-                                ? '×'
+                                ? <CloseGlyph size={16}/>
                                 : ''}
                         </span>
                       </button>

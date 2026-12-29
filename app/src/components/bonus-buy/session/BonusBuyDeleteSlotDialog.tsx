@@ -1,3 +1,4 @@
+import { DeleteGlyph as DeleteIcon } from '@/components/Icons'
 import { useTranslation } from 'react-i18next'
 import {
   Button,
@@ -7,7 +8,6 @@ import {
   DialogTitle,
   Typography,
 } from '@mui/material'
-import DeleteIcon from '@mui/icons-material/Delete'
 import { styled } from '@mui/material/styles'
 import type { BonusBuySlot } from '@/api/bonus-buy'
 import { useNotification } from '@/context/NotificationContext'

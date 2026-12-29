@@ -331,7 +331,12 @@ export function PrizeSpinWidgetCard({
           {showPlayerPill ? (
             <Box
               sx={{
-                fontSize: scaledPx(14, scale),
+                display: 'flex',
+                alignItems: 'center',
+                maxWidth: Math.floor(width * 0.94),
+                boxSizing: 'border-box',
+                whiteSpace: 'nowrap',
+                fontSize: Math.max(14, scaledPx(16, scale)),
                 fontWeight: 700,
                 letterSpacing: '0.02em',
                 color: '#FFFFFF',
@@ -344,13 +349,15 @@ export function PrizeSpinWidgetCard({
                 mb: `${scaledPx(4, scale)}px`,
               }}
             >
-              <Box component="span" sx={{ color: 'rgba(255,255,255,0.45)' }}>
+              <Box component="span" sx={{ color: 'rgba(255,255,255,0.72)' }}>
                 {widgetUiCopy.prizeSpinSpinning}
               </Box>
               <Box component="span" sx={{ mx: `${scaledPx(8, scale)}px`, color: 'rgba(255,255,255,0.20)' }}>
                 •
               </Box>
-              <Box component="span">{playerNick}</Box>
+              <Box component="bdi" sx={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                {playerNick}
+              </Box>
             </Box>
           ) : null}
 
@@ -397,7 +404,7 @@ export function PrizeSpinWidgetCard({
           >
             <Typography
               sx={{
-                fontSize: scaledPx(10, scale),
+                fontSize: Math.max(12, scaledPx(13, scale)),
                 fontWeight: 700,
                 letterSpacing: '0.2em',
                 textTransform: 'uppercase',

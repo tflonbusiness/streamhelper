@@ -1,4 +1,4 @@
-import TuneRoundedIcon from '@mui/icons-material/TuneRounded'
+import { ConfigureGlyph as TuneRoundedIcon } from '@/components/Icons'
 import DialogTitle, { type DialogTitleProps } from '@mui/material/DialogTitle'
 
 export function WidgetSettingsPaletteIcon() {

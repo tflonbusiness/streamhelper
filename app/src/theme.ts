@@ -1,3 +1,5 @@
+import {ExpandGlyph,CloseGlyph,WarningGlyph,InfoGlyph,FailedGlyph,SuccessGlyph,CheckedGlyph,EmptyGlyph} from '@/components/Icons'
+import { createElement as element } from 'react'
 import { createTheme, alpha } from '@mui/material/styles'
 import { colors } from './theme/colors'
 import { appScrollbarGlobalStyles } from './theme/scrollbar'
@@ -57,16 +59,20 @@ export const theme = createTheme({
     borderRadius: 12,
   },
   typography: {
-    fontFamily: '-apple-system, BlinkMacSystemFont, Inter, "Segoe UI", system-ui, sans-serif',
+    fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif',
     h6: { fontSize: '1.125rem', fontWeight: 600 },
     caption: { color: colors.neutral[400], lineHeight: 1.5 },
     subtitle1: { fontWeight: 500 },
     button: { fontWeight: 500, letterSpacing: 0 },
   },
   components: {
+    MuiSelect:{defaultProps:{IconComponent:ExpandGlyph}},
+    MuiCheckbox:{defaultProps:{icon:element(EmptyGlyph),checkedIcon:element(CheckedGlyph,{weight:'fill'})}},
+
     MuiCssBaseline: {
       styleOverrides: (theme) => ({
         body: {
+          fontVariantNumeric: 'tabular-nums',
           backgroundColor: colors.neutral[950],
         },
         'input[type="date"], input[type="datetime-local"], input[type="time"]': {
@@ -91,7 +97,7 @@ export const theme = createTheme({
       },
       styleOverrides: {
         root: {
-          borderRadius: 20,
+          borderRadius: 16,
           backgroundImage: 'none',
           border: `1px solid ${alpha(colors.neutral[100], 0.08)}`,
         },
@@ -161,7 +167,7 @@ export const theme = createTheme({
       styleOverrides: {
         root: ({ theme }) => ({
           textTransform: 'none',
-          borderRadius: 11,
+          borderRadius: 10,
           fontWeight: 600,
           '&.MuiButton-sizeMedium': { minHeight: 40 },
           '&.MuiButton-sizeSmall': { minHeight: 32, paddingInline: 12 },
@@ -243,6 +249,7 @@ export const theme = createTheme({
       },
     },
     MuiAlert: {
+      defaultProps:{slots:{closeIcon:CloseGlyph},iconMapping:{success:element(SuccessGlyph),error:element(FailedGlyph),info:element(InfoGlyph),warning:element(WarningGlyph)}},
       styleOverrides: {
         root: {
           border: `1px solid ${alpha(colors.neutral[100], 0.08)}`,

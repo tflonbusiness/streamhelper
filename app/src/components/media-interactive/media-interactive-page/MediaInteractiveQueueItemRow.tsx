@@ -1,3 +1,4 @@
+import { DownGlyph as ArrowDownwardIcon, UpGlyph as ArrowUpwardIcon, CloseGlyph as CloseIcon } from '@/components/Icons'
 import {
   Box,
   Button,
@@ -5,9 +6,6 @@ import {
   Stack,
   Typography,
 } from '@mui/material'
-import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward'
-import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward'
-import CloseIcon from '@mui/icons-material/Close'
 import { styled } from '@mui/material/styles'
 import { useTranslation } from 'react-i18next'
 import { formatDuration, type MediaInteractiveItem } from '@/api/media-interactive'

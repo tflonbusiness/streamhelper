@@ -66,9 +66,10 @@ export const BonusBuyEditSessionForm = (props: BonusBuyEditSessionFormProps) => 
     }
   }, [props.open, props.record, reset])
 
+  const { onValidChange } = props
   useEffect(() => {
-    props.onValidChange?.(isValid)
-  }, [isValid, props.onValidChange])
+    onValidChange?.(isValid)
+  }, [isValid, onValidChange])
 
   const currencyCode = useWatch({ control, name: 'currencyCode' })
 

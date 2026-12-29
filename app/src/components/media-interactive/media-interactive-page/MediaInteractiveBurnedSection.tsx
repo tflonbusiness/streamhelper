@@ -1,5 +1,5 @@
+import { StreakGlyph as LocalFireDepartmentIcon } from '@/components/Icons'
 import { Alert, Stack, Typography } from '@mui/material'
-import LocalFireDepartmentIcon from '@mui/icons-material/LocalFireDepartment'
 import { useTranslation } from 'react-i18next'
 import { SectionHeader } from '@/components/SectionHeader'
 import { MediaInteractiveBurnedChart } from '@/components/media-interactive/media-interactive-page/MediaInteractiveBurnedChart'

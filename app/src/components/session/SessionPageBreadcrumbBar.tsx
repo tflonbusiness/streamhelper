@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { moduleSessionPageTitle } from '@/components/ModuleSessionPageHeader'
-import type { SvgIconComponent } from '@mui/icons-material'
+import type { SvgIconComponent } from '@/components/Icons'
 import Box from '@mui/material/Box'
 import { IconTile } from '@/components/IconTile'
 import { PageHeaderBreadcrumbs } from '@/components/PageHeader'

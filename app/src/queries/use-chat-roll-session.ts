@@ -19,7 +19,7 @@ import { sortChatRollParticipantsForDisplay } from '@/lib/chat-roll'
 import { pickEntitlementEnvelope, type EntitlementEnvelope } from '@/lib/entitlements'
 import { chatRollKeys } from '@/queries/keys'
 
-const SESSION_POLL_MS = 5000
+const SESSION_POLL_MS = 2000
 
 export type ChatRollSessionData = {
   record: ChatRollRecord
@@ -50,6 +50,7 @@ export function useChatRollSession(accountId: number | undefined, chatRollId: nu
     queryKey: sessionQueryKey(accountId ?? 0, chatRollId),
     queryFn: () => fetchChatRollSession(accountId!, chatRollId),
     enabled: accountId !== undefined && Number.isFinite(chatRollId),
+    refetchOnMount:'always',
     refetchInterval: (query) => {
       const status = query.state.data?.record.status
       return status === 'live' ? SESSION_POLL_MS : status === 'off_air' ? 8000 : false

@@ -1,6 +1,6 @@
+import { OpenGlyph as ArrowForwardRounded } from '@/components/Icons'
 import { useQuery } from '@tanstack/react-query'
 import { Box, Button, Stack, Typography } from '@mui/material'
-import ArrowForwardRounded from '@mui/icons-material/ArrowForwardRounded'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { DashboardSection } from '@/components/DashboardSection'

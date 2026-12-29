@@ -1,5 +1,5 @@
+import { OpenGlyph as ArrowForwardIcon } from '@/components/Icons'
 import { Button } from '@mui/material'
-import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 

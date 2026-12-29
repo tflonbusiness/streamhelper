@@ -218,7 +218,12 @@ export type DbChatRoll = {
   createdByName: string;
 };
 
+function kickColor(value: unknown): string | null {
+  return typeof value === 'string' && /^#[a-f0-9]{6}$/i.test(value) ? value : null;
+}
+
 export type DbChatRollParticipant = {
+  nickColor?: string | null;
   id: number;
   chatRollId: number;
   provider: 'kick' | 'twitch' | 'youtube' | null;
@@ -4370,6 +4375,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
     provider: string | null;
     provider_user_id: string | null;
     display_name: string;
+    nick_color: string | null;
     role_ids: string[];
     is_archived: boolean;
     excluded_from_roll_pool: boolean;
@@ -4385,6 +4391,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
       provider: row.provider as DbChatRollParticipant['provider'],
       providerUserId: row.provider_user_id,
       displayName: row.display_name,
+      nickColor: row.nick_color,
       roleIds: row.role_ids ?? [],
       isArchived: row.is_archived,
       excludedFromRollPool,
@@ -5113,7 +5120,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
           p.chat_roll_id,
           p.provider,
           p.provider_user_id,
-          p.display_name,
+          p.display_name, p.nick_color,
           p.role_ids,
           p.is_archived,
           p.excluded_from_roll_pool,
@@ -5527,12 +5534,13 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
     const result = await this.pool.query<{
       id: string;
       senderName: string | null;
+      senderColor: string | null;
       senderId: string;
       content: string;
       receivedAt: Date;
     }>(
       `
-        SELECT e.message_id AS id, e.sender_name AS "senderName", e.sender_id AS "senderId", e.content,
+        SELECT e.message_id AS id, e.sender_name AS "senderName", e.sender_color AS "senderColor", e.sender_id AS "senderId", e.content,
                e.received_at AS "receivedAt"
         FROM kick_chat_events e
         ${rollId ? 'JOIN chat_roll_message m ON m.message_id = e.message_id' : ''}
@@ -5554,13 +5562,14 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
     broadcasterId: string;
     senderId: string;
     senderName: string;
+    senderColor?: string;
     content: string;
   }): Promise<boolean> {
     const result = await this.pool.query(
       `
         WITH event AS (
-          INSERT INTO kick_chat_events (message_id, broadcaster_id, sender_id, content, sender_name)
-          VALUES ($1, $2, $3, $4, $5)
+          INSERT INTO kick_chat_events (message_id, broadcaster_id, sender_id, content, sender_name, sender_color)
+          VALUES ($1, $2, $3, $4, $5, $6)
           ON CONFLICT (message_id) DO NOTHING
           RETURNING message_id, broadcaster_id, received_at
         ), linked AS (
@@ -5578,6 +5587,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
         input.senderId,
         input.content,
         input.senderName,
+        kickColor(input.senderColor),
       ],
     );
     return Boolean(result.rows[0]);
@@ -5609,6 +5619,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
     provider: 'kick';
     providerUserId: string;
     displayName: string;
+    nickColor?: string;
     roleIds: string[];
   }): Promise<
     | { status: 'created'; participantId: number }
@@ -5669,7 +5680,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
             SET
               excluded_from_roll_pool = false,
               display_name = $3,
-              role_ids = $4
+              role_ids = $4, nick_color = $5
             WHERE id = $1
               AND chat_roll_id = $2
           `,
@@ -5678,6 +5689,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
             input.chatRollId,
             input.displayName,
             input.roleIds,
+            kickColor(input.nickColor),
           ],
         );
         return {
@@ -5706,9 +5718,9 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
           provider,
           provider_user_id,
           display_name,
-          role_ids
+          role_ids, nick_color
         )
-        VALUES ($1, $2, $3, $4, $5)
+        VALUES ($1, $2, $3, $4, $5, $6)
         RETURNING id
       `,
       [
@@ -5717,6 +5729,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
         input.providerUserId,
         input.displayName,
         input.roleIds,
+        kickColor(input.nickColor),
       ],
     );
 

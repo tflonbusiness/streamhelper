@@ -1,12 +1,5 @@
-import type { SvgIconComponent } from '@mui/icons-material'
-import AdjustIcon from '@mui/icons-material/Adjust'
-import BoltIcon from '@mui/icons-material/Bolt'
-import CellTowerIcon from '@mui/icons-material/CellTower'
-import LockIcon from '@mui/icons-material/Lock'
-import PaletteIcon from '@mui/icons-material/Palette'
-import TagIcon from '@mui/icons-material/Tag'
-import TimerIcon from '@mui/icons-material/Timer'
-import TrendingUpIcon from '@mui/icons-material/TrendingUp'
+import { CurrentGlyph as AdjustIcon, ReactionGlyph as BoltIcon, BroadcastGlyph as CellTowerIcon, LockedGlyph as LockIcon, PaletteGlyph as PaletteIcon, TagGlyph as TagIcon, TimerGlyph as TimerIcon, TrendGlyph as TrendingUpIcon } from '@/components/Icons'
+import type { SvgIconComponent } from '@/components/Icons'
 
 import type { ModuleIconVariant } from '@/lib/modules'
 

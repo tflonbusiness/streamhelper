@@ -1,3 +1,4 @@
+import { ParticipantsGlyph as GroupIcon, SettingsGlyph as SettingsOutlinedIcon, ConfigureGlyph as TuneIcon } from '@/components/Icons'
 import {
   Box,
   InputAdornment,
@@ -8,9 +9,6 @@ import {
   ToggleButtonGroup,
   Typography,
 } from '@mui/material'
-import GroupIcon from '@mui/icons-material/Group'
-import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined'
-import TuneIcon from '@mui/icons-material/Tune'
 import { useTranslation } from 'react-i18next'
 import type { ChatRollRoleId, WeightCombineMode } from '@/lib/chat-roll'
 import type { ChatRollSessionSettingsDraft } from '@/lib/chat-roll-session-settings'

@@ -1,3 +1,4 @@
+import { SaveGlyph as SaveIcon } from '@/components/Icons'
 import { useEffect, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
@@ -9,7 +10,6 @@ import {
   Stack,
   TextField,
 } from '@mui/material'
-import SaveIcon from '@mui/icons-material/Save'
 import { styled } from '@mui/material/styles'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { Controller, useForm } from 'react-hook-form'

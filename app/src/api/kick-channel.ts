@@ -25,6 +25,7 @@ export type KickChatMessage = {
   id: string
   senderId: string
   senderName: string | null
+  senderColor?: string | null
   content: string
   receivedAt: string
 }

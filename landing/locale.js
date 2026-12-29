@@ -36,25 +36,25 @@
       navContact: 'Contact',
       modulesTitle: 'Widgets for chat engagement',
       modulesLead:
-        'Six widgets, each with its own OBS overlay. Configure once in the dashboard, paste the browser-source URL, and go live.',
+        "Set up a widget, then add its link to OBS as a browser source. Each of the six widgets has its own overlay.",
       moduleBonusBuyTitle: 'Bonus Buy',
       moduleBonusBuyBody:
-        'Track purchased slots, analyze multipliers, and pick the best slot by audience vote. Customize an OBS widget to show progress on stream and involve chat in the choice.',
+        "Track slot purchases, winnings and multipliers. Show the running balance in OBS.",
       modulePrizeSpinTitle: 'Prize Wheel',
       modulePrizeSpinBody:
-        'Interactive prize wheels with your own prize set — customize sectors and coefficients for your stream. Push the wheel via OBS in real time so viewers see every spin and result on overlay.',
+        "Set the prizes and the weight of each sector. Show the spin and the result in OBS.",
       moduleChatRollTitle: 'Chat Roll',
       moduleChatRollBody:
-        'Draw a winner in Kick chat with a keyword viewers type — transparent and live on stream. Flexible settings fit your format without extra work for your team.',
+        "Viewers enter by typing a keyword in Kick chat. Draw one or more winners and check their replies.",
       moduleMediaInteractiveTitle: 'Media Interactive',
       moduleMediaInteractiveBody:
-        'Viewers queue any YouTube video with channel points — backup playback, OBS overlay, and full operator control.',
+        "Viewers spend channel points to request tracks by name or link. Choose YouTube or Yandex Music and manage the queue.",
       moduleFirstReactionTitle: 'First Reaction',
       moduleFirstReactionBody:
-        'A word flashes on overlay — the first matching chat command wins.',
+        "Show a word on stream. The first viewer to send the matching command in chat wins.",
       moduleGrowingJackpotTitle: 'Growing Jackpot',
       moduleGrowingJackpotBody:
-        'Pool and prize grow until the timer ends; one random winner.',
+        "The prize grows as viewers join. When time runs out, one participant wins at random.",
       platformTitle: 'Built for stream production',
       platformObsTitle: 'OBS-ready widgets',
       platformObsBody:
@@ -64,10 +64,10 @@
         'One account for the channel owner and moderators. Choose who can start sessions and run widgets while you are live.',
       platformKickTitle: 'Kick-native',
       platformKickBody:
-        'Log in with Kick — the same channel you stream on. No separate sign-up or extra passwords.',
+        "Sign in with the Kick account you use to stream. No extra password required.",
       pricingTitle: 'Plans for every stream size',
       pricingLead:
-        'Sign in with Kick for a full-access trial. Pro and Max are activated via Telegram — no checkout on this page.',
+        "Sign in with Kick to start your trial. Contact us on Telegram to activate Pro or Max. This page does not collect payments.",
       planTrialBadge: 'Trial',
       planTrialTitle: 'Trial',
       planTrialTagline: 'Explore every widget and overlay before upgrading to Pro or Max.',
@@ -172,25 +172,25 @@
       navContact: 'Контакты',
       modulesTitle: 'Виджеты для вовлечения чата',
       modulesLead:
-        'Шесть виджетов — у каждого свой оверлей для OBS. Настройте в панели, вставьте ссылку browser source и выходите в эфир.',
+        "Настройте виджет и добавьте его ссылку в OBS как источник «Браузер». У каждого из шести виджетов свой оверлей.",
       moduleBonusBuyTitle: 'Bonus Buy',
       moduleBonusBuyBody:
-        'Видите статистику купленных слотов, следите за коэффициентами и выводите прогресс в виджет OBS.',
+        "Отмечайте покупки и выигрыши по слотам. Показывайте баланс и множители в OBS.",
       modulePrizeSpinTitle: 'Prize Wheel',
       modulePrizeSpinBody:
-        'Добавляйте призовые сектора, управляйте коэффициентами и выводите результат розыгрыша в виджет OBS.',
+        "Добавьте призы и задайте вес каждого сектора. Зрители увидят вращение колеса и результат в OBS.",
       moduleChatRollTitle: 'Chat Roll',
       moduleChatRollBody:
-        'Выбирайте победителя из чата Kick по заданному кодовому слову — прозрачно и в прямом эфире.',
+        "Зрители пишут кодовое слово в чат Kick. Выберите одного или нескольких победителей и проверьте их ответы.",
       moduleMediaInteractiveTitle: 'Media Interactive',
       moduleMediaInteractiveBody:
-        'Зрители заказывают любое видео с YouTube за баллы канала — бэкап, оверлей OBS и управление эфиром.',
+        "Зрители заказывают треки за баллы канала по названию или ссылке. Выберите YouTube или Яндекс Музыку и управляйте очередью.",
       moduleFirstReactionTitle: 'First Reaction',
       moduleFirstReactionBody:
-        'Слово на оверлее — побеждает первый с верной командой в чате.',
+        "Покажите слово на стриме. Победит тот, кто первым отправит верную команду в чат.",
       moduleGrowingJackpotTitle: 'Растущий джекпот',
       moduleGrowingJackpotBody:
-        'Пул и приз растут до конца таймера — один случайный победитель.',
+        "Приз растёт по мере участия зрителей. Когда время истечёт, система случайно выберет победителя.",
       platformTitle: 'Создано для продакшена стрима',
       platformObsTitle: 'Виджеты для OBS',
       platformObsBody:
@@ -200,10 +200,10 @@
         'Один аккаунт для владельца канала и модераторов. Решайте, кто запускает сессии и виджеты, пока вы в эфире.',
       platformKickTitle: 'Нативно для Kick',
       platformKickBody:
-        'Вход через Kick — тот же канал, с которого вы стримите. Без отдельной регистрации и лишних паролей.',
+        "Войдите через аккаунт Kick, с которого ведёте эфир. Отдельный пароль не нужен.",
       pricingTitle: 'Тарифы для любого масштаба',
       pricingLead:
-        'Войдите через Kick и получите пробный период с полным доступом. Тарифы Pro и Max подключаются в Telegram — оплаты на этой странице нет.',
+        "Войдите через Kick, чтобы начать пробный период. Для подключения Pro или Max напишите в Telegram. На сайте оплата не принимается.",
       planTrialBadge: 'Пробный',
       planTrialTitle: 'Пробный период',
       planTrialTagline: 'Оцените все виджеты и оверлеи до перехода на Pro или Max.',
@@ -230,7 +230,7 @@
       planMaxNote: 'Напишите нам для активации',
       planMaxCta: 'Получить Max',
       pricingFootnote:
-        'Стоимость платных тарифов обсуждается индивидуально. Напишите нам — поможем выбрать Pro или Max под ваш канал.',
+        'Стоимость платных тарифов обсуждается индивидуально. Мы поможем выбрать Pro или Max под ваш канал.',
       stepsTitle: 'Три шага до эфира',
       step1Title: 'Войти',
       step1Body: 'Подключите Kick и выберите команду.',
@@ -243,7 +243,7 @@
         'Войдите через Kick, чтобы открыть панель, или напишите нам для активации подписки.',
       contactTitle: 'Активируйте тариф',
       contactLead:
-        'Войдите через Kick, чтобы начать пробный период. Для Pro или Max напишите в Telegram — настроим команду.',
+        'Войдите через Kick, чтобы начать пробный период. Для Pro или Max свяжитесь с нами в Telegram.',
       contactTelegram: 'Написать в telegram',
       contactOrSignIn: 'Или войти через Kick',
       footerCopyright: '© 2026',

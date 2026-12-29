@@ -1,9 +1,13 @@
-import { useLayoutEffect, useRef, useState, type Ref } from 'react'
-import { useQuery } from '@tanstack/react-query'
+import { nicknameColor } from './nickname-color'
+import { chatRollKeys } from '@/queries/keys'
+import {
+  DownGlyph as ArrowDownwardRounded,
+  ChatGlyph as ChatBubbleOutlineRounded,
+  HideGlyph as VisibilityOffOutlined,
+} from '@/components/Icons'
+import { useEffect, useLayoutEffect, useRef, useState, type Ref } from 'react'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Box, Button, IconButton, Skeleton, Stack, Tooltip, Typography } from '@mui/material'
-import ArrowDownwardRounded from '@mui/icons-material/ArrowDownwardRounded'
-import ChatBubbleOutlineRounded from '@mui/icons-material/ChatBubbleOutlineRounded'
-import VisibilityOffOutlined from '@mui/icons-material/VisibilityOffOutlined'
 import { useTranslation } from 'react-i18next'
 import {
   fetchKickChat,
@@ -101,9 +105,9 @@ function ChatFeed({
               )}
               <Box
                 component="bdi"
+                style={{ color: nicknameColor(message.senderName ?? message.senderId, message.senderColor) }}
                 sx={{
                   fontWeight: 600,
-                  color: isWinner ? 'warning.main' : 'primary.light',
                   mr: 1,
                 }}
               >
@@ -156,11 +160,35 @@ export function ChatRollKickChatSection({
 }) {
   const { t } = useTranslation()
   const { data, dataUpdatedAt, isLoading, error, refetch } = useQuery({
+    refetchOnMount: 'always',
     queryKey: ['kick-chat', accountId, rollId],
     queryFn: () => fetchKickChat(accountId, rollId),
-    refetchInterval: (query) => (query.state.error || query.state.data?.isMock ? 10000 : 2000),
+    refetchInterval: (query) => (query.state.error ? 4000 : 700),
     retry: false,
   })
+  const client = useQueryClient()
+  // A poll can contain several messages. A later ordinary message must not
+  // hide a registration or force a refresh of the three session endpoints.
+  const command = keyword.trim().toLowerCase()
+  const latestId = data?.messages.findLast((message) =>
+    (command && message.content.trim().toLowerCase() === command) ||
+    (winnerIds.has(message.senderId) &&
+      Date.parse(message.receivedAt) >= winnerIds.get(message.senderId)!),
+  )?.id
+  // The event is persisted before intake. Give it a short head start, then
+  // refresh the authoritative list without cancelling a poll already running.
+  useEffect(() => {
+    if (!latestId) return
+    const handle = window.setTimeout(
+      () =>
+        void client.invalidateQueries(
+          { queryKey: chatRollKeys.session(accountId, rollId) },
+          { cancelRefetch: false },
+        ),
+      120,
+    )
+    return () => window.clearTimeout(handle)
+  }, [latestId, client, accountId, rollId])
   const disconnected = error instanceof KickChannelNotFoundError
   const last = data?.messages.at(-1)?.receivedAt
   const recent = !!last && Math.abs(dataUpdatedAt - Date.parse(last)) < 60_000

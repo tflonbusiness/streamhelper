@@ -1,3 +1,4 @@
+import { ArchiveGlyph as ArchiveIcon } from '@/components/Icons'
 import { useTranslation } from 'react-i18next'
 import {
   Button,
@@ -7,7 +8,6 @@ import {
   DialogTitle,
   Typography,
 } from '@mui/material'
-import ArchiveIcon from '@mui/icons-material/Archive'
 import { styled } from '@mui/material/styles'
 import { useNavigate } from 'react-router-dom'
 import type { ChatRollRecord } from '@/api/chat-roll'

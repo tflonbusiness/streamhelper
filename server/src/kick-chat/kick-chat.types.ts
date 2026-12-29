@@ -14,6 +14,7 @@ export type KickChatMessageEvent = {
     username: string;
     is_anonymous?: boolean;
     identity?: {
+      color?: string;
       badges?: KickChatBadge[];
     };
   };

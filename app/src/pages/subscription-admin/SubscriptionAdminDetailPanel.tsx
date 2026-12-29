@@ -1,3 +1,4 @@
+import { BlockGlyph as BlockIcon, BillingGlyph as CreditCardIcon, UserGlyph as PersonIcon, TimerGlyph as TimerIcon, ConfigureGlyph as TuneIcon } from '@/components/Icons'
 import {
   Box,
   Button,
@@ -12,11 +13,6 @@ import {
   ToggleButtonGroup,
   Typography,
 } from '@mui/material'
-import BlockIcon from '@mui/icons-material/Block'
-import CreditCardIcon from '@mui/icons-material/CreditCard'
-import PersonIcon from '@mui/icons-material/Person'
-import TimerIcon from '@mui/icons-material/Timer'
-import TuneIcon from '@mui/icons-material/Tune'
 import { alpha, useTheme } from '@mui/material/styles'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'

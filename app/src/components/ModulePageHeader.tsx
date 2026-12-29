@@ -1,4 +1,4 @@
-import type { SvgIconComponent } from '@mui/icons-material'
+import type { SvgIconComponent } from '@/components/Icons'
 import { PageHeader } from '@/components/PageHeader'
 import type { ModulePageId } from '@/lib/modules'
 import { getModuleDefinition } from '@/lib/modules'

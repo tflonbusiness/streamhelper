@@ -96,6 +96,7 @@ export class ChatRollIntakeHandler {
       provider: 'kick',
       providerUserId,
       displayName,
+      nickColor: event.sender.identity?.color,
       roleIds,
     });
 

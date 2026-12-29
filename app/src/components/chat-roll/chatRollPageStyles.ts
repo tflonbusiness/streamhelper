@@ -1,3 +1,4 @@
+import { ExpandGlyph as ExpandMoreIcon } from '@/components/Icons'
 import {
   Box,
   Button,
@@ -11,7 +12,6 @@ import {
   TextField,
   Typography,
 } from '@mui/material'
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 import { alpha, styled } from '@mui/material/styles'
 import { appScrollbarStyles } from '@/theme/scrollbar'
 

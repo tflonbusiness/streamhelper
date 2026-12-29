@@ -1,8 +1,8 @@
-import DownloadIcon from '@mui/icons-material/Download'
+import { DownloadGlyph as DownloadIcon } from '@/components/Icons'
 import { useTranslation } from 'react-i18next'
 import Button from '@mui/material/Button'
 import { useTheme } from '@mui/material/styles'
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { BonusBuySlot } from '@/api/bonus-buy'
 import { isBonusBuySlotPlaying } from '@/api/bonus-buy'
 import { AppTable } from '@/components/AppTable'
@@ -28,10 +28,7 @@ import {
 } from '@/components/prize-spin/session/prizeSpinSessionStyles'
 import { useNotification } from '@/context/NotificationContext'
 import { downloadBonusBuySlotsXlsx } from '@/lib/bonus-buy-slots-export'
-import {
-  usePatchBonusBuySlot,
-  useReorderBonusBuySlots,
-} from '@/queries/use-bonus-buy'
+import { usePatchBonusBuySlot, useReorderBonusBuySlots } from '@/queries/use-bonus-buy'
 
 type BonusBuySessionSlotsSectionProps = {
   accountId: number
@@ -42,10 +39,7 @@ type BonusBuySessionSlotsSectionProps = {
   widgetNegativeColor?: string | null
 }
 
-function assignDisplayOrder(
-  slots: BonusBuySlot[],
-  orderedIds: number[],
-): BonusBuySlot[] {
+function assignDisplayOrder(slots: BonusBuySlot[], orderedIds: number[]): BonusBuySlot[] {
   const byId = new Map(slots.map((slot) => [slot.id, slot]))
   return orderedIds
     .map((id, index) => {
@@ -58,22 +52,14 @@ function assignDisplayOrder(
     .filter((slot): slot is BonusBuySlot => slot !== null)
 }
 
-export const BonusBuySessionSlotsSection = (
-  props: BonusBuySessionSlotsSectionProps,
-) => {
+export const BonusBuySessionSlotsSection = (props: BonusBuySessionSlotsSectionProps) => {
   const { t } = useTranslation()
   const theme = useTheme()
   const { showSuccess, showError } = useNotification()
-  const patchSlotMutation = usePatchBonusBuySlot(props.accountId, props.bonusBuyId)
-  const reorderSlotsMutation = useReorderBonusBuySlots(
-    props.accountId,
-    props.bonusBuyId,
-  )
+  const { mutateAsync: patchSlot } = usePatchBonusBuySlot(props.accountId, props.bonusBuyId)
+  const reorderSlotsMutation = useReorderBonusBuySlots(props.accountId, props.bonusBuyId)
 
-  const orderedSlotsFromProps = useMemo(
-    () => sortBonusBuySlotsByOrder(props.slots),
-    [props.slots],
-  )
+  const orderedSlotsFromProps = useMemo(() => sortBonusBuySlotsByOrder(props.slots), [props.slots])
 
   const [displaySlots, setDisplaySlots] = useState(orderedSlotsFromProps)
 
@@ -84,11 +70,9 @@ export const BonusBuySessionSlotsSection = (
   const [isExportingSlots, setIsExportingSlots] = useState(false)
   const [deleteSlot, setDeleteSlot] = useState<BonusBuySlot | null>(null)
   const [expandedSlotIds, setExpandedSlotIds] = useState<Set<number>>(new Set())
-  const [slotSort, setSlotSort] = useState<BonusBuySlotSortState>(
-    DEFAULT_BONUS_BUY_SLOT_SORT,
-  )
+  const [slotSort, setSlotSort] = useState<BonusBuySlotSortState>(DEFAULT_BONUS_BUY_SLOT_SORT)
 
-  function handleSlotNameHeaderSort() {
+  const handleSlotNameHeaderSort = useCallback(() => {
     setSlotSort((previous) => {
       if (previous.field === 'createdAt') {
         return { field: 'slotName', direction: 'asc' }
@@ -103,9 +87,9 @@ export const BonusBuySessionSlotsSection = (
 
       return DEFAULT_BONUS_BUY_SLOT_SORT
     })
-  }
+  }, [])
 
-  function handleSortField(field: BonusBuySlotSortField) {
+  const handleSortField = useCallback((field: BonusBuySlotSortField) => {
     setSlotSort((previous) => {
       if (previous.field === field) {
         return {
@@ -116,12 +100,9 @@ export const BonusBuySessionSlotsSection = (
 
       return { field, direction: 'asc' }
     })
-  }
+  }, [])
 
-  const slotNumberById = useMemo(
-    () => buildBonusBuySlotNumberMap(props.slots),
-    [props.slots],
-  )
+  const slotNumberById = useMemo(() => buildBonusBuySlotNumberMap(props.slots), [props.slots])
 
   const manualOrderSort = isDefaultBonusBuySlotManualOrderSort(slotSort)
 
@@ -132,10 +113,7 @@ export const BonusBuySessionSlotsSection = (
     return sortBonusBuySlots(displaySlots, slotSort)
   }, [displaySlots, manualOrderSort, slotSort])
 
-  const slotsSnapshot = useMemo(
-    () => buildBonusBuySlotsSnapshot(props.slots),
-    [props.slots],
-  )
+  const slotsSnapshot = useMemo(() => buildBonusBuySlotsSnapshot(props.slots), [props.slots])
 
   function toggleSlotExpanded(slotId: number) {
     setExpandedSlotIds((previous) => {
@@ -149,14 +127,17 @@ export const BonusBuySessionSlotsSection = (
     })
   }
 
-  async function handleCopySlotName(slot: BonusBuySlot) {
-    try {
-      await navigator.clipboard.writeText(slot.name)
-      showSuccess(t('bonusBuy.slotNameCopied'))
-    } catch {
-      showError(t('bonusBuy.couldNotCopySlotName'))
-    }
-  }
+  const handleCopySlotName = useCallback(
+    async (slot: BonusBuySlot) => {
+      try {
+        await navigator.clipboard.writeText(slot.name)
+        showSuccess(t('bonusBuy.slotNameCopied'))
+      } catch {
+        showError(t('bonusBuy.couldNotCopySlotName'))
+      }
+    },
+    [showSuccess, showError, t],
+  )
 
   function handleDownloadSlots() {
     if (displaySlots.length === 0 || isExportingSlots) {
@@ -170,32 +151,31 @@ export const BonusBuySessionSlotsSection = (
       showSuccess(t('bonusBuy.bonusListExported'))
     } catch (exportError) {
       showError(
-        exportError instanceof Error
-          ? exportError.message
-          : t('bonusBuy.couldNotExportBonusList'),
+        exportError instanceof Error ? exportError.message : t('bonusBuy.couldNotExportBonusList'),
       )
     } finally {
       setIsExportingSlots(false)
     }
   }
 
-  async function handleSetPlaying(slot: BonusBuySlot, playing: boolean) {
-    try {
-      await patchSlotMutation.mutateAsync({
-        slotId: slot.id,
-        body: { status: playing ? 'playing' : 'pending' },
-      })
-      showSuccess(
-        playing ? t('bonusBuy.nowPlayingSet') : t('bonusBuy.nowPlayingCleared'),
-      )
-    } catch (playingError) {
-      showError(
-        playingError instanceof Error
-          ? playingError.message
-          : t('bonusBuy.couldNotUpdatePlaying'),
-      )
-    }
-  }
+  const handleSetPlaying = useCallback(
+    async (slot: BonusBuySlot, playing: boolean) => {
+      try {
+        await patchSlot({
+          slotId: slot.id,
+          body: { status: playing ? 'playing' : 'pending' },
+        })
+        showSuccess(playing ? t('bonusBuy.nowPlayingSet') : t('bonusBuy.nowPlayingCleared'))
+      } catch (playingError) {
+        showError(
+          playingError instanceof Error
+            ? playingError.message
+            : t('bonusBuy.couldNotUpdatePlaying'),
+        )
+      }
+    },
+    [patchSlot, showSuccess, showError, t],
+  )
 
   async function handleReorderSlots(orderedRows: BonusBuySlot[]) {
     const previous = displaySlots
@@ -209,9 +189,7 @@ export const BonusBuySessionSlotsSection = (
     } catch (reorderError) {
       setDisplaySlots(previous)
       showError(
-        reorderError instanceof Error
-          ? reorderError.message
-          : t('bonusBuy.couldNotReorderSlots'),
+        reorderError instanceof Error ? reorderError.message : t('bonusBuy.couldNotReorderSlots'),
       )
     }
   }
@@ -233,9 +211,7 @@ export const BonusBuySessionSlotsSection = (
         },
         onDeleteSlot: setDeleteSlot,
         getSlotNumber: (slot) =>
-          manualOrderSort
-            ? slot.sortOrder
-            : (slotNumberById.get(slot.id) ?? slot.sortOrder),
+          manualOrderSort ? slot.sortOrder : (slotNumberById.get(slot.id) ?? slot.sortOrder),
       }),
     [
       t,
@@ -245,6 +221,10 @@ export const BonusBuySessionSlotsSection = (
       slotSort,
       manualOrderSort,
       slotNumberById,
+      handleSlotNameHeaderSort,
+      handleSortField,
+      handleCopySlotName,
+      handleSetPlaying,
     ],
   )
 

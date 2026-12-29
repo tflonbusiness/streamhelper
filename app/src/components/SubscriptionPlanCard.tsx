@@ -1,11 +1,10 @@
+import { ConfirmGlyph as CheckIcon, BillingGlyph as CreditCardIcon } from '@/components/Icons'
 import Box from '@mui/material/Box'
 import Card from '@mui/material/Card'
 import CardContent from '@mui/material/CardContent'
 import CardActions from '@mui/material/CardActions'
 import Typography from '@mui/material/Typography'
 import { alpha, useTheme, type SxProps, type Theme } from '@mui/material/styles'
-import CheckIcon from '@mui/icons-material/Check'
-import CreditCardIcon from '@mui/icons-material/CreditCard'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { PlanBadge } from '@/components/PlanBadge'
@@ -47,9 +46,7 @@ export function SubscriptionPlanCard({
           borderLeftColor: free
             ? alpha(theme.palette.text.secondary, 0.4)
             : theme.palette.primary.main,
-          background: compact
-            ? `linear-gradient(160deg, ${alpha(theme.palette.primary.main, 0.06)} 0%, ${theme.palette.background.paper} 50%)`
-            : undefined,
+          background: theme.palette.background.paper,
         },
         ...(Array.isArray(sx) ? sx : sx ? [sx] : []),
       ]}

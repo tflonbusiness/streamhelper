@@ -91,7 +91,7 @@ export function GrowingJackpotWidgetCard({
     if (isWinner && !wasWinnerRef.current) {
       const round = view.round
       const soundKey =
-        round.proofToken ?? String(round.id) ?? round.winnerDisplayName ?? 'winner'
+        round.proofToken ?? String(round.id ?? round.winnerDisplayName ?? 'winner')
       if (winnerSoundKeyRef.current !== soundKey) {
         winnerSoundKeyRef.current = soundKey
         firstReactionLightningAudio.playWinner()
@@ -289,7 +289,7 @@ function Stat(props: {
       <Typography
         sx={{
           color: props.dimColor,
-          fontSize: Math.max(10, 11 * props.scale),
+          fontSize: Math.max(13, 14 * props.scale),
           fontWeight: 600,
           textTransform: 'uppercase',
         }}

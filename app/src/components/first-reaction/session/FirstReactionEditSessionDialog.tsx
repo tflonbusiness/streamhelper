@@ -1,3 +1,4 @@
+import { SaveGlyph as SaveIcon } from '@/components/Icons'
 import {
   Button,
   Dialog,
@@ -7,7 +8,6 @@ import {
   Stack,
   TextField,
 } from '@mui/material'
-import SaveIcon from '@mui/icons-material/Save'
 import { styled } from '@mui/material/styles'
 import { type FormEvent, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'

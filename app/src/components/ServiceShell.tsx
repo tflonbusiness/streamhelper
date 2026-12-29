@@ -1,15 +1,11 @@
+import { BackGlyph as ChevronLeftIcon, ForwardGlyph as ChevronRightIcon, BillingGlyph as CreditCardIcon, LogoutGlyph as LogoutIcon, SwapGlyph as SwapHorizIcon } from '@/components/Icons'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
 import IconButton from '@mui/material/IconButton'
 import ListItemButton from '@mui/material/ListItemButton'
 import Tooltip from '@mui/material/Tooltip'
 import Typography from '@mui/material/Typography'
-import type { SvgIconComponent } from '@mui/icons-material'
-import ChevronLeftIcon from '@mui/icons-material/ChevronLeft'
-import ChevronRightIcon from '@mui/icons-material/ChevronRight'
-import CreditCardIcon from '@mui/icons-material/CreditCard'
-import LogoutIcon from '@mui/icons-material/Logout'
-import SwapHorizIcon from '@mui/icons-material/SwapHoriz'
+import type { SvgIconComponent } from '@/components/Icons'
 import { alpha, styled } from '@mui/material/styles'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -70,7 +66,7 @@ const MobileHeaderInner = styled(Box)(({ theme }) => ({
 const MobileBrandLockup = styled(Box)(({ theme }) => ({
   display: 'flex',
   alignItems: 'center',
-  gap: theme.spacing(1.25),
+  gap: theme.spacing(1),
   minWidth: 0,
   flex: 1,
 }))
@@ -255,7 +251,7 @@ const SidebarUserAvatar = styled(Box)(({ theme }) => ({
   backgroundColor: alpha(colors.purple[500], 0.12),
   color: colors.purple[400],
   fontSize: '0.75rem',
-  fontWeight: 700,
+  fontWeight: 600,
   lineHeight: 1,
 }))
 

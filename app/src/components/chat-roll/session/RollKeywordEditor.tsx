@@ -1,7 +1,7 @@
+import {KeywordGlyph} from '@/components/Icons'
+import { EditGlyph as EditRounded, ConfirmGlyph as CheckRounded } from '@/components/Icons'
 import { useEffect, useRef, useState } from 'react'
 import { CircularProgress, IconButton } from '@mui/material'
-import EditRounded from '@mui/icons-material/EditRounded'
-import CheckRounded from '@mui/icons-material/CheckRounded'
 import { useTranslation } from 'react-i18next'
 
 export function RollKeywordEditor({
@@ -59,7 +59,7 @@ export function RollKeywordEditor({
       }}
     >
       <label>
-        <span aria-live="polite">
+        <span aria-live="polite"><KeywordGlyph size={14}/>
           {t(
             invalid
               ? 'chatRoll.keywordRequired'

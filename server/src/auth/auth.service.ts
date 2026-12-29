@@ -1909,6 +1909,7 @@ export class AuthService {
       provider: row.provider,
       providerUserId: row.providerUserId,
       displayName: row.displayName,
+      nickColor: row.nickColor,
       roleIds: row.roleIds,
       joinedAt: row.joinedAt.toISOString(),
       isEligibleForRoll: row.isEligibleForRoll,

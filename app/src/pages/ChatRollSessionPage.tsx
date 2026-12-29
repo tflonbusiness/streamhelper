@@ -1,10 +1,9 @@
+import { NickColors, nicknameColor } from '@/components/chat-roll/session/nickname-color'
+import { SearchGlyph as SearchRounded, DrawGlyph as ShuffleRounded, ConfirmGlyph as CheckRounded, CompactGlyph as DensitySmallRounded, ConfigureGlyph as TuneRounded, ChatGlyph as ChatBubbleOutlineRounded, ClearGlyph as DeleteSweepOutlined, DeleteGlyph as DeleteIcon, CopyGlyph as ContentCopyIcon, PauseGlyph as PauseIcon, PlayGlyph as PlayArrowIcon, WinnerGlyph as EmojiEventsIcon, ParticipantsGlyph as GroupIcon } from '@/components/Icons'
 import { WinnerCount } from '@/components/chat-roll/session/WinnerCount'
 import { useVirtualizer } from '@tanstack/react-virtual'
 import { MenuItem, Select, CircularProgress, InputAdornment } from '@mui/material'
-import SearchRounded from '@mui/icons-material/SearchRounded'
-import ShuffleRounded from '@mui/icons-material/ShuffleRounded'
-import CheckRounded from '@mui/icons-material/CheckRounded'
-import { RollAvatar } from '@/components/chat-roll/session/RollAvatar'
+import { Nickname, RollAvatar } from '@/components/chat-roll/session/RollAvatar'
 import { RollKeywordEditor } from '@/components/chat-roll/session/RollKeywordEditor'
 import type { RollPresentation } from '@/api/chat-roll'
 import '@/components/chat-roll/session/chat-roll-session.css'
@@ -23,19 +22,9 @@ import {
   Typography,
 } from '@mui/material'
 import { ChatRollPanels } from '@/components/chat-roll/session/ChatRollPanels'
-import DensitySmallRounded from '@mui/icons-material/DensitySmallRounded'
 import { colors } from '@/theme/colors'
-import TuneRounded from '@mui/icons-material/TuneRounded'
-import ChatBubbleOutlineRounded from '@mui/icons-material/ChatBubbleOutlineRounded'
-import DeleteSweepOutlined from '@mui/icons-material/DeleteSweepOutlined'
 import { useTheme } from '@mui/material/styles'
 import { useTranslation } from 'react-i18next'
-import DeleteIcon from '@mui/icons-material/DeleteOutlineRounded'
-import ContentCopyIcon from '@mui/icons-material/ContentCopy'
-import PauseIcon from '@mui/icons-material/Pause'
-import PlayArrowIcon from '@mui/icons-material/PlayArrow'
-import EmojiEventsIcon from '@mui/icons-material/EmojiEvents'
-import GroupIcon from '@mui/icons-material/Group'
 import {
   type ReactNode,
   useCallback,
@@ -457,7 +446,7 @@ function NameListCard({
                       >
                         <Tooltip title={row.displayName} arrow>
                           <ListRowNameTooltipWrap>
-                            <ListRowName variant="body2">{row.displayName}</ListRowName>
+                            <ListRowName variant="body2"><Nickname name={row.displayName} /></ListRowName>
                           </ListRowNameTooltipWrap>
                         </Tooltip>
                         {renderRowSubtitle?.(row)}
@@ -630,6 +619,10 @@ function ChatRollSessionWorkspace(props: ChatRollSessionWorkspaceProps) {
     [participantsForDisplay, participantActiveCount],
   )
 
+  const nickColors = useMemo(
+    () => new Map(participantsForDisplay.map(p => [p.displayName, nicknameColor(p.displayName, p.nickColor)])),
+    [participantsForDisplay],
+  )
   const winsForDisplay = useMemo(() => sortChatRollWinsForDisplay(wins), [wins])
 
   const winnerSectionCounts = useMemo(() => {
@@ -922,6 +915,7 @@ function ChatRollSessionWorkspace(props: ChatRollSessionWorkspaceProps) {
   }, [success, rollRevealOpen])
   return (
     <ModulePageShell moduleId="chat-roll" spacing={0} sx={chatRollSessionPageShellSx(theme)}>
+      <NickColors.Provider value={nickColors}>
       <ModulePageSections
         className="cr-workspace"
         sx={{
@@ -1382,6 +1376,7 @@ function ChatRollSessionWorkspace(props: ChatRollSessionWorkspaceProps) {
           onClose={handleRollRevealClose}
         />
       )}
+      </NickColors.Provider>
     </ModulePageShell>
   )
 }

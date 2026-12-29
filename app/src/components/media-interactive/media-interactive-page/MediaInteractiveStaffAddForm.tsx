@@ -1,3 +1,4 @@
+import { CreateGlyph as AddIcon } from '@/components/Icons'
 import {
   Button,
   FormControl,
@@ -8,7 +9,6 @@ import {
   TextField,
   Typography,
 } from '@mui/material'
-import AddIcon from '@mui/icons-material/Add'
 import { styled } from '@mui/material/styles'
 import { useTranslation } from 'react-i18next'
 import { inputFieldSx } from '@/theme/colors'

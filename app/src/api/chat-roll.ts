@@ -62,6 +62,7 @@ export type ChatRollParticipant = {
   provider: 'kick' | 'twitch' | 'youtube' | null
   providerUserId: string | null
   displayName: string
+  nickColor?: string | null
   roleIds: ChatRollRoleId[]
   joinedAt: string
   isEligibleForRoll: boolean

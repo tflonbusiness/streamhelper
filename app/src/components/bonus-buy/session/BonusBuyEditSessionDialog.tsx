@@ -1,3 +1,4 @@
+import { SaveGlyph as SaveIcon } from '@/components/Icons'
 import { useTranslation } from 'react-i18next'
 import {
   Button,
@@ -6,7 +7,6 @@ import {
   DialogContent,
   DialogTitle,
 } from '@mui/material'
-import SaveIcon from '@mui/icons-material/Save'
 import { styled } from '@mui/material/styles'
 import { useState } from 'react'
 import type { BonusBuyRecord } from '@/api/bonus-buy'

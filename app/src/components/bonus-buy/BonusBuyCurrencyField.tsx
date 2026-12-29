@@ -29,7 +29,7 @@ const SymbolBadge = styled(Typography)(({ theme }) => ({
   alignItems: 'center',
   justifyContent: 'center',
   minWidth: 28,
-  fontWeight: 700,
+  fontWeight: 600,
   color: theme.palette.text.primary,
 }))
 

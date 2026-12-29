@@ -68,9 +68,10 @@ export const BonusBuyEditSlotForm = (props: BonusBuyEditSlotFormProps) => {
     }
   }, [props.slot, reset])
 
+  const { onValidChange } = props
   useEffect(() => {
-    props.onValidChange?.(isValid)
-  }, [isValid, props.onValidChange])
+    onValidChange?.(isValid)
+  }, [isValid, onValidChange])
 
   return (
     <Box

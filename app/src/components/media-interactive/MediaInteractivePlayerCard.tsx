@@ -1,3 +1,4 @@
+import { TrackGlyph as MusicNoteIcon, PauseGlyph as PauseRoundedIcon, PlayGlyph as PlayArrowRoundedIcon, NextGlyph as SkipNextRoundedIcon } from '@/components/Icons'
 import {
   Box,
   IconButton,
@@ -5,10 +6,6 @@ import {
   Stack,
   Typography,
 } from '@mui/material'
-import MusicNoteIcon from '@mui/icons-material/MusicNote'
-import PauseRoundedIcon from '@mui/icons-material/PauseRounded'
-import PlayArrowRoundedIcon from '@mui/icons-material/PlayArrowRounded'
-import SkipNextRoundedIcon from '@mui/icons-material/SkipNextRounded'
 import { alpha, styled } from '@mui/material/styles'
 import { useTranslation } from 'react-i18next'
 import { formatDuration, type MediaInteractiveItem } from '@/api/media-interactive'

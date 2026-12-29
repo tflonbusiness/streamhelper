@@ -1,5 +1,5 @@
+import { StatsGlyph as BarChartIcon } from '@/components/Icons'
 import { Box, Chip, Stack, Typography } from '@mui/material'
-import BarChartIcon from '@mui/icons-material/BarChart'
 import { alpha, styled, useTheme } from '@mui/material/styles'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'

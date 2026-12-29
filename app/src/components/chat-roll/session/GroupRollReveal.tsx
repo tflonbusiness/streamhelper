@@ -1,9 +1,9 @@
+import { ConfirmGlyph as CheckRounded } from '@/components/Icons'
 import { memo, useCallback, useEffect, useRef, useState } from 'react'
 import { motion } from 'motion/react'
-import CheckRounded from '@mui/icons-material/CheckRounded'
 import { useTranslation } from 'react-i18next'
 import type { ChatRollParticipant, ChatRollWin } from '@/api/chat-roll'
-import { RollAvatar } from './RollAvatar'
+import { Nickname, RollAvatar } from './RollAvatar'
 
 type GroupProps = {
   entries: ChatRollParticipant[]
@@ -67,7 +67,7 @@ const WinnerLane = memo(function WinnerLane({
             return (
               <div key={index} className="cr-slot-name">
                 <RollAvatar name={nick} />
-                <bdi>{nick}</bdi>
+                <Nickname name={nick} />
               </div>
             )
           })}

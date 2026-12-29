@@ -2,14 +2,14 @@ import { alpha, type SxProps, type Theme } from '@mui/material/styles'
 
 export const colors = {
   neutral: {
-    950: '#101216',
-    900: '#1B1E25',
-    850: '#242832',
-    800: '#303541',
-    700: '#414856',
+    950: '#0D0E10',
+    900: '#141518',
+    850: '#1B1C20',
+    800: '#26282D',
+    700: '#393C43',
     500: '#788394',
-    400: '#929DB1',
-    300: '#C2CAD9',
+    400: '#9A9FAB',
+    300: '#BBC0CB',
     100: '#F2F4F8',
   },
   widget: {

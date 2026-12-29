@@ -1,3 +1,4 @@
+import {PlayGlyph} from '@/components/Icons'
 import {
   Box,
   Button,
@@ -178,7 +179,7 @@ export function MediaInteractiveSettingsDialog({
                   }}
                 >
                   <ToggleButton value="youtube">
-                    <Box component="span" sx={{ color: '#ff6269', fontSize: 16 }} aria-hidden>▶</Box>
+                    <Box component="span" sx={{ color: '#ff6269', fontSize: 16 }} aria-hidden><PlayGlyph size={16}/></Box>
                     YouTube
                   </ToggleButton>
                   <ToggleButton value="yandex">

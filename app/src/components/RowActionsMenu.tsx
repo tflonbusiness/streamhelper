@@ -1,3 +1,4 @@
+import { OptionsGlyph as MoreVertIcon } from '@/components/Icons'
 import {
   IconButton,
   ListItemIcon,
@@ -5,7 +6,6 @@ import {
   Menu,
   MenuItem,
 } from '@mui/material'
-import MoreVertIcon from '@mui/icons-material/MoreVert'
 import { useId, useState } from 'react'
 
 export type RowAction = {

@@ -1,4 +1,4 @@
-import CloseRounded from '@mui/icons-material/CloseRounded'
+import { CloseGlyph as CloseRounded } from '@/components/Icons'
 import { Button, Drawer, IconButton, useMediaQuery, Stack, Typography } from '@mui/material'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'

@@ -1,4 +1,4 @@
-import SensorsIcon from '@mui/icons-material/Sensors'
+import { LiveGlyph as SensorsIcon } from '@/components/Icons'
 import {
   Button,
   LinearProgress,
@@ -27,7 +27,7 @@ type GrowingJackpotRoundSectionProps = {
 
 const CommandDisplay = styled(Typography)(({ theme }) => ({
   fontSize: '1.75rem',
-  fontWeight: 800,
+  fontWeight: 600,
   letterSpacing: '-0.02em',
   fontVariantNumeric: 'tabular-nums',
   color: theme.palette.text.primary,

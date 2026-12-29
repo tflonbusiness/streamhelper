@@ -73,7 +73,7 @@ export function FirstReactionHistorySection({
     limit: LIVE_PEEK_LIMIT,
   })
 
-  const records = recordsResult?.records ?? []
+  const records = useMemo(() => recordsResult?.records ?? [], [recordsResult?.records])
   const listEnvelope: EntitlementEnvelope | undefined = hasEntitlementEnvelope(
     recordsResult,
   )

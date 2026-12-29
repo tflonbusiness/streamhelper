@@ -1,3 +1,4 @@
+import { ExternalGlyph as OpenInNewIcon } from '@/components/Icons'
 import Box from '@mui/material/Box'
 import Card from '@mui/material/Card'
 import CardContent from '@mui/material/CardContent'
@@ -5,7 +6,6 @@ import Link from '@mui/material/Link'
 import Skeleton from '@mui/material/Skeleton'
 import Typography from '@mui/material/Typography'
 
-import OpenInNewIcon from '@mui/icons-material/OpenInNew'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { KickChannelNotFoundError } from '@/api/kick-channel'

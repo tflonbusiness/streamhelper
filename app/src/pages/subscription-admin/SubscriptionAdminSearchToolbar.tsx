@@ -1,3 +1,4 @@
+import { SearchGlyph as SearchIcon } from '@/components/Icons'
 import {
   Button,
   InputAdornment,
@@ -5,7 +6,6 @@ import {
   TextField,
   Typography,
 } from '@mui/material'
-import SearchIcon from '@mui/icons-material/Search'
 import { useTranslation } from 'react-i18next'
 import { inputFieldSx } from '@/theme/colors'
 

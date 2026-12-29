@@ -3,7 +3,7 @@ import Card from '@mui/material/Card'
 import CardContent from '@mui/material/CardContent'
 import Typography from '@mui/material/Typography'
 import { alpha, useTheme } from '@mui/material/styles'
-import type { SvgIconComponent } from '@mui/icons-material'
+import type { SvgIconComponent } from '@/components/Icons'
 import { IconTile } from '@/components/IconTile'
 import { cardSx } from '@/theme/colors'
 

@@ -1,22 +1,13 @@
+import { MenuGlyph as MenuIcon, CloseGlyph as CloseIcon, BackGlyph as ChevronLeftIcon, ForwardGlyph as ChevronRightIcon, BillingGlyph as CreditCardIcon, DashboardGlyph as DashboardOutlinedIcon, CatalogGlyph as WidgetsOutlinedIcon, TeamGlyph as GroupOutlinedIcon, LogoutGlyph as LogoutIcon, SwapGlyph as SwapHorizIcon } from '@/components/Icons'
 import Drawer from '@mui/material/Drawer'
 import useMediaQuery from '@mui/material/useMediaQuery'
-import MenuIcon from '@mui/icons-material/Menu'
-import CloseIcon from '@mui/icons-material/Close'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
 import IconButton from '@mui/material/IconButton'
 import ListItemButton from '@mui/material/ListItemButton'
 import Tooltip from '@mui/material/Tooltip'
 import Typography from '@mui/material/Typography'
-import type { SvgIconComponent } from '@mui/icons-material'
-import ChevronLeftIcon from '@mui/icons-material/ChevronLeft'
-import ChevronRightIcon from '@mui/icons-material/ChevronRight'
-import CreditCardIcon from '@mui/icons-material/CreditCard'
-import DashboardOutlinedIcon from '@mui/icons-material/DashboardOutlined'
-import WidgetsOutlinedIcon from '@mui/icons-material/WidgetsOutlined'
-import GroupOutlinedIcon from '@mui/icons-material/GroupOutlined'
-import LogoutIcon from '@mui/icons-material/Logout'
-import SwapHorizIcon from '@mui/icons-material/SwapHoriz'
+import type { SvgIconComponent } from '@/components/Icons'
 import { alpha, styled, ThemeProvider, useTheme } from '@mui/material/styles'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -406,7 +397,7 @@ function SidebarNavLink({
       {({ isActive }) => (
         <SidebarNavButton tabIndex={-1} role="presentation" selected={isActive} collapsed={collapsed}>
           <NavIconSlot>
-            <Icon aria-hidden />
+            <Icon aria-hidden state={isActive?"active":"idle"} />
           </NavIconSlot>
           {!collapsed ? <Typography variant="body2">{label}</Typography> : null}
         </SidebarNavButton>

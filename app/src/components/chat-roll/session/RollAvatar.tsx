@@ -1,8 +1,12 @@
-// Kick chat events supply the display name but no profile image.
+import { useNickColor } from './nickname-color'
+
+export function Nickname({ name }: { name: string }) {
+  return <bdi style={{ color: useNickColor(name) }}>{name}</bdi>
+}
+
 export function RollAvatar({ name }: { name: string }) {
-  const hue = [197, 165, 251, 30, 330][(name.charCodeAt(0) + name.length) % 5] ?? 197
   return (
-    <span aria-hidden className="cr-avatar" style={{ color: 'hsl(' + hue + ' 92% 79%)' }}>
+    <span aria-hidden className="cr-avatar" style={{ color: useNickColor(name) }}>
       {Array.from(name)[0]?.toUpperCase()}
     </span>
   )

@@ -1,6 +1,5 @@
+import { CopyGlyph as ContentCopyIcon, DeleteGlyph as DeleteIcon } from '@/components/Icons'
 import { IconButton, Stack } from '@mui/material'
-import ContentCopyIcon from '@mui/icons-material/ContentCopy'
-import DeleteIcon from '@mui/icons-material/Delete'
 import { alpha, styled, type Theme } from '@mui/material/styles'
 import type { TFunction } from 'i18next'
 import type { PrizeSpinWin } from '@/api/prize-spin'

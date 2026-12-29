@@ -1,6 +1,5 @@
+import { SuccessGlyph as CheckCircleOutlineOutlinedIcon, FailedGlyph as HighlightOffOutlinedIcon } from '@/components/Icons'
 import { Chip, Tooltip, CircularProgress } from '@mui/material'
-import CheckCircleOutlineOutlinedIcon from '@mui/icons-material/CheckCircleOutlineOutlined'
-import HighlightOffOutlinedIcon from '@mui/icons-material/HighlightOffOutlined'
 import { useEffect, useState, type ReactElement } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { ChatRollWin } from '@/api/chat-roll'

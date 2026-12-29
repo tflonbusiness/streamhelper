@@ -1,5 +1,5 @@
+import { LoadingScreen } from './components/LoadingScreen'
 import { createBrowserRouter, Navigate } from 'react-router-dom'
-import { AppShell } from './components/AppShell'
 import {
   AccountActiveRoute,
   GuestRoute,
@@ -8,36 +8,17 @@ import {
   SubscriptionAccessRoute,
 } from './components/ProtectedRoute'
 import { ServicePortalRoute } from './components/ServicePortalRoute'
-import { ServiceShell } from './components/ServiceShell'
-import { ContinueWorkspacePage } from './pages/ContinueWorkspacePage'
-import { DashboardHomePage } from './pages/DashboardHomePage'
-import { LoginPage } from './pages/LoginPage'
-import { BonusBuyPage } from './pages/BonusBuyPage'
-import { BonusBuySessionPage } from './pages/BonusBuySessionPage'
-import { BonusBuyStreamWidgetPage } from './pages/BonusBuyStreamWidgetPage'
-import { ModulesPage } from './pages/ModulesPage'
-import { ChatRollPage } from './pages/ChatRollPage'
-import { ChatRollSessionPage } from './pages/ChatRollSessionPage'
-import { ChatRollStreamWidgetPage } from './pages/ChatRollStreamWidgetPage'
-import { PrizeSpinPage } from './pages/PrizeSpinPage'
-import { PrizeSpinSessionPage } from './pages/PrizeSpinSessionPage'
-import { PrizeSpinStreamWidgetPage } from './pages/PrizeSpinStreamWidgetPage'
-import { SubscriptionPage } from './pages/SubscriptionPage'
-import { SubscriptionAdminPage } from './pages/SubscriptionAdminPage'
-import { TeamPage } from './pages/TeamPage'
-import { MediaInteractivePage } from './pages/MediaInteractivePage'
-import { MediaInteractiveStreamWidgetPage } from './pages/MediaInteractiveStreamWidgetPage'
-import { FirstReactionPage } from './pages/FirstReactionPage'
-import { FirstReactionSessionPage } from './pages/FirstReactionSessionPage'
-import { FirstReactionStreamWidgetPage } from './pages/FirstReactionStreamWidgetPage'
-import { GrowingJackpotPage } from './pages/GrowingJackpotPage'
-import { GrowingJackpotSessionPage } from './pages/GrowingJackpotSessionPage'
-import { GrowingJackpotStreamWidgetPage } from './pages/GrowingJackpotStreamWidgetPage'
 
 export const appRouter = createBrowserRouter([
   {
     element: <GuestRoute />,
-    children: [{ path: '/login', element: <LoginPage /> }],
+    hydrateFallbackElement: <LoadingScreen />,
+    children: [
+      {
+        path: '/login',
+        lazy: async () => ({ Component: (await import('./pages/LoginPage')).LoginPage }),
+      },
+    ],
   },
   {
     path: '/service/login',
@@ -45,27 +26,48 @@ export const appRouter = createBrowserRouter([
   },
   {
     path: '/modules/bonus-buy/widget/:ucid',
-    element: <BonusBuyStreamWidgetPage />,
+    hydrateFallbackElement: <div />,
+    lazy: async () => ({
+      Component: (await import('./pages/BonusBuyStreamWidgetPage')).BonusBuyStreamWidgetPage,
+    }),
   },
   {
     path: '/modules/prize-spin/widget/:ucid',
-    element: <PrizeSpinStreamWidgetPage />,
+    hydrateFallbackElement: <div />,
+    lazy: async () => ({
+      Component: (await import('./pages/PrizeSpinStreamWidgetPage')).PrizeSpinStreamWidgetPage,
+    }),
   },
   {
     path: '/modules/chat-roll/widget/:ucid',
-    element: <ChatRollStreamWidgetPage />,
+    hydrateFallbackElement: <div />,
+    lazy: async () => ({
+      Component: (await import('./pages/ChatRollStreamWidgetPage')).ChatRollStreamWidgetPage,
+    }),
   },
   {
     path: '/modules/media-interactive/widget/:ucid',
-    element: <MediaInteractiveStreamWidgetPage />,
+    hydrateFallbackElement: <div />,
+    lazy: async () => ({
+      Component: (await import('./pages/MediaInteractiveStreamWidgetPage'))
+        .MediaInteractiveStreamWidgetPage,
+    }),
   },
   {
     path: '/modules/first-reaction/widget/:ucid',
-    element: <FirstReactionStreamWidgetPage />,
+    hydrateFallbackElement: <div />,
+    lazy: async () => ({
+      Component: (await import('./pages/FirstReactionStreamWidgetPage'))
+        .FirstReactionStreamWidgetPage,
+    }),
   },
   {
     path: '/modules/growing-jackpot/widget/:ucid',
-    element: <GrowingJackpotStreamWidgetPage />,
+    hydrateFallbackElement: <div />,
+    lazy: async () => ({
+      Component: (await import('./pages/GrowingJackpotStreamWidgetPage'))
+        .GrowingJackpotStreamWidgetPage,
+    }),
   },
   {
     path: '/internal/subscriptions',
@@ -73,13 +75,21 @@ export const appRouter = createBrowserRouter([
   },
   {
     element: <ProtectedRoute />,
+    hydrateFallbackElement: <LoadingScreen />,
     children: [
-      { path: '/continue', element: <ContinueWorkspacePage /> },
+      {
+        path: '/continue',
+        lazy: async () => ({
+          Component: (await import('./pages/ContinueWorkspacePage')).ContinueWorkspacePage,
+        }),
+      },
       {
         element: <ServicePortalRoute />,
         children: [
           {
-            element: <ServiceShell />,
+            lazy: async () => ({
+              Component: (await import('./components/ServiceShell')).ServiceShell,
+            }),
             children: [
               {
                 path: '/service',
@@ -87,68 +97,127 @@ export const appRouter = createBrowserRouter([
               },
               {
                 path: '/service/subscriptions',
-                element: <SubscriptionAdminPage />,
+                lazy: async () => ({
+                  Component: (await import('./pages/SubscriptionAdminPage')).SubscriptionAdminPage,
+                }),
               },
             ],
           },
         ],
       },
       {
-        element: <AppShell />,
+        lazy: async () => ({ Component: (await import('./components/AppShell')).AppShell }),
         children: [
-          { path: '/dashboard', element: <DashboardHomePage /> },
+          {
+            path: '/dashboard',
+            lazy: async () => ({
+              Component: (await import('./pages/DashboardHomePage')).DashboardHomePage,
+            }),
+          },
           {
             element: <AccountActiveRoute />,
             children: [
               {
                 element: <SubscriptionAccessRoute />,
                 children: [
-                  { path: '/modules', element: <ModulesPage /> },
-                  { path: '/modules/bonus-buy', element: <BonusBuyPage /> },
+                  {
+                    path: '/modules',
+                    lazy: async () => ({
+                      Component: (await import('./pages/ModulesPage')).ModulesPage,
+                    }),
+                  },
+                  {
+                    path: '/modules/bonus-buy',
+                    lazy: async () => ({
+                      Component: (await import('./pages/BonusBuyPage')).BonusBuyPage,
+                    }),
+                  },
                   {
                     path: '/modules/bonus-buy/:id',
-                    element: <BonusBuySessionPage />,
+                    lazy: async () => ({
+                      Component: (await import('./pages/BonusBuySessionPage')).BonusBuySessionPage,
+                    }),
                   },
-                  { path: '/modules/prize-spin', element: <PrizeSpinPage /> },
+                  {
+                    path: '/modules/prize-spin',
+                    lazy: async () => ({
+                      Component: (await import('./pages/PrizeSpinPage')).PrizeSpinPage,
+                    }),
+                  },
                   {
                     path: '/modules/prize-spin/:id',
-                    element: <PrizeSpinSessionPage />,
+                    lazy: async () => ({
+                      Component: (await import('./pages/PrizeSpinSessionPage'))
+                        .PrizeSpinSessionPage,
+                    }),
                   },
-                  { path: '/modules/chat-roll', element: <ChatRollPage /> },
+                  {
+                    path: '/modules/chat-roll',
+                    lazy: async () => ({
+                      Component: (await import('./pages/ChatRollPage')).ChatRollPage,
+                    }),
+                  },
                   {
                     path: '/modules/chat-roll/:id',
-                    element: <ChatRollSessionPage />,
+                    lazy: async () => ({
+                      Component: (await import('./pages/ChatRollSessionPage')).ChatRollSessionPage,
+                    }),
                   },
                   {
                     path: '/modules/media-interactive',
-                    element: <MediaInteractivePage />,
+                    lazy: async () => ({
+                      Component: (await import('./pages/MediaInteractivePage'))
+                        .MediaInteractivePage,
+                    }),
                   },
                   {
                     path: '/modules/first-reaction',
-                    element: <FirstReactionPage />,
+                    lazy: async () => ({
+                      Component: (await import('./pages/FirstReactionPage')).FirstReactionPage,
+                    }),
                   },
                   {
                     path: '/modules/first-reaction/:id',
-                    element: <FirstReactionSessionPage />,
+                    lazy: async () => ({
+                      Component: (await import('./pages/FirstReactionSessionPage'))
+                        .FirstReactionSessionPage,
+                    }),
                   },
                   {
                     path: '/modules/growing-jackpot',
-                    element: <GrowingJackpotPage />,
+                    lazy: async () => ({
+                      Component: (await import('./pages/GrowingJackpotPage')).GrowingJackpotPage,
+                    }),
                   },
                   {
                     path: '/modules/growing-jackpot/:id',
-                    element: <GrowingJackpotSessionPage />,
+                    lazy: async () => ({
+                      Component: (await import('./pages/GrowingJackpotSessionPage'))
+                        .GrowingJackpotSessionPage,
+                    }),
                   },
                   {
                     element: <OwnerRoute />,
-                    children: [{ path: '/team', element: <TeamPage /> }],
+                    children: [
+                      {
+                        path: '/team',
+                        lazy: async () => ({
+                          Component: (await import('./pages/TeamPage')).TeamPage,
+                        }),
+                      },
+                    ],
                   },
                 ],
               },
               {
                 element: <OwnerRoute />,
                 children: [
-                  { path: '/subscription', element: <SubscriptionPage /> },
+                  {
+                    path: '/subscription',
+                    lazy: async () => ({
+                      Component: (await import('./pages/SubscriptionPage')).SubscriptionPage,
+                    }),
+                  },
                 ],
               },
             ],

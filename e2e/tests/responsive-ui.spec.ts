@@ -585,3 +585,71 @@ test.describe('Narrow touch screens', () => {
     }
   })
 })
+
+test('Chat Roll refreshes chat and participants after a new message', async ({page}) => {
+  let live = false
+  await page.route('**/accounts/1/kick/chat/**', route => route.fulfill({ json: {
+    slug: 'streamer', messages: live ? [{
+      id: 'm1', senderName: 'newviewer', senderColor: '#65D2FF', content: ' !GO ', receivedAt: session.createdAt,
+    }, {id: 'm2', senderName: 'someone', content: 'hello', receivedAt: session.createdAt}] : [],
+  }}))
+  await page.route('**/accounts/1/chat-rolls/2/participants**', route => route.fulfill({ json: {
+    participants: live ? [{
+      id: 2, displayName: 'newviewer', nickColor: '#65D2FF', isEligibleForRoll: true,
+      roleIds: ['viewer'], joinedAt: session.createdAt,
+    }] : [],
+  }}))
+  await page.goto('/modules/chat-roll/2')
+  await expect(page.getByText('Ждём сообщений', {exact: true})).toBeVisible()
+  live = true
+  const nick = page.getByText('newviewer', { exact: true })
+  await expect(nick).toHaveCount(2, { timeout: 1900 })
+  for (const label of await nick.all()) await expect(label).toHaveCSS('color', 'rgb(101, 210, 255)')
+})
+
+test('Bonus Buy supports manual scrolling and resumes only with motion enabled', async ({page}) => {
+  await page.route('**/bonus-buys/widget/**', route => route.fulfill({json: {
+    status: 'active', record: {id: 1, name: 'Test', startBalance: '1000', currencyCode: 'USD'},
+    slots: Array.from({length: 30}, (_, i) => ({
+      id: i+1, sortOrder: i+1, name: 'Slot '+i, purchaseAmount: '10',
+      winAmount: null, multiplier: null, status: 'pending', providerName: null,
+    })),
+    settings: {width: 400, height: 560, padding: 12, borderRadius: 18,
+      ...Object.fromEntries(['background','surface','border','accent','positive','negative','live','textMuted']
+        .map(key => [key+'Color','#344358'])),
+    },
+  }}))
+  for (const reducedMotion of ['no-preference','reduce'] as const) {
+    await page.emulateMedia({reducedMotion})
+    await page.goto('/modules/bonus-buy/widget/550e8400-e29b-41d4-a716-446655440000')
+    const box = page.locator('div[tabindex="0"]').filter({hasText: 'Slot 29'}).first()
+    const top = () => box.evaluate(el => el.scrollTop)
+    await box.hover()
+    if (reducedMotion === 'no-preference') await expect.poll(top).toBeGreaterThan(5)
+    await page.mouse.wheel(0,350)
+    await expect.poll(top, {timeout: 1200}).toBeGreaterThan(300)
+    const paused = await top()
+    await page.waitForTimeout(300)
+    expect(await top()).toBe(paused)
+    if (reducedMotion === 'no-preference') await expect.poll(top,{timeout:6500}).toBeGreaterThan(paused)
+  }
+})
+
+test('First Reaction keeps the keyword through the winner frame and clears after exit', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const view = { status: 'active', width: 520, height: 154, phase: 'accepting',
+    keyword: '!speed', acceptingStartedAt: new Date().toISOString(),
+    acceptDeadlineAt: new Date(Date.now() + 90000).toISOString(), winner: null }
+  let payload: object = view
+  await page.route('**/first-reactions/widget/**', r => r.fulfill({ json: payload }))
+  await page.goto('/modules/first-reaction/widget/550e8400-e29b-41d4-a716-446655440000')
+  const frame = page.getByRole('status')
+  await expect(frame).toHaveAccessibleName(/!speed/i)
+  payload = { ...view, phase: 'closed', keyword: null, winner: { id: 1, winnerDisplayName: 'TestWinner' } }
+  await expect(frame).toHaveAccessibleName(/TestWinner.*!speed/i)
+  payload = { ...view, phase: 'idle', keyword: null }
+  await expect(frame).toHaveCount(0)
+  await expect(page.locator('#root')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+  payload = { ...view, keyword: '!next' }
+  await expect(frame).toHaveAccessibleName(/!next/i)
+})

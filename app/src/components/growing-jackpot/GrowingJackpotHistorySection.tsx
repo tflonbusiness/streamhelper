@@ -75,7 +75,7 @@ export function GrowingJackpotHistorySection({
     limit: LIVE_PEEK_LIMIT,
   })
 
-  const sessions = recordsResult?.sessions ?? []
+  const sessions = useMemo(() => recordsResult?.sessions ?? [], [recordsResult?.sessions])
   const listEnvelope: EntitlementEnvelope | undefined = hasEntitlementEnvelope(
     recordsResult,
   )

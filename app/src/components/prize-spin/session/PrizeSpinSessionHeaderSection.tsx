@@ -1,7 +1,5 @@
+import { ArchiveGlyph as ArchiveIcon, DownloadGlyph as DownloadIcon, EditGlyph as EditIcon } from '@/components/Icons'
 import { Button, Stack } from '@mui/material'
-import ArchiveIcon from '@mui/icons-material/Archive'
-import DownloadIcon from '@mui/icons-material/Download'
-import EditIcon from '@mui/icons-material/Edit'
 import { styled } from '@mui/material/styles'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'

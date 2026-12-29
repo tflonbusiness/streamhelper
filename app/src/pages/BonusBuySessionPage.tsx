@@ -61,7 +61,7 @@ export const BonusBuySessionPage = () => {
   )
 
   const record = session?.record ?? null
-  const slots = session?.slots ?? []
+  const slots = useMemo(() => session?.slots ?? [], [session?.slots])
   const error = !isValidId
     ? t('errors.invalidBonusBuyId')
     : sessionError instanceof Error

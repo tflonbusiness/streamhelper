@@ -73,14 +73,16 @@ function restoreObsBrowserSourceLayout(
 
 /** Transparent document chrome for OBS browser sources (no #root letterboxing). */
 export function useObsBrowserSourceLayout(size?: ObsBrowserSourceSize) {
+  const width = size?.width
+  const height = size?.height
   useEffect(() => {
     const root = document.getElementById('root')
     const snapshot = captureRootLayoutSnapshot(root)
-    applyObsBrowserSourceLayout(root, size)
+    applyObsBrowserSourceLayout(root, width != null && height != null ? { width, height } : undefined)
     return () => {
       restoreObsBrowserSourceLayout(root, snapshot)
     }
-  }, [size?.width, size?.height])
+  }, [width, height])
 }
 
 export function obsBrowserSourceBoxSx(size: ObsBrowserSourceSize) {

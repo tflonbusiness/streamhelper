@@ -1,5 +1,5 @@
+import { PauseGlyph as PauseRoundedIcon } from '@/components/Icons'
 import { Box, Stack } from '@mui/material'
-import PauseRoundedIcon from '@mui/icons-material/PauseRounded'
 import { alpha, styled } from '@mui/material/styles'
 import type { Ref } from 'react'
 import { useTranslation } from 'react-i18next'

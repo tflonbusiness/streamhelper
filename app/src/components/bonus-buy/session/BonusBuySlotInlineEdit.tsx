@@ -1,4 +1,4 @@
-import SaveIcon from '@mui/icons-material/Save'
+import { SaveGlyph as SaveIcon } from '@/components/Icons'
 import { CircularProgress, IconButton, TextField } from '@mui/material'
 import { styled } from '@mui/material/styles'
 import {

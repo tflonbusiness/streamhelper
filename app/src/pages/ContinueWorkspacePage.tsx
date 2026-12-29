@@ -1,11 +1,10 @@
+import { AdminGlyph as AdminPanelSettingsIcon, HomeGlyph as DashboardIcon } from '@/components/Icons'
 import Box from '@mui/material/Box'
 import Card from '@mui/material/Card'
 import CardActionArea from '@mui/material/CardActionArea'
 import CardContent from '@mui/material/CardContent'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
-import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings'
-import DashboardIcon from '@mui/icons-material/Dashboard'
 import { useTranslation } from 'react-i18next'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { DotFieldBackground } from '@/components/backgrounds/DotFieldBackground'
@@ -44,7 +43,7 @@ export function ContinueWorkspacePage() {
         <PageShell wide>
           <Stack spacing={3} sx={{ maxWidth: 720, mx: 'auto' }}>
             <Stack spacing={1} sx={{ textAlign: 'center' }}>
-              <Typography variant="h4" component="h1" sx={{ fontWeight: 700 }}>
+              <Typography variant="h4" component="h1" sx={{ fontWeight: 600 }}>
                 {t('continueWorkspace.title')}
               </Typography>
               <Typography variant="body1" color="textSecondary">

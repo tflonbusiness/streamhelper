@@ -1,4 +1,10 @@
 import {
+  RollGlyph,
+  MoreGlyph as MoreHorizRounded,
+  ArchiveGlyph as ArchiveIcon,
+  EditGlyph as EditIcon,
+} from '@/components/Icons'
+import {
   Box,
   Button,
   IconButton,
@@ -8,11 +14,8 @@ import {
   Stack,
   Tooltip,
 } from '@mui/material'
-import MoreHorizRounded from '@mui/icons-material/MoreHorizRounded'
 import { useState, type ReactNode } from 'react'
 import { RollKeyword } from '@/components/chat-roll/chatRollPageStyles'
-import ArchiveIcon from '@mui/icons-material/Archive'
-import EditIcon from '@mui/icons-material/Edit'
 
 import { useTranslation } from 'react-i18next'
 import type { ChatRollRecord } from '@/api/chat-roll'
@@ -58,14 +61,21 @@ export const ChatRollSessionHeaderSection = (props: ChatRollSessionHeaderSection
           <div className="cr-title">
             <Stack direction="row" sx={{ alignItems: 'flex-start', gap: 1 }}>
               <StyledSessionHeaderTitleRow sx={{ gap: 1 }}>
-                <Box sx={{ display: { xs: 'none', sm: 'flex' } }}>
+                <Box
+                  sx={{ display: { xs: 'none', sm: 'flex' }, alignItems: 'center', gap: 1 }}
+                >
+                  <RollGlyph
+                    size={28}
+                    weight="duotone"
+                    sx={{ color: 'var(--cyan, #51cfff)' }}
+                  />
                   <ChatRollSessionIdBadge sessionId={props.record.id} />
                 </Box>
                 <StyledSessionHeaderTitle
                   variant="h6"
                   noWrap
                   title={props.record.title}
-                  sx={{ fontSize: { xs: 16, sm: 18 } }}
+                  sx={{ fontSize: { xs: 17, sm: 20 } }}
                 >
                   {props.record.title}
                 </StyledSessionHeaderTitle>

@@ -1,4 +1,4 @@
-import { memo, useEffect, useRef, type HTMLAttributes } from 'react'
+import { memo, useEffect, useId, useLayoutEffect, useRef, type HTMLAttributes } from 'react'
 import './DotField.css'
 
 const TWO_PI = Math.PI * 2
@@ -79,20 +79,22 @@ export const DotField = memo(function DotField({
     gradientFrom,
     gradientTo,
   })
-  propsRef.current = {
-    dotRadius,
-    dotSpacing,
-    cursorRadius,
-    cursorForce,
-    bulgeOnly,
-    bulgeStrength,
-    sparkle,
-    waveAmplitude,
-    gradientFrom,
-    gradientTo,
-  }
+  useLayoutEffect(() => {
+    propsRef.current = {
+      dotRadius,
+      dotSpacing,
+      cursorRadius,
+      cursorForce,
+      bulgeOnly,
+      bulgeStrength,
+      sparkle,
+      waveAmplitude,
+      gradientFrom,
+      gradientTo,
+    }
+  })
   const rebuildRef = useRef<(() => void) | null>(null)
-  const glowIdRef = useRef(`dot-field-glow-${Math.random().toString(36).slice(2, 9)}`)
+  const glowId = useId()
 
   useEffect(() => {
     const canvasEl = canvasRef.current
@@ -135,12 +137,9 @@ export const DotField = memo(function DotField({
       const len = dots.length
       const t = frameCount * 0.02
 
-      const pointerInside =
-        m.x >= 0 && m.x <= w && m.y >= 0 && m.y <= h
+      const pointerInside = m.x >= 0 && m.x <= w && m.y >= 0 && m.y <= h
       const speedEngagement = Math.min(m.speed / 5, 1)
-      const targetEngagement = pointerInside
-        ? Math.max(speedEngagement, 0.45)
-        : speedEngagement
+      const targetEngagement = pointerInside ? Math.max(speedEngagement, 0.45) : speedEngagement
       engagement.current += (targetEngagement - engagement.current) * 0.06
       if (engagement.current < 0.001) engagement.current = 0
       const eng = engagement.current
@@ -351,7 +350,7 @@ export const DotField = memo(function DotField({
         }}
       >
         <defs>
-          <radialGradient id={glowIdRef.current}>
+          <radialGradient id={glowId}>
             <stop offset="0%" stopColor={glowColor} />
             <stop offset="100%" stopColor="transparent" />
           </radialGradient>
@@ -361,7 +360,7 @@ export const DotField = memo(function DotField({
           cx={-9999}
           cy={-9999}
           r={glowRadius}
-          fill={`url(#${glowIdRef.current})`}
+          fill={`url(#${glowId})`}
           style={{ opacity: 0, willChange: 'opacity' }}
         />
       </svg>

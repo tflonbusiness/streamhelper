@@ -1,5 +1,5 @@
+import { BlockGlyph as BlockOutlinedIcon } from '@/components/Icons'
 import { Alert, Box, Chip, Skeleton, Stack, Typography } from '@mui/material'
-import BlockOutlinedIcon from '@mui/icons-material/BlockOutlined'
 import dayjs from 'dayjs'
 import { useTranslation } from 'react-i18next'
 import type { MediaInteractiveRejectedOrder } from '@/api/media-interactive'

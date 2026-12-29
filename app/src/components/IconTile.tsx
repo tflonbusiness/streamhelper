@@ -1,4 +1,4 @@
-import type { SvgIconComponent } from '@mui/icons-material'
+import type { SvgIconComponent } from '@/components/Icons'
 import Box from '@mui/material/Box'
 import { alpha, useTheme, type Theme } from '@mui/material/styles'
 import type { ModuleIconVariant } from '@/lib/modules'

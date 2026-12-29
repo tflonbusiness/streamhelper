@@ -6,7 +6,7 @@
   --border: #1f1f24;
   --primary: #f59e0b;
   --brand-500: #f0a020;
-  --brand-font: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+  --brand-font: system-ui, sans-serif;
   --radius: 0.75rem;
   --page-width: 72rem;
 }
@@ -20,7 +20,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  font-family: Inter, system-ui, sans-serif;
+  font-family: system-ui, sans-serif;
   background: #0b0b0f;
   color: var(--foreground);
   line-height: 1.5;

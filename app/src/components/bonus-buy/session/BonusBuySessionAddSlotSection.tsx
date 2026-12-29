@@ -1,7 +1,7 @@
+import { CreateGlyph as AddIcon } from '@/components/Icons'
 import { Box, Button, Grid, TextField } from '@mui/material'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import AddIcon from '@mui/icons-material/Add'
 import { alpha, styled } from '@mui/material/styles'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { Controller, useForm } from 'react-hook-form'

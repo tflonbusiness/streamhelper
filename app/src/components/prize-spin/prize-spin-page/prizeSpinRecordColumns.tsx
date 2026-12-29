@@ -1,6 +1,5 @@
+import { ArchiveGlyph as ArchiveIcon, CopyGlyph as ContentCopyIcon } from '@/components/Icons'
 import { IconButton, Stack, Tooltip } from '@mui/material'
-import ArchiveIcon from '@mui/icons-material/Archive'
-import ContentCopyIcon from '@mui/icons-material/ContentCopy'
 import { styled } from '@mui/material/styles'
 import type { TFunction } from 'i18next'
 import { isPrizeSpinArchived, type PrizeSpinRecord } from '@/api/prize-spin'

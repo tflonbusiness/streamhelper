@@ -1,7 +1,5 @@
+import { QueueGlyph as PlaylistPlayOutlinedIcon, LiveGlyph as SensorsIcon, LibraryGlyph as LibraryMusicOutlinedIcon } from '@/components/Icons'
 import { Button, Dialog, DialogTitle, DialogContent, DialogActions, Grid, Stack, TextField, Typography } from '@mui/material'
-import PlaylistPlayOutlinedIcon from '@mui/icons-material/PlaylistPlayOutlined'
-import SensorsIcon from '@mui/icons-material/Sensors'
-import LibraryMusicOutlinedIcon from '@mui/icons-material/LibraryMusicOutlined'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { MediaInteractiveItem } from '@/api/media-interactive'

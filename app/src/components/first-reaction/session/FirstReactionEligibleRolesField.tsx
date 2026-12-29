@@ -1,4 +1,4 @@
-import GroupIcon from '@mui/icons-material/Group'
+import { ParticipantsGlyph as GroupIcon } from '@/components/Icons'
 import { Alert, Stack, Switch, Typography } from '@mui/material'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'

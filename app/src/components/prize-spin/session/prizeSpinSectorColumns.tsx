@@ -1,5 +1,5 @@
+import { DeleteGlyph as DeleteIcon } from '@/components/Icons'
 import { IconButton, Stack } from '@mui/material'
-import DeleteIcon from '@mui/icons-material/Delete'
 import { styled } from '@mui/material/styles'
 import type { TFunction } from 'i18next'
 import type { PrizeSpinSector } from '@/api/prize-spin'

@@ -1,3 +1,4 @@
+import { LiveGlyph as SensorsIcon } from '@/components/Icons'
 import { Button, LinearProgress, Stack, TextField, Typography } from '@mui/material'
 import { styled } from '@mui/material/styles'
 import { useTranslation } from 'react-i18next'
@@ -8,7 +9,6 @@ import {
   StyledSessionCardContent,
 } from '@/components/prize-spin/session/prizeSpinSessionStyles'
 import { SectionHeader } from '@/components/SectionHeader'
-import SensorsIcon from '@mui/icons-material/Sensors'
 
 type FirstReactionDrawSectionProps = {
   record: FirstReactionRecord
@@ -25,7 +25,7 @@ type FirstReactionDrawSectionProps = {
 
 const CommandDisplay = styled(Typography)(({ theme }) => ({
   fontSize: '1.75rem',
-  fontWeight: 800,
+  fontWeight: 600,
   letterSpacing: '-0.02em',
   fontVariantNumeric: 'tabular-nums',
   color: theme.palette.text.primary,

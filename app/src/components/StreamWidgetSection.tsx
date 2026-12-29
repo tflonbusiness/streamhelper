@@ -1,5 +1,5 @@
+import { OverlayGlyph as MonitorIcon } from '@/components/Icons'
 import { Card, CardContent } from '@mui/material'
-import MonitorIcon from '@mui/icons-material/Monitor'
 import { SectionHeader } from '@/components/SectionHeader'
 import type { TileIcon } from '@/components/IconTile'
 import { StreamWidgetLayoutActions } from '@/components/StreamWidgetLayoutActions'

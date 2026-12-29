@@ -1,7 +1,5 @@
+import { LinkGlyph as LinkRoundedIcon, ForwardGlyph as ChevronRightRoundedIcon, ExternalGlyph as OpenInNewRoundedIcon } from '@/components/Icons'
 import { Button, Stack } from '@mui/material'
-import LinkRoundedIcon from '@mui/icons-material/LinkRounded'
-import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded'
-import OpenInNewRoundedIcon from '@mui/icons-material/OpenInNewRounded'
 import { alpha, styled } from '@mui/material/styles'
 import { Link } from 'react-router-dom'
 import { WidgetSettingsPaletteIcon } from '@/components/widget/WidgetSettingsPaletteIcon'

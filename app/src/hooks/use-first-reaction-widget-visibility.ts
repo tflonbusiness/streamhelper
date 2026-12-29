@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 
 type VisibilityPhase = 'hidden' | 'entering' | 'visible' | 'exiting'
 
@@ -6,24 +6,12 @@ export function useFirstReactionWidgetVisibility(shouldShow: boolean) {
   const [phase, setPhase] = useState<VisibilityPhase>(
     shouldShow ? 'entering' : 'hidden',
   )
-  const wasShowingRef = useRef(shouldShow)
-
-  useEffect(() => {
-    if (shouldShow && !wasShowingRef.current) {
-      setPhase('entering')
-    } else if (!shouldShow && wasShowingRef.current) {
-      setPhase((current) =>
-        current === 'hidden' ? 'hidden' : 'exiting',
-      )
-    }
-    wasShowingRef.current = shouldShow
-  }, [shouldShow])
-
-  useEffect(() => {
-    if (shouldShow && phase === 'hidden') {
-      setPhase('entering')
-    }
-  }, [shouldShow, phase])
+  // A reversal supersedes the outgoing animation, even on a rapid poll.
+  if (shouldShow && (phase === 'hidden' || phase === 'exiting')) {
+    setPhase('entering')
+  } else if (!shouldShow && (phase === 'entering' || phase === 'visible')) {
+    setPhase('exiting')
+  }
 
   const handleAnimationEnd = () => {
     if (phase === 'entering') {

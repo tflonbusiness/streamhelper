@@ -1,3 +1,4 @@
+import { ParticipantsGlyph as GroupIcon, LinkGlyph as LinkIcon, InviteGlyph as PersonAddIcon, RevokeGlyph as PersonRemoveIcon } from '@/components/Icons'
 import { useTranslation } from 'react-i18next'
 import {
   Box,
@@ -19,10 +20,6 @@ import {
   Typography,
 } from '@mui/material'
 import { styled, useTheme, type Theme } from '@mui/material/styles'
-import GroupIcon from '@mui/icons-material/Group'
-import LinkIcon from '@mui/icons-material/Link'
-import PersonAddIcon from '@mui/icons-material/PersonAdd'
-import PersonRemoveIcon from '@mui/icons-material/PersonRemove'
 import type { RowAction } from '@/components/RowActionsMenu'
 import { type FormEvent, useMemo, useState } from 'react'
 import {

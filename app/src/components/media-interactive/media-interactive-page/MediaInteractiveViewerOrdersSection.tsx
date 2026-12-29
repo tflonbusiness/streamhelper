@@ -1,3 +1,4 @@
+import { SuccessGlyph as CheckCircleOutlineOutlinedIcon, SettingsGlyph as SettingsOutlinedIcon } from '@/components/Icons'
 import {
   Alert,
   Box,
@@ -14,8 +15,6 @@ import {
   TextField,
   Typography,
 } from '@mui/material'
-import CheckCircleOutlineOutlinedIcon from '@mui/icons-material/CheckCircleOutlineOutlined'
-import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type {

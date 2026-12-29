@@ -1,5 +1,5 @@
 import type { colors } from '@/theme/colors'
-import type { SvgIconComponent } from '@mui/icons-material'
+import type { SvgIconComponent } from '@/components/Icons'
 import {
   BonusBuyIcon,
   ChatRollIcon,

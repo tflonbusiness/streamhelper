@@ -1,5 +1,5 @@
+import { BillingGlyph as CreditCardIcon } from '@/components/Icons'
 import { Chip, Grid, Stack } from '@mui/material'
-import CreditCardIcon from '@mui/icons-material/CreditCard'
 import { alpha, useTheme } from '@mui/material/styles'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'

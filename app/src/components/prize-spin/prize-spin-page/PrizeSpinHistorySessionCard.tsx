@@ -1,6 +1,5 @@
+import { ArchiveGlyph as ArchiveIcon, CopyGlyph as ContentCopyIcon } from '@/components/Icons'
 import { Box, Button, IconButton, Stack, Tooltip, Typography } from '@mui/material'
-import ArchiveIcon from '@mui/icons-material/Archive'
-import ContentCopyIcon from '@mui/icons-material/ContentCopy'
 import { alpha, styled } from '@mui/material/styles'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'

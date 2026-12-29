@@ -1,7 +1,6 @@
+import { ArchiveGlyph as ArchiveIcon, HistoryGlyph as HistoryIcon } from '@/components/Icons'
 import { Box, Button, Stack } from '@mui/material'
 import { useTheme } from '@mui/material/styles'
-import ArchiveIcon from '@mui/icons-material/Archive'
-import HistoryIcon from '@mui/icons-material/History'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AppTable } from '@/components/AppTable'

@@ -1,5 +1,5 @@
 import { Box, Typography } from '@mui/material'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { PublicFirstReactionWidgetView } from '@/api/first-reaction'
 import { FirstReactionWidgetBolt } from '@/components/first-reaction/widget/FirstReactionWidgetBolt'
 import {
@@ -50,23 +50,11 @@ export function FirstReactionWidgetCard({
   const { phase, isRendered, handleAnimationEnd } =
     useFirstReactionWidgetVisibility(shouldShowOverlay)
 
-  const keywordRef = useRef(view.keyword)
-  const displayFrameRef = useRef<WidgetDisplayFrame | null>(null)
+  // Keep the last committed frame during exit. Never mutate refs while rendering.
+  const [lastFrame, setLastFrame] = useState<WidgetDisplayFrame | null>(null)
   const lightningSoundKeyRef = useRef<string | null>(null)
   const winnerSoundKeyRef = useRef<string | null>(null)
   const wasWinnerRevealRef = useRef(false)
-
-  useEffect(() => {
-    if (view.keyword) {
-      keywordRef.current = view.keyword
-    }
-  }, [view.keyword])
-
-  useEffect(() => {
-    if (phase === 'hidden') {
-      displayFrameRef.current = null
-    }
-  }, [phase])
 
   useEffect(() => {
     if (!playEnterSound || phase !== 'entering' || !isAccepting) {
@@ -107,36 +95,45 @@ export function FirstReactionWidgetCard({
     view.winner?.proofToken,
   ])
 
-  if (isWinnerReveal && winnerDisplayName) {
-    displayFrameRef.current = {
-      mode: 'winner',
-      keyword: view.keyword ?? keywordRef.current ?? '',
-      winnerDisplayName,
-      acceptDeadlineAt: null,
-      acceptingStartedAt: null,
+  let display = lastFrame
+  if (winnerDisplayName) {
+    const word = view.keyword ?? lastFrame?.keyword ?? ''
+    if (
+      lastFrame?.mode !== 'winner' ||
+      lastFrame.keyword !== word ||
+      lastFrame.winnerDisplayName !== winnerDisplayName
+    ) {
+      display = {
+        mode: 'winner',
+        keyword: word,
+        winnerDisplayName,
+        acceptDeadlineAt: null,
+        acceptingStartedAt: null,
+      }
     }
-  } else if (isAccepting) {
-    const keyword = view.keyword ?? keywordRef.current
-    if (keyword) {
-      displayFrameRef.current = {
+  } else if (isAccepting && view.keyword) {
+    if (
+      lastFrame?.mode !== 'accepting' ||
+      lastFrame.keyword !== view.keyword ||
+      lastFrame.acceptDeadlineAt !== view.acceptDeadlineAt ||
+      lastFrame.acceptingStartedAt !== view.acceptingStartedAt
+    ) {
+      display = {
         mode: 'accepting',
-        keyword,
+        keyword: view.keyword,
         winnerDisplayName: '',
         acceptDeadlineAt: view.acceptDeadlineAt,
         acceptingStartedAt: view.acceptingStartedAt,
       }
     }
+  } else if (phase === 'hidden') {
+    display = null
   }
-
-  const display = displayFrameRef.current
+  if (display !== lastFrame) setLastFrame(display)
 
   const timer = useFirstReactionAcceptTimer(
-    display?.mode === 'accepting' && isAccepting
-      ? display.acceptDeadlineAt
-      : null,
-    display?.mode === 'accepting' && isAccepting
-      ? display.acceptingStartedAt
-      : null,
+    display?.mode === 'accepting' && isAccepting ? display.acceptDeadlineAt : null,
+    display?.mode === 'accepting' && isAccepting ? display.acceptingStartedAt : null,
   )
 
   if (!isRendered || !display) {
@@ -151,15 +148,10 @@ export function FirstReactionWidgetCard({
     isAccepting &&
     timer.secondsLeft !== null &&
     display.acceptDeadlineAt
-      ? widgetUiCopy.firstReactionSecondsLeft.replace(
-          '{{seconds}}',
-          String(timer.secondsLeft),
-        )
+      ? widgetUiCopy.firstReactionSecondsLeft.replace('{{seconds}}', String(timer.secondsLeft))
       : null
 
-  const hint = isWinnerFrame
-    ? widgetUiCopy.firstReactionWinner
-    : widgetUiCopy.firstReactionCta
+  const hint = isWinnerFrame ? widgetUiCopy.firstReactionWinner : widgetUiCopy.firstReactionCta
   const headline = isWinnerFrame ? display.winnerDisplayName : keyword
   const showKeywordSubline = isWinnerFrame && Boolean(keyword)
 
@@ -175,7 +167,9 @@ export function FirstReactionWidgetCard({
     <Box
       role="status"
       aria-label={ariaLabel}
-      onAnimationEnd={handleAnimationEnd}
+      onAnimationEnd={(event) => {
+        if (event.currentTarget === event.target) handleAnimationEnd()
+      }}
       sx={{
         position: 'relative',
         width,
@@ -237,7 +231,7 @@ export function FirstReactionWidgetCard({
             m: 0,
             fontSize: 'clamp(0.7rem, 2.4vw, 0.9rem)',
             fontWeight: 600,
-            fontFamily: '"Plus Jakarta Sans", Inter, sans-serif',
+            fontFamily: 'system-ui, sans-serif',
             color: style.textHint,
             textAlign: 'left',
             lineHeight: 1.25,
@@ -253,7 +247,7 @@ export function FirstReactionWidgetCard({
             m: 0,
             fontSize: 'clamp(1.35rem, 5.5vw, 2.5rem)',
             fontWeight: 800,
-            fontFamily: '"Plus Jakarta Sans", Inter, sans-serif',
+            fontFamily: 'system-ui, sans-serif',
             color: style.textKeyword,
             textAlign: 'left',
             lineHeight: 1.08,
@@ -278,7 +272,7 @@ export function FirstReactionWidgetCard({
               m: 0,
               fontSize: 'clamp(0.75rem, 2.2vw, 0.95rem)',
               fontWeight: 600,
-              fontFamily: '"Plus Jakarta Sans", Inter, sans-serif',
+              fontFamily: 'system-ui, sans-serif',
               color: style.textTimer,
               textAlign: 'left',
               textTransform: 'uppercase',
@@ -299,7 +293,7 @@ export function FirstReactionWidgetCard({
               m: 0,
               fontSize: 'clamp(0.95rem, 3.2vw, 1.25rem)',
               fontWeight: 700,
-              fontFamily: '"Plus Jakarta Sans", Inter, sans-serif',
+              fontFamily: 'system-ui, sans-serif',
               color: style.textTimer,
               textAlign: 'left',
               fontVariantNumeric: 'tabular-nums',

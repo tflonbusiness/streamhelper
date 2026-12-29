@@ -1,6 +1,6 @@
+import { BillingGlyph as CreditCardIcon } from '@/components/Icons'
 import { Stack } from '@mui/material'
 import { useTranslation } from 'react-i18next'
-import CreditCardIcon from '@mui/icons-material/CreditCard'
 import { PageHeader } from '@/components/PageHeader'
 import { SubscriptionPlansOverview } from '@/components/subscription/SubscriptionPlansOverview'
 import { SubscriptionTrialReminder } from '@/components/SubscriptionTrialReminder'

@@ -1,7 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap');
-
 html {
-  font-family: -apple-system, BlinkMacSystemFont, Inter, "Segoe UI", system-ui, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
 }
 
 body {
@@ -11,7 +9,7 @@ body {
 
 #root {
   min-height: 100vh;
-  background-color: #101216;
+  background-color: #0D0E10;
 }
 
 /* Preserve color feedback and remove spatial motion in the dashboard and portals. */
@@ -23,4 +21,15 @@ body {
     transition-property: opacity, color, background-color, border-color !important;
     transition-duration: 80ms !important;
   }
+}
+
+:focus-visible {outline:2px solid #78ceff;outline-offset:2px}
+.MuiButton-startIcon>svg[data-symbol],.MuiButton-endIcon>svg[data-symbol]{font-size:18px}
+.MuiSvgIcon-root[data-symbol]{flex-shrink:0;vertical-align:middle}
+.MuiTableCell-root{font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:no-preference){
+ .MuiSelect-icon{transition:transform 180ms ease-out}
+ .MuiButtonBase-root:hover svg[data-symbol]{opacity:1}
+ [data-symbol=confirm]{animation:sh-confirm .25s ease-out}
+ @keyframes sh-confirm{from{opacity:0;transform:scale(.84)}}
 }
